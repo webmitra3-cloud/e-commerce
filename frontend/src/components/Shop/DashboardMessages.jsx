@@ -173,21 +173,21 @@ const DashboardMessages = () => {
   })
 
   return (
-    <div className="w-full h-[85vh]">
+    <div className="w-full h-[85vh] bg-[#0b1120] text-slate-100">
       <div className="gc_card h-full overflow-hidden">
         <div className="gc_cardTopLine" />
 
         {!open ? (
           <div className="flex flex-col h-full">
             {/* Header */}
-            <div className="p-5 md:p-6 border-b border-gray-200 bg-white">
+            <div className="p-5 md:p-6 border-b border-[#1f2937] bg-[#0f172a]">
               <div className="flex items-center gap-2 mb-2">
                 <span className="gc_dot" />
-                <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Inbox</p>
+                <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Inbox</p>
               </div>
 
               <div className="flex items-center justify-between gap-3">
-                <h1 className="text-xl md:text-2xl font-extrabold text-gray-900">Messages</h1>
+                <h1 className="text-xl md:text-2xl font-extrabold text-white">Messages</h1>
               </div>
 
               <div className="mt-4 gc_searchWrap">
@@ -203,12 +203,12 @@ const DashboardMessages = () => {
             </div>
 
             {/* Conversation List */}
-            <div className="flex-1 overflow-y-auto bg-white">
+            <div className="flex-1 overflow-y-auto bg-[#0b1120]">
               {filteredConversations.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-gray-600 p-10">
-                  <div className="gc_iconCircle mb-4">💬</div>
-                  <h3 className="text-lg font-extrabold text-gray-900 mb-1">No conversations found</h3>
-                  <p className="text-sm text-gray-600 text-center">
+                <div className="h-full flex flex-col items-center justify-center text-slate-300 p-10">
+                  <div className="gc_iconCircle mb-4">MSG</div>
+                  <h3 className="text-lg font-extrabold text-white mb-1">No conversations found</h3>
+                  <p className="text-sm text-slate-300 text-center">
                     {searchTerm ? "Try a different search term." : "Start messaging with your customers."}
                   </p>
                 </div>
@@ -246,28 +246,28 @@ const DashboardMessages = () => {
         )}
       </div>
 
-      {/* GlamCart Styles */}
+      {/* Elaris Styles */}
       <style jsx global>{`
         .gc_dot {
           width: 10px;
           height: 10px;
           border-radius: 999px;
-          background: linear-gradient(90deg, #ec4899, #a855f7);
-          box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
+          box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
           display: inline-block;
         }
 
         .gc_card {
           border-radius: 18px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: #fff;
-          box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+          border: 1px solid #1f2937;
+          background: #0f172a;
+          box-shadow: 0 18px 32px rgba(2, 6, 23, 0.6);
         }
 
         .gc_cardTopLine {
           height: 5px;
           width: 100%;
-          background: linear-gradient(90deg, #ec4899, #a855f7, #8b5cf6);
+          background: linear-gradient(90deg, #22c55e, #38bdf8, #0ea5e9);
         }
 
         .gc_searchWrap {
@@ -278,19 +278,21 @@ const DashboardMessages = () => {
           left: 12px;
           top: 50%;
           transform: translateY(-50%);
-          color: #9ca3af;
+          color: #94a3b8;
         }
         .gc_searchInput {
           width: 100%;
           padding: 12px 14px 12px 40px;
           border-radius: 16px;
-          border: 2px solid rgba(0, 0, 0, 0.08);
+          border: 2px solid rgba(148, 163, 184, 0.2);
+          background: #0b1120;
+          color: #e2e8f0;
           outline: none;
           transition: 160ms ease;
         }
         .gc_searchInput:focus {
-          border-color: rgba(168, 85, 247, 0.65);
-          box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+          border-color: rgba(56, 189, 248, 0.65);
+          box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
         }
 
         .gc_iconCircle {
@@ -300,9 +302,9 @@ const DashboardMessages = () => {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: rgba(236, 72, 153, 0.12);
-          border: 1px solid rgba(236, 72, 153, 0.22);
-          color: #111827;
+          background: rgba(34, 197, 94, 0.16);
+          border: 1px solid rgba(34, 197, 94, 0.3);
+          color: #e2e8f0;
           font-size: 22px;
         }
 
@@ -311,15 +313,15 @@ const DashboardMessages = () => {
           align-items: center;
           gap: 12px;
           padding: 14px 16px;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+          border-bottom: 1px solid rgba(148, 163, 184, 0.12);
           transition: 160ms ease;
           cursor: pointer;
         }
         .gc_row:hover {
-          background: rgba(17, 24, 39, 0.03);
+          background: rgba(148, 163, 184, 0.08);
         }
         .gc_rowActive {
-          background: linear-gradient(90deg, rgba(236, 72, 153, 0.06), rgba(168, 85, 247, 0.06));
+          background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(56, 189, 248, 0.12));
         }
 
         .gc_avatar {
@@ -327,7 +329,7 @@ const DashboardMessages = () => {
           height: 52px;
           border-radius: 999px;
           object-fit: cover;
-          border: 1px solid rgba(0, 0, 0, 0.08);
+          border: 1px solid rgba(148, 163, 184, 0.2);
         }
 
         .gc_statusDot {
@@ -341,8 +343,8 @@ const DashboardMessages = () => {
         }
 
         .gc_chatHeader {
-          background: #fff;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+          background: #0f172a;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.12);
           padding: 14px 16px;
           display: flex;
           align-items: center;
@@ -352,38 +354,38 @@ const DashboardMessages = () => {
           min-width: auto;
           padding: 10px;
           border-radius: 999px;
-          background: rgba(17, 24, 39, 0.06);
-          color: #111827;
+          background: rgba(148, 163, 184, 0.12);
+          color: #e2e8f0;
           transition: 160ms ease;
         }
         .gc_iconBtn:hover {
-          background: rgba(17, 24, 39, 0.12);
+          background: rgba(148, 163, 184, 0.2);
         }
 
         .gc_chatBody {
-          background: linear-gradient(180deg, rgba(236, 72, 153, 0.04), rgba(168, 85, 247, 0.02));
+          background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), rgba(15, 23, 42, 0.4));
         }
 
         .gc_bubbleMe {
-          background: linear-gradient(90deg, #ec4899, #a855f7);
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
           color: #fff;
           border-radius: 16px;
           border-top-right-radius: 6px;
           padding: 10px 12px;
-          box-shadow: 0 10px 18px rgba(168, 85, 247, 0.14);
+          box-shadow: 0 10px 18px rgba(56, 189, 248, 0.25);
         }
         .gc_bubbleYou {
-          background: #fff;
-          color: #111827;
+          background: #0b1120;
+          color: #e2e8f0;
           border-radius: 16px;
           border-top-left-radius: 6px;
           padding: 10px 12px;
-          border: 1px solid rgba(0, 0, 0, 0.06);
+          border: 1px solid rgba(148, 163, 184, 0.2);
         }
 
         .gc_inputBar {
-          background: #fff;
-          border-top: 1px solid rgba(0, 0, 0, 0.06);
+          background: #0f172a;
+          border-top: 1px solid rgba(148, 163, 184, 0.12);
           padding: 12px 12px;
           display: flex;
           align-items: center;
@@ -397,13 +399,15 @@ const DashboardMessages = () => {
           width: 100%;
           padding: 12px 44px 12px 14px;
           border-radius: 999px;
-          border: 2px solid rgba(0, 0, 0, 0.08);
+          border: 2px solid rgba(148, 163, 184, 0.2);
+          background: #0b1120;
+          color: #e2e8f0;
           outline: none;
           transition: 160ms ease;
         }
         .gc_textInput:focus {
-          border-color: rgba(236, 72, 153, 0.65);
-          box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.12);
+          border-color: rgba(34, 197, 94, 0.6);
+          box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
         }
         .gc_sendBtn {
           position: absolute;
@@ -414,7 +418,7 @@ const DashboardMessages = () => {
           height: 36px;
           border-radius: 999px;
           border: none;
-          background: linear-gradient(90deg, #ec4899, #a855f7);
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
           color: #fff;
           display: inline-flex;
           align-items: center;
@@ -467,11 +471,13 @@ const MessageList = ({ data, index, setOpen, setCurrentChat, me, setUserData, on
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-extrabold text-gray-900 truncate">{user?.name || "Loading..."}</h3>
-          <span className="text-xs font-semibold text-gray-500 whitespace-nowrap">{format(data?.createdAt || Date.now())}</span>
+          <h3 className="font-extrabold text-white truncate">{user?.name || "Loading..."}</h3>
+          <span className="text-xs font-semibold text-slate-400 whitespace-nowrap">
+            {format(data?.createdAt || Date.now())}
+          </span>
         </div>
 
-        <p className="text-sm text-gray-600 truncate mt-0.5">
+        <p className="text-sm text-slate-300 truncate mt-0.5">
           {!isLoading && data?.lastMessageId !== user?._id ? "You: " : `${user?.name?.split(" ")[0]}: `}
           {data?.lastMessage}
         </p>
@@ -505,32 +511,32 @@ const SellerInbox = ({
             <img
               src={userData?.avatar?.url || "/placeholder.svg"}
               alt={userData?.name || "User"}
-              className="w-[46px] h-[46px] rounded-full object-cover border border-gray-200"
+              className="w-[46px] h-[46px] rounded-full object-cover border border-[#1f2937]"
             />
             {activeStatus && (
-              <div className="w-[12px] h-[12px] rounded-full absolute bottom-0 right-0 bg-green-500 border-2 border-white" />
+              <div className="w-[12px] h-[12px] rounded-full absolute bottom-0 right-0 bg-emerald-500 border-2 border-[#0b1120]" />
             )}
           </div>
           <div>
-            <h2 className="font-extrabold text-gray-900 leading-tight">{userData?.name || "User"}</h2>
-            <p className="text-xs font-semibold text-gray-500">{activeStatus ? "Online" : "Offline"}</p>
+            <h2 className="font-extrabold text-white leading-tight">{userData?.name || "User"}</h2>
+            <p className="text-xs font-semibold text-slate-400">{activeStatus ? "Online" : "Offline"}</p>
           </div>
         </div>
       </div>
 
       <div className="hidden md:flex items-center gap-2">
         <span className="gc_dot" />
-        <span className="text-xs font-semibold text-gray-500 uppercase">Chat</span>
+        <span className="text-xs font-semibold text-slate-400 uppercase">Chat</span>
       </div>
     </div>
 
     {/* Messages */}
     <div className="flex-1 overflow-y-auto p-4 gc_chatBody">
       {messages.length === 0 ? (
-        <div className="flex flex-col items-center justify-center h-full text-gray-600">
-          <div className="gc_iconCircle mb-4">✨</div>
-          <h3 className="text-lg font-extrabold text-gray-900 mb-1">No messages yet</h3>
-          <p className="text-sm text-gray-600">Start the conversation with {userData?.name}</p>
+        <div className="flex flex-col items-center justify-center h-full text-slate-300">
+          <div className="gc_iconCircle mb-4">NEW</div>
+          <h3 className="text-lg font-extrabold text-white mb-1">No messages yet</h3>
+          <p className="text-sm text-slate-300">Start the conversation with {userData?.name}</p>
         </div>
       ) : (
         messages.map((item, index) => (
@@ -542,14 +548,14 @@ const SellerInbox = ({
             {item.sender !== sellerId && (
               <img
                 src={userData?.avatar?.url || "/placeholder.svg"}
-                className="w-[36px] h-[36px] rounded-full mr-3 self-end border border-gray-200"
+                className="w-[36px] h-[36px] rounded-full mr-3 self-end border border-[#1f2937]"
                 alt={userData?.name || "User"}
               />
             )}
 
             <div className="max-w-[76%]">
               {item.images && (
-                <div className="rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm mb-2">
+                <div className="rounded-2xl overflow-hidden border border-[#1f2937] bg-[#0b1120] shadow-sm mb-2">
                   <img
                     src={item.images?.url || "/placeholder.svg"}
                     className="max-w-full max-h-[320px] object-contain"
@@ -564,7 +570,11 @@ const SellerInbox = ({
                 </div>
               )}
 
-              <p className={`text-[11px] mt-1 ${item.sender === sellerId ? "text-right text-gray-500" : "text-gray-500"}`}>
+              <p
+                className={`text-[11px] mt-1 ${
+                  item.sender === sellerId ? "text-right text-slate-400" : "text-slate-400"
+                }`}
+              >
                 {format(item.createdAt)}
               </p>
             </div>
@@ -598,3 +608,4 @@ const SellerInbox = ({
 )
 
 export default DashboardMessages
+

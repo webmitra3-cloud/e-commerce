@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+const jwt = require("../utils/simpleJwt");
 
 const shopSchema = new mongoose.Schema({
   name: {
@@ -10,6 +10,8 @@ const shopSchema = new mongoose.Schema({
   email: {
     type: String,
     required: [true, "Please enter your shop email address"],
+    trim: true,
+    lowercase: true,
   },
   password: {
     type: String,
@@ -31,6 +33,29 @@ const shopSchema = new mongoose.Schema({
   role: {
     type: String,
     default: "Seller",
+  },
+  approvalStatus: {
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "pending",
+  },
+  approvalNote: {
+    type: String,
+    default: "",
+    trim: true,
+  },
+  approvalRequestedAt: {
+    type: Date,
+    default: Date.now,
+  },
+  approvedAt: {
+    type: Date,
+    default: null,
+  },
+  approvedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    default: null,
   },
   avatar: {
     public_id: {

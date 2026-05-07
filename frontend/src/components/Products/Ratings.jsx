@@ -35,3 +35,4 @@ const Ratings = ({ rating = 0, size = 18, className = "" }) => {
 }
 
 export default Ratings
+

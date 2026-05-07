@@ -51,11 +51,7 @@ const AdminDashboardMain = () => {
               ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
               : "bg-rose-50 text-rose-700 ring-1 ring-rose-200"
 
-        return (
-          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${cls}`}>
-            {v}
-          </span>
-        )
+        return <span className={`px-3 py-1 rounded-full text-xs font-semibold ${cls}`}>{v}</span>
       },
     },
     {
@@ -83,19 +79,20 @@ const AdminDashboardMain = () => {
 
   const gridSx = {
     border: 0,
+    color: "#0f172a",
     "& .MuiDataGrid-columnHeaders": {
-      backgroundColor: "transparent",
-      borderBottom: "1px solid rgba(0,0,0,0.08)",
+      backgroundColor: "#f8fafc",
+      borderBottom: "1px solid rgba(148,163,184,0.25)",
       fontWeight: 700,
     },
     "& .MuiDataGrid-cell": {
-      borderBottom: "1px solid rgba(0,0,0,0.06)",
+      borderBottom: "1px solid rgba(148,163,184,0.18)",
     },
     "& .MuiDataGrid-row:hover": {
-      backgroundColor: "rgba(0,0,0,0.02)",
+      backgroundColor: "rgba(148,163,184,0.08)",
     },
     "& .MuiDataGrid-footerContainer": {
-      borderTop: "1px solid rgba(0,0,0,0.08)",
+      borderTop: "1px solid rgba(148,163,184,0.25)",
     },
   }
 
@@ -104,131 +101,104 @@ const AdminDashboardMain = () => {
       {adminOrderLoading ? (
         <Loader />
       ) : (
-        <div className="w-full p-4 md:p-6">
-          {/* GlamCart-style Header */}
-          <div className="mb-5 rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <div className="px-5 py-4 md:px-6 md:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="w-full p-4 md:p-6 text-[#0f172a]">
+          <div className="rounded-3xl border border-[#e2e8f0] bg-white shadow-sm mb-6 overflow-hidden">
+            <div className="px-6 py-5 md:px-8 md:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               <div>
-                <h2 className="text-[22px] md:text-[26px] font-semibold text-gray-900">
-                  Admin Dashboard
-                </h2>
-                <p className="text-sm text-gray-500 mt-1">
-                  Track earnings, sellers, and latest orders in one place.
-                </p>
+                <p className="text-xs uppercase tracking-[0.3em] text-[#94a3b8]">Admin Overview</p>
+                <h2 className="mt-2 text-2xl md:text-3xl font-semibold text-[#0f172a]">Operations Dashboard</h2>
+                <p className="mt-2 text-sm text-[#64748b]">Monitor revenue, sellers, and order flow in real time.</p>
               </div>
 
               <div className="flex gap-2">
                 <Link
                   to="/admin-orders"
-                  className="px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-sm font-medium transition"
+                  className="px-4 py-2 rounded-2xl border border-[#e2e8f0] bg-white hover:bg-[#f1f5f9] text-sm font-semibold transition"
                 >
-                  Manage Orders
+                  Review Orders
                 </Link>
                 <Link
                   to="/admin-sellers"
-                  className="px-4 py-2 rounded-xl bg-black text-white hover:opacity-90 text-sm font-medium transition"
+                  className="px-4 py-2 rounded-2xl bg-[#0f172a] text-white text-sm font-semibold transition"
                 >
-                  Manage Sellers
+                  Seller Control
                 </Link>
               </div>
             </div>
+            <div className="h-[2px] bg-gradient-to-r from-transparent via-[#0ea5e9]/50 to-transparent" />
           </div>
 
-          {/* Stat Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {/* Earnings */}
-            <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 shadow-sm p-5">
+            <div className="rounded-3xl border border-[#e2e8f0] bg-white p-5 shadow-sm">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-gray-500 font-medium">Total Earning</p>
-                  <h3 className="mt-2 text-2xl md:text-3xl font-semibold text-gray-900">
-                    Rs. {adminBalance}
-                  </h3>
-                  <p className="mt-2 text-xs text-gray-500">10% of all sales</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#94a3b8]">Earnings</p>
+                  <h3 className="mt-3 text-2xl md:text-3xl font-semibold text-[#0f172a]">Rs. {adminBalance}</h3>
+                  <p className="mt-2 text-xs text-[#64748b]">Commission stream (10%)</p>
                 </div>
-                <div className="h-11 w-11 rounded-2xl bg-black text-white flex items-center justify-center shadow-sm">
+                <div className="h-12 w-12 rounded-2xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0ea5e9] flex items-center justify-center">
                   <AiOutlineMoneyCollect size={22} />
                 </div>
               </div>
-
-              <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs text-gray-500">This updates automatically</span>
-                <span className="text-xs font-semibold text-gray-900">Live</span>
+              <div className="mt-4 flex items-center justify-between text-xs text-[#64748b]">
+                <span>Updated live</span>
+                <span className="text-emerald-600">Healthy</span>
               </div>
             </div>
 
-            {/* Sellers */}
-            <div className="rounded-2xl border border-gray-200 bg-white shadow-sm p-5">
+            <div className="rounded-3xl border border-[#e2e8f0] bg-white p-5 shadow-sm">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-gray-500 font-medium">All Sellers</p>
-                  <h3 className="mt-2 text-2xl md:text-3xl font-semibold text-gray-900">
-                    {sellers?.length || 0}
-                  </h3>
-                  <p className="mt-2 text-xs text-gray-500">Total registered sellers</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#94a3b8]">Sellers</p>
+                  <h3 className="mt-3 text-2xl md:text-3xl font-semibold text-[#0f172a]">{sellers?.length || 0}</h3>
+                  <p className="mt-2 text-xs text-[#64748b]">Registered storefronts</p>
                 </div>
-                <div className="h-11 w-11 rounded-2xl bg-gray-100 text-gray-900 flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#f8fafc] border border-[#e2e8f0] text-[#22c55e] flex items-center justify-center">
                   <MdBorderClear size={22} />
                 </div>
               </div>
-
               <Link
                 to="/admin-sellers"
-                className="mt-4 inline-flex items-center justify-center w-full px-4 py-2 rounded-xl border border-gray-200 hover:bg-gray-50 text-sm font-semibold transition"
+                className="mt-4 inline-flex items-center justify-center w-full px-4 py-2 rounded-2xl border border-[#e2e8f0] hover:bg-[#f1f5f9] text-sm font-semibold transition"
               >
                 View Sellers
               </Link>
             </div>
 
-            {/* Orders */}
-            <div className="rounded-2xl border border-gray-200 bg-white shadow-sm p-5">
+            <div className="rounded-3xl border border-[#e2e8f0] bg-white p-5 shadow-sm">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-sm text-gray-500 font-medium">All Orders</p>
-                  <h3 className="mt-2 text-2xl md:text-3xl font-semibold text-gray-900">
-                    {adminOrders?.length || 0}
-                  </h3>
-                  <p className="mt-2 text-xs text-gray-500">Total orders placed</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#94a3b8]">Orders</p>
+                  <h3 className="mt-3 text-2xl md:text-3xl font-semibold text-[#0f172a]">{adminOrders?.length || 0}</h3>
+                  <p className="mt-2 text-xs text-[#64748b]">Total processed orders</p>
                 </div>
-                <div className="h-11 w-11 rounded-2xl bg-gray-100 text-gray-900 flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-[#f8fafc] border border-[#e2e8f0] text-[#f59e0b] flex items-center justify-center">
                   <FiPackage size={22} />
                 </div>
               </div>
-
               <Link
                 to="/admin-orders"
-                className="mt-4 inline-flex items-center justify-center w-full px-4 py-2 rounded-xl bg-black text-white hover:opacity-90 text-sm font-semibold transition"
+                className="mt-4 inline-flex items-center justify-center w-full px-4 py-2 rounded-2xl bg-[#0f172a] text-white hover:bg-[#111827] text-sm font-semibold transition"
               >
                 View Orders
               </Link>
             </div>
           </div>
 
-          {/* Latest Orders */}
-          <div className="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-            <div className="px-5 py-4 md:px-6 md:py-5 flex items-center justify-between">
+          <div className="mt-6 rounded-3xl border border-[#e2e8f0] bg-white shadow-sm overflow-hidden">
+            <div className="px-6 py-5 md:px-8 md:py-6 flex items-center justify-between">
               <div>
-                <h3 className="text-lg md:text-xl font-semibold text-gray-900">Latest Orders</h3>
-                <p className="text-sm text-gray-500 mt-1">Recent orders with status and totals</p>
+                <h3 className="text-lg md:text-xl font-semibold text-[#0f172a]">Latest Orders</h3>
+                <p className="text-sm text-[#64748b] mt-1">Status and totals from the last 24 hours</p>
               </div>
-              <Link
-                to="/admin-orders"
-                className="text-sm font-semibold text-gray-900 hover:underline"
-              >
-                See all
+              <Link to="/admin-orders" className="text-sm font-semibold text-[#0f172a] hover:underline">
+                View all
               </Link>
             </div>
 
-            <div className="px-2 md:px-4 pb-4">
-              <div className="rounded-2xl border border-gray-200 overflow-hidden">
-                <DataGrid
-                  rows={rows}
-                  columns={columns}
-                  pageSize={6}
-                  disableSelectionOnClick
-                  autoHeight
-                  sx={gridSx}
-                />
+            <div className="px-3 md:px-5 pb-5">
+              <div className="rounded-2xl border border-[#e2e8f0] overflow-hidden bg-white">
+                <DataGrid rows={rows} columns={columns} pageSize={6} disableSelectionOnClick autoHeight sx={gridSx} />
               </div>
             </div>
           </div>
@@ -239,3 +209,4 @@ const AdminDashboardMain = () => {
 }
 
 export default AdminDashboardMain
+

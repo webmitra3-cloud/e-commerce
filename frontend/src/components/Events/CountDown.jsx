@@ -63,3 +63,4 @@ const CountDown = ({ data }) => {
 };
 
 export default CountDown;
+

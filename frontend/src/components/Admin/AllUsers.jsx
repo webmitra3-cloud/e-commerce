@@ -84,8 +84,8 @@ const AllUsers = () => {
         const v = (params.value || "user").toLowerCase()
         const cls =
           v === "admin"
-            ? "bg-black text-white ring-1 ring-black"
-            : "bg-gray-100 text-gray-700 ring-1 ring-gray-200"
+            ? "bg-[#0f172a] text-white ring-1 ring-[#0f172a]"
+            : "bg-[#f1f5f9] text-[#475569] ring-1 ring-[#e2e8f0]"
         return <span className={`px-3 py-1 rounded-full text-xs font-semibold ${cls}`}>{v}</span>
       },
     },
@@ -122,13 +122,15 @@ const AllUsers = () => {
 
   const gridSx = {
     border: 0,
+    color: "#0f172a",
     "& .MuiDataGrid-columnHeaders": {
-      borderBottom: "1px solid rgba(0,0,0,0.08)",
+      borderBottom: "1px solid rgba(148,163,184,0.25)",
+      backgroundColor: "#f8fafc",
       fontWeight: 800,
     },
-    "& .MuiDataGrid-cell": { borderBottom: "1px solid rgba(0,0,0,0.06)" },
-    "& .MuiDataGrid-row:hover": { backgroundColor: "rgba(0,0,0,0.02)" },
-    "& .MuiDataGrid-footerContainer": { borderTop: "1px solid rgba(0,0,0,0.08)" },
+    "& .MuiDataGrid-cell": { borderBottom: "1px solid rgba(148,163,184,0.18)" },
+    "& .MuiDataGrid-row:hover": { backgroundColor: "rgba(148,163,184,0.08)" },
+    "& .MuiDataGrid-footerContainer": { borderTop: "1px solid rgba(148,163,184,0.25)" },
     "& .MuiDataGrid-cell:focus, & .MuiDataGrid-cell:focus-within": { outline: "none" },
   }
 
@@ -140,66 +142,64 @@ const AllUsers = () => {
       {isLoading ? (
         <Loader />
       ) : (
-        <div className="w-full p-4 md:p-6">
-          {/* GlamCart Header */}
-          <div className="rounded-2xl border border-gray-200 bg-white shadow-sm mb-5">
-            <div className="px-5 py-4 md:px-6 md:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="w-full p-4 md:p-6 text-[#0f172a]">
+          <div className="rounded-3xl border border-[#e2e8f0] bg-white shadow-sm mb-6">
+            <div className="px-6 py-5 md:px-8 md:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <h2 className="text-[22px] md:text-[26px] font-semibold text-gray-900">All Users</h2>
-                <p className="text-sm text-gray-500 mt-1">Manage users and roles.</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-[#94a3b8]">Access Control</p>
+                <h2 className="mt-2 text-2xl md:text-3xl font-semibold text-[#0f172a]">All Users</h2>
+                <p className="mt-2 text-sm text-[#64748b]">Review roles, access, and account status.</p>
 
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a]">
                     Total: {total}
                   </span>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white text-gray-700 ring-1 ring-gray-200">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#f8fafc] border border-[#e2e8f0] text-[#64748b]">
                     Showing: {shown}
                   </span>
                 </div>
               </div>
 
-              {/* Search */}
               <div className="w-full md:w-[420px]">
-                <div className="flex items-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 h-12">
-                  <FiSearch className="text-gray-500" />
+                <div className="flex items-center gap-2 rounded-2xl border border-[#e2e8f0] bg-white px-4 h-12">
+                  <FiSearch className="text-[#94a3b8]" />
                   <input
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
-                    placeholder="Search by name, email, role, id..."
-                    className="w-full outline-none bg-transparent text-sm text-gray-900 placeholder:text-gray-400"
+                    placeholder="Search by name, email, role, id"
+                    className="w-full outline-none bg-transparent text-sm text-[#0f172a] placeholder:text-[#94a3b8]"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Table */}
-          <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-            <div className="px-5 py-4 md:px-6 flex items-center justify-between">
+          <div className="rounded-3xl border border-[#e2e8f0] bg-white shadow-sm overflow-hidden">
+            <div className="px-6 py-5 md:px-8 md:py-6 flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">User List</h3>
-                <p className="text-sm text-gray-500 mt-1">
+                <h3 className="text-lg font-semibold text-[#0f172a]">User Directory</h3>
+                <p className="text-sm text-[#64748b] mt-1">
                   Showing {shown} of {total}
                 </p>
               </div>
 
-              <div className="hidden md:flex items-center gap-2 text-gray-600 text-sm">
+              <div className="hidden md:flex items-center gap-2 text-[#64748b] text-sm">
                 <FiUsers />
                 <span>All accounts</span>
               </div>
             </div>
 
-            <div className="px-2 md:px-4 pb-4">
+            <div className="px-3 md:px-5 pb-5">
               {rows.length === 0 ? (
                 <div className="py-14 text-center">
-                  <div className="mx-auto h-14 w-14 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-900">
+                  <div className="mx-auto h-14 w-14 rounded-2xl bg-[#f8fafc] flex items-center justify-center text-[#0f172a]">
                     <FiUsers size={24} />
                   </div>
-                  <h4 className="mt-4 text-lg font-semibold text-gray-900">No users found</h4>
-                  <p className="mt-2 text-sm text-gray-500">{q ? `No users matching "${q}".` : "No users available."}</p>
+                  <h4 className="mt-4 text-lg font-semibold text-[#0f172a]">No users found</h4>
+                  <p className="mt-2 text-sm text-[#64748b]">{q ? `No users matching "${q}".` : "No users available."}</p>
                 </div>
               ) : (
-                <div className="rounded-2xl border border-gray-200 overflow-hidden">
+                <div className="rounded-2xl border border-[#e2e8f0] overflow-hidden bg-white">
                   <DataGrid
                     rows={rows}
                     columns={columns}
@@ -217,15 +217,15 @@ const AllUsers = () => {
           {/* Delete Modal */}
           {open && (
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[999] p-4">
-              <div className="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-2xl p-6">
+              <div className="w-full max-w-md rounded-3xl bg-white border border-[#e2e8f0] shadow-2xl p-6">
                 <div className="w-full flex justify-end">
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="h-10 w-10 rounded-xl hover:bg-gray-100 flex items-center justify-center transition"
+                    className="h-10 w-10 rounded-xl hover:bg-[#f1f5f9] flex items-center justify-center transition"
                     title="Close"
                   >
-                    <RxCross1 size={18} className="text-gray-700" />
+                    <RxCross1 size={18} className="text-[#0f172a]" />
                   </button>
                 </div>
 
@@ -233,15 +233,15 @@ const AllUsers = () => {
                   <div className="h-14 w-14 rounded-2xl bg-rose-50 flex items-center justify-center">
                     <FiAlertTriangle size={24} className="text-rose-600" />
                   </div>
-                  <h3 className="mt-4 text-xl font-semibold text-gray-900">Delete user?</h3>
-                  <p className="mt-2 text-sm text-gray-500">
+                  <h3 className="mt-4 text-xl font-semibold text-[#0f172a]">Delete user?</h3>
+                  <p className="mt-2 text-sm text-[#64748b]">
                     This action cannot be undone. The user will be removed permanently.
                   </p>
                 </div>
 
                 <div className="mt-6 flex gap-3">
                   <button
-                    className="flex-1 h-11 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-sm font-semibold transition"
+                    className="flex-1 h-11 rounded-xl border border-[#e2e8f0] bg-white hover:bg-[#f1f5f9] text-sm font-semibold transition text-[#0f172a]"
                     onClick={() => setOpen(false)}
                     type="button"
                   >
@@ -268,3 +268,4 @@ const AllUsers = () => {
 }
 
 export default AllUsers
+

@@ -16,8 +16,6 @@ import {
   ProductDetailsPage,
   ProfilePage,
   ShopCreatePage,
-  SellerActivationPage,
-  ShopLoginPage,
   OrderDetailsPage,
   TrackOrderPage,
   UserInbox,
@@ -44,7 +42,8 @@ import {
   AdminDashboardOrders,
   AdminDashboardProducts,
   AdminDashboardEvents,
-  AdminDashboardWithdraw
+  AdminDashboardWithdraw,
+  AdminSettingsPage
 } from "./routes/AdminRoutes";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -79,20 +78,6 @@ const App = () => {
 
   return (
     <BrowserRouter>
-      {stripeApikey && (
-        <Elements stripe={loadStripe(stripeApikey)}>
-          <Routes>
-            <Route
-              path="/payment"
-              element={
-                <ProtectedRoute>
-                  <PaymentPage />
-                </ProtectedRoute>
-              }
-            />
-          </Routes>
-        </Elements>
-      )}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -101,11 +86,6 @@ const App = () => {
           path="/activation/:activation_token"
           element={<ActivationPage />}
         />
-        <Route
-  path="/seller/activation/:activation_token"
-  element={<SellerActivationPage />}
-/>
-
        <Route path="/payment/khalti/verify" element={<KhaltiVerification />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/product/:id" element={<ProductDetailsPage />} />
@@ -117,6 +97,18 @@ const App = () => {
           element={
             <ProtectedRoute>
               <CheckoutPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/payment"
+          element={
+            <ProtectedRoute>
+              {stripeApikey ? (
+                <Elements stripe={loadStripe(stripeApikey)}>
+                  <PaymentPage />
+                </Elements>
+              ) : null}
             </ProtectedRoute>
           }
         />
@@ -156,7 +148,6 @@ const App = () => {
         <Route path="/shop/preview/:id" element={<ShopPreviewPage />} />
         {/* shop Routes */}
         <Route path="/shop-create" element={<ShopCreatePage />} />
-        <Route path="/shop-login" element={<ShopLoginPage />} />
         <Route
           path="/shop/:id"
           element={
@@ -312,11 +303,19 @@ const App = () => {
             </ProtectedAdminRoute>
           }
         />
-         <Route
+        <Route
           path="/admin-withdraw-request"
           element={
             <ProtectedAdminRoute>
               <AdminDashboardWithdraw />
+            </ProtectedAdminRoute>
+          }
+        />
+        <Route
+          path="/admin/settings"
+          element={
+            <ProtectedAdminRoute>
+              <AdminSettingsPage />
             </ProtectedAdminRoute>
           }
         />
@@ -338,3 +337,4 @@ const App = () => {
 };
 
 export default App;
+

@@ -32,7 +32,7 @@ const AllEvents = () => {
     setLocalEvents(events)
   }, [events])
 
-  // ❌ DO NOT CHANGE
+  // DO NOT CHANGE
   const handleDelete = async (id) => {
     try {
       await dispatch(deleteEvent(id, seller._id))
@@ -59,7 +59,7 @@ const AllEvents = () => {
       renderCell: (params) => (
         <div className="flex items-center gap-2">
           <span className="gc_dot" />
-          <span className="font-semibold text-gray-900">{params.value}</span>
+          <span className="font-semibold text-[#0f172a]">{params.value}</span>
         </div>
       ),
     },
@@ -70,8 +70,8 @@ const AllEvents = () => {
       flex: 1.3,
       renderCell: (params) => (
         <div>
-          <p className="font-semibold text-gray-900">{params.value}</p>
-          <span className="text-xs text-gray-500">GlamCart event</span>
+          <p className="font-semibold text-[#0f172a]">{params.value}</p>
+          <span className="text-xs text-[#64748b]">Event listing</span>
         </div>
       ),
     },
@@ -98,7 +98,7 @@ const AllEvents = () => {
       minWidth: 100,
       flex: 0.5,
       renderCell: (params) => (
-        <span className="font-semibold text-gray-700">{params.value}</span>
+        <span className="font-semibold text-[#64748b]">{params.value}</span>
       ),
     },
     {
@@ -107,7 +107,7 @@ const AllEvents = () => {
       minWidth: 130,
       flex: 0.6,
       renderCell: (params) => (
-        <div className="flex items-center gap-2 text-gray-700">
+        <div className="flex items-center gap-2 text-[#64748b]">
           <FiClock />
           {params.value}
         </div>
@@ -119,7 +119,7 @@ const AllEvents = () => {
       minWidth: 130,
       flex: 0.6,
       renderCell: (params) => (
-        <div className="flex items-center gap-2 text-gray-700">
+        <div className="flex items-center gap-2 text-[#64748b]">
           <FiClock />
           {params.value}
         </div>
@@ -167,33 +167,31 @@ const AllEvents = () => {
   return isLoading ? (
     <Loader />
   ) : (
-    <div className="w-full px-8 pt-6 mt-6">
+    <div className="w-full px-4 md:px-8 pt-6 mt-6 bg-white text-[#0f172a]">
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 mb-2">
             <span className="gc_dot" />
-            <span className="text-xs font-bold text-gray-500 uppercase">Events</span>
+            <span className="text-xs font-bold text-[#94a3b8] uppercase">Events</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h2 className="text-3xl font-extrabold text-gray-900 flex items-center gap-2">
+              <h2 className="text-3xl font-extrabold text-[#0f172a] flex items-center gap-2">
                 <FiCalendar /> All Events
               </h2>
-              <p className="text-sm text-gray-600 mt-1">
-                Manage your GlamCart promotions & offers
-              </p>
+              <p className="text-sm text-[#64748b] mt-1">Manage your storefront promotions and offers</p>
             </div>
 
             <div className="flex gap-3">
               <div className="relative">
-                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8]" />
                 <input
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search events..."
-                  className="pl-10 pr-4 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-pink-400 outline-none"
+                  className="pl-10 pr-4 py-2 rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] focus:ring-2 focus:ring-[#38bdf8]/20 outline-none"
                 />
               </div>
 
@@ -207,15 +205,15 @@ const AllEvents = () => {
         </div>
 
         {/* Table */}
-        <div className="gc_card overflow-hidden">
-          <div className="gc_cardTopLine" />
-          {rows.length === 0 ? (
-            <div className="py-20 text-center">
-              <FiCalendar size={36} className="mx-auto text-pink-500 mb-4" />
-              <h3 className="text-xl font-bold text-gray-900">No Events Found</h3>
-              <p className="text-gray-600 mt-2">
-                {searchTerm ? "No matching events." : "Create your first GlamCart event."}
-              </p>
+            <div className="gc_card overflow-hidden">
+              <div className="gc_cardTopLine" />
+              {rows.length === 0 ? (
+                <div className="py-20 text-center">
+                  <FiCalendar size={36} className="mx-auto text-[#0ea5e9] mb-4" />
+                  <h3 className="text-xl font-bold text-[#0f172a]">No Events Found</h3>
+                  <p className="text-[#64748b] mt-2">
+                    {searchTerm ? "No matching events." : "Create your first event."}
+                  </p>
             </div>
           ) : (
             <DataGrid
@@ -232,23 +230,21 @@ const AllEvents = () => {
 
       {/* Delete Modal */}
       {deleteConfirm.show && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-6 w-[380px] shadow-2xl">
-            <FiTrash2 size={28} className="text-red-500 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-center text-gray-900">Delete Event?</h3>
-            <p className="text-center text-gray-600 mt-2 mb-6">
-              This action cannot be undone.
-            </p>
+          <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-[#e2e8f0]">
+            <FiTrash2 size={28} className="text-rose-500 mx-auto mb-4" />
+            <h3 className="text-xl font-bold text-center text-[#0f172a]">Delete Event?</h3>
+            <p className="text-center text-[#64748b] mt-2 mb-6">This action cannot be undone.</p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm({ show: false, id: null })}
-                className="flex-1 border rounded-xl py-2 font-semibold"
+                className="flex-1 border border-[#e2e8f0] rounded-xl py-2 font-semibold text-[#0f172a] hover:bg-[#f8fafc]"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDelete(deleteConfirm.id)}
-                className="flex-1 bg-red-500 hover:bg-red-600 text-white rounded-xl py-2 font-semibold"
+                className="flex-1 bg-rose-600 hover:bg-rose-700 text-white rounded-xl py-2 font-semibold"
               >
                 Delete
               </button>
@@ -257,29 +253,30 @@ const AllEvents = () => {
         </div>
       )}
 
-      {/* GlamCart Styles */}
+      {/* Elaris Styles */}
       <style jsx global>{`
         .gc_dot {
           width: 10px;
           height: 10px;
           border-radius: 999px;
-          background: linear-gradient(90deg, #ec4899, #8b5cf6);
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
         }
         .gc_card {
-          border-radius: 18px;
-          border: 1px solid #e5e7eb;
-          background: #fff;
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+          border-radius: 20px;
+          border: 1px solid #e2e8f0;
+          background: #ffffff;
+          box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
         }
         .gc_cardTopLine {
-          height: 5px;
-          background: linear-gradient(90deg, #ec4899, #a855f7, #8b5cf6);
+          height: 4px;
+          background: linear-gradient(90deg, #22c55e, #38bdf8, #0ea5e9);
         }
         .gc_price {
           font-weight: 900;
           padding: 6px 10px;
           border-radius: 999px;
-          background: rgba(236, 72, 153, 0.12);
+          background: rgba(56, 189, 248, 0.18);
+          color: #0f172a;
         }
         .gc_pill {
           padding: 6px 10px;
@@ -288,23 +285,25 @@ const AllEvents = () => {
           font-size: 12px;
         }
         .gc_ok {
-          background: rgba(22, 163, 74, 0.12);
-          color: #166534;
+          background: rgba(34, 197, 94, 0.16);
+          color: #15803d;
         }
         .gc_low {
-          background: rgba(225, 29, 72, 0.12);
-          color: #9f1239;
+          background: rgba(245, 158, 11, 0.18);
+          color: #b45309;
         }
         .gc_iconBtn {
           padding: 8px;
           border-radius: 999px;
-          background: #f3f4f6;
+          background: #f8fafc;
+          color: #0f172a;
+          border: 1px solid #e2e8f0;
         }
         .gc_iconBtnDanger {
           padding: 8px;
           border-radius: 999px;
-          background: #fee2e2;
-          color: #dc2626;
+          background: rgba(244, 63, 94, 0.12);
+          color: #be123c;
         }
         .gc_primaryBtn {
           display: flex;
@@ -313,8 +312,8 @@ const AllEvents = () => {
           padding: 10px 16px;
           border-radius: 14px;
           font-weight: 900;
-          color: #fff;
-          background: linear-gradient(90deg, #ec4899, #8b5cf6);
+          color: #0f172a;
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
         }
       `}</style>
     </div>
@@ -322,3 +321,4 @@ const AllEvents = () => {
 }
 
 export default AllEvents
+

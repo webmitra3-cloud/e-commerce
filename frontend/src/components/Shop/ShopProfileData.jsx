@@ -38,9 +38,9 @@ const ShopProfileData = ({ isOwner }) => {
   }
 
   return (
-    <div className="w-full">
-      {/* GlamCart5 Header + Tabs */}
-      <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+    <div className="w-full bg-[#0b1120] text-slate-100">
+      {/* Elaris5 Header + Tabs */}
+      <div className="rounded-2xl border border-[#1f2937] bg-[#0f172a] shadow-xl overflow-hidden">
         <div className="h-[6px] w-full gc5_topBar" />
 
         <div className="p-4 md:p-6 relative">
@@ -52,10 +52,10 @@ const ShopProfileData = ({ isOwner }) => {
               <div>
                 <div className="inline-flex items-center gap-2">
                   <span className="gc5_dot" />
-                  <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Shop</p>
+                  <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Shop</p>
                 </div>
-                <h2 className="mt-1 text-2xl md:text-3xl font-extrabold text-gray-900">Shop Profile</h2>
-                <p className="text-sm text-gray-600 mt-1">Browse products, events, and reviews.</p>
+                <h2 className="mt-1 text-2xl md:text-3xl font-extrabold text-white">Shop Profile</h2>
+                <p className="text-sm text-slate-300 mt-1">Browse products, events, and reviews.</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -105,17 +105,17 @@ const ShopProfileData = ({ isOwner }) => {
       {/* Content */}
       <div className="mt-6">
         {isLoading ? (
-          <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center shadow-sm">
-            <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center">
-              <div className="w-6 h-6 border-2 border-gray-300 border-t-gray-900 rounded-full animate-spin" />
+          <div className="rounded-2xl border border-[#1f2937] bg-[#0f172a] p-10 text-center shadow-xl">
+            <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#111827] flex items-center justify-center">
+              <div className="w-6 h-6 border-2 border-slate-600 border-t-white rounded-full animate-spin" />
             </div>
-            <p className="text-sm font-semibold text-gray-700">Loading shop data...</p>
+            <p className="text-sm font-semibold text-slate-200">Loading shop data...</p>
           </div>
         ) : (
           <>
             {/* Products */}
             {active === 1 && (
-              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+              <div className="rounded-2xl border border-[#1f2937] bg-[#0f172a] shadow-xl overflow-hidden">
                 <div className="p-4 md:p-6">
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {products && products.length > 0 ? (
@@ -126,11 +126,11 @@ const ShopProfileData = ({ isOwner }) => {
                       ))
                     ) : (
                       <div className="col-span-full flex flex-col items-center justify-center py-12 text-center">
-                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                          <FiPackage className="text-gray-700 text-2xl" />
+                        <div className="w-16 h-16 bg-[#111827] rounded-full flex items-center justify-center mb-4 border border-[#1f2937]">
+                          <FiPackage className="text-slate-200 text-2xl" />
                         </div>
-                        <h3 className="text-lg font-extrabold text-gray-900">No Products Available</h3>
-                        <p className="text-sm text-gray-600 mt-1">This shop hasn&apos;t added any products yet.</p>
+                        <h3 className="text-lg font-extrabold text-white">No Products Available</h3>
+                        <p className="text-sm text-slate-300 mt-1">This shop hasn&apos;t added any products yet.</p>
                       </div>
                     )}
                   </div>
@@ -140,7 +140,7 @@ const ShopProfileData = ({ isOwner }) => {
 
             {/* Events */}
             {active === 2 && (
-              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+              <div className="rounded-2xl border border-[#1f2937] bg-[#0f172a] shadow-xl overflow-hidden">
                 <div className="p-4 md:p-6">
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {events && events.length > 0 ? (
@@ -151,11 +151,11 @@ const ShopProfileData = ({ isOwner }) => {
                       ))
                     ) : (
                       <div className="col-span-full flex flex-col items-center justify-center py-12 text-center">
-                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                          <FiCalendar className="text-gray-700 text-2xl" />
+                        <div className="w-16 h-16 bg-[#111827] rounded-full flex items-center justify-center mb-4 border border-[#1f2937]">
+                          <FiCalendar className="text-slate-200 text-2xl" />
                         </div>
-                        <h3 className="text-lg font-extrabold text-gray-900">No Events Available</h3>
-                        <p className="text-sm text-gray-600 mt-1">
+                        <h3 className="text-lg font-extrabold text-white">No Events Available</h3>
+                        <p className="text-sm text-slate-300 mt-1">
                           This shop doesn&apos;t have any running events at the moment.
                         </p>
                       </div>
@@ -167,7 +167,7 @@ const ShopProfileData = ({ isOwner }) => {
 
             {/* Reviews */}
             {active === 3 && (
-              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+              <div className="rounded-2xl border border-[#1f2937] bg-[#0f172a] shadow-xl overflow-hidden">
                 <div className="p-4 md:p-6">
                   {allReviews && allReviews.length > 0 ? (
                     <div className="space-y-4">
@@ -180,28 +180,28 @@ const ShopProfileData = ({ isOwner }) => {
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-2 flex-wrap">
-                              <h1 className="font-extrabold text-gray-900 truncate">{item.user.name}</h1>
+                              <h1 className="font-extrabold text-white truncate">{item.user.name}</h1>
                               <div className="shrink-0">
                                 <Ratings rating={item.rating} />
                               </div>
                             </div>
 
                             <div className="gc5_reviewBubble">
-                              <p className="text-sm font-semibold text-gray-800 break-words">{item?.comment}</p>
+                              <p className="text-sm font-semibold text-slate-100 break-words">{item?.comment}</p>
                             </div>
 
-                            <p className="text-xs font-semibold text-gray-500 mt-2">2 days ago</p>
+                            <p className="text-xs font-semibold text-slate-400 mt-2">2 days ago</p>
                           </div>
                         </div>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center py-12 text-center">
-                      <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                        <FiStar className="text-gray-700 text-2xl" />
+                      <div className="w-16 h-16 bg-[#111827] rounded-full flex items-center justify-center mb-4 border border-[#1f2937]">
+                        <FiStar className="text-slate-200 text-2xl" />
                       </div>
-                      <h3 className="text-lg font-extrabold text-gray-900">No Reviews Yet</h3>
-                      <p className="text-sm text-gray-600 mt-1">This shop hasn&apos;t received any reviews yet.</p>
+                      <h3 className="text-lg font-extrabold text-white">No Reviews Yet</h3>
+                      <p className="text-sm text-slate-300 mt-1">This shop hasn&apos;t received any reviews yet.</p>
                     </div>
                   )}
                 </div>
@@ -211,18 +211,18 @@ const ShopProfileData = ({ isOwner }) => {
         )}
       </div>
 
-      {/* GlamCart5 CSS */}
+      {/* Elaris5 CSS */}
       <style jsx global>{`
         .gc5_topBar {
-          background: linear-gradient(90deg, #ec4899, #a855f7, #7c3aed);
+          background: linear-gradient(90deg, #22c55e, #38bdf8, #0ea5e9);
         }
 
         .gc5_glow {
           position: absolute;
           inset: -60px;
-          background: radial-gradient(circle at 18% 24%, rgba(236, 72, 153, 0.16), transparent 45%),
-            radial-gradient(circle at 72% 18%, rgba(168, 85, 247, 0.16), transparent 45%),
-            radial-gradient(circle at 60% 85%, rgba(124, 58, 237, 0.12), transparent 45%);
+          background: radial-gradient(circle at 18% 24%, rgba(34, 197, 94, 0.18), transparent 45%),
+            radial-gradient(circle at 72% 18%, rgba(56, 189, 248, 0.18), transparent 45%),
+            radial-gradient(circle at 60% 85%, rgba(14, 116, 144, 0.2), transparent 45%);
           pointer-events: none;
         }
 
@@ -230,8 +230,8 @@ const ShopProfileData = ({ isOwner }) => {
           width: 10px;
           height: 10px;
           border-radius: 999px;
-          background: linear-gradient(90deg, #ec4899, #a855f7);
-          box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
+          box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
           display: inline-block;
         }
 
@@ -241,16 +241,16 @@ const ShopProfileData = ({ isOwner }) => {
           gap: 8px;
           padding: 10px 12px;
           border-radius: 14px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: #fff;
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          background: #0b1120;
           font-weight: 900;
-          color: #111827;
-          box-shadow: 0 10px 20px rgba(17, 24, 39, 0.08);
+          color: #e2e8f0;
+          box-shadow: 0 10px 20px rgba(2, 6, 23, 0.4);
           transition: 160ms ease;
         }
         .gc5_btn:hover {
           transform: translateY(-1px);
-          box-shadow: 0 14px 28px rgba(17, 24, 39, 0.12);
+          box-shadow: 0 14px 28px rgba(2, 6, 23, 0.5);
         }
 
         .gc5_btnPrimary {
@@ -261,15 +261,15 @@ const ShopProfileData = ({ isOwner }) => {
           border-radius: 16px;
           font-weight: 900;
           color: #fff;
-          background: linear-gradient(90deg, #ec4899, #a855f7, #7c3aed);
-          box-shadow: 0 18px 30px rgba(17, 24, 39, 0.16);
-          border: 1px solid rgba(255, 255, 255, 0.25);
+          background: linear-gradient(90deg, #22c55e, #38bdf8, #0ea5e9);
+          box-shadow: 0 18px 30px rgba(2, 6, 23, 0.6);
+          border: 1px solid rgba(148, 163, 184, 0.25);
           transition: 160ms ease;
           white-space: nowrap;
         }
         .gc5_btnPrimary:hover {
           transform: translateY(-1px);
-          box-shadow: 0 22px 40px rgba(17, 24, 39, 0.2);
+          box-shadow: 0 22px 40px rgba(2, 6, 23, 0.7);
         }
 
         .gc5_tab {
@@ -278,25 +278,20 @@ const ShopProfileData = ({ isOwner }) => {
           gap: 10px;
           padding: 10px 12px;
           border-radius: 16px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: #fff;
-          color: #111827;
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          background: #0b1120;
+          color: #e2e8f0;
           font-weight: 900;
           transition: 160ms ease;
         }
         .gc5_tab:hover {
           transform: translateY(-1px);
-          box-shadow: 0 14px 28px rgba(17, 24, 39, 0.1);
+          box-shadow: 0 14px 28px rgba(2, 6, 23, 0.5);
         }
         .gc5_tabActive {
-          background: linear-gradient(
-            90deg,
-            rgba(236, 72, 153, 0.1),
-            rgba(168, 85, 247, 0.1),
-            rgba(124, 58, 237, 0.08)
-          );
-          border-color: rgba(168, 85, 247, 0.35);
-          box-shadow: 0 16px 30px rgba(17, 24, 39, 0.12);
+          background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.18));
+          border-color: rgba(56, 189, 248, 0.35);
+          box-shadow: 0 16px 30px rgba(2, 6, 23, 0.6);
         }
 
         .gc5_tabIcon {
@@ -306,12 +301,12 @@ const ShopProfileData = ({ isOwner }) => {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: rgba(17, 24, 39, 0.06);
-          color: #111827;
+          background: rgba(148, 163, 184, 0.12);
+          color: #e2e8f0;
         }
         .gc5_tabIconActive {
-          background: linear-gradient(90deg, rgba(236, 72, 153, 0.18), rgba(168, 85, 247, 0.18));
-          color: #111827;
+          background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.2));
+          color: #e2e8f0;
         }
 
         .gc5_tabText {
@@ -324,13 +319,13 @@ const ShopProfileData = ({ isOwner }) => {
           font-size: 12px;
           padding: 6px 10px;
           border-radius: 999px;
-          background: rgba(17, 24, 39, 0.06);
-          border: 1px solid rgba(0, 0, 0, 0.06);
+          background: rgba(148, 163, 184, 0.14);
+          border: 1px solid rgba(148, 163, 184, 0.2);
           line-height: 1;
         }
         .gc5_tabCountActive {
-          background: linear-gradient(90deg, rgba(236, 72, 153, 0.16), rgba(168, 85, 247, 0.16));
-          border-color: rgba(168, 85, 247, 0.25);
+          background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.2));
+          border-color: rgba(56, 189, 248, 0.3);
         }
 
         .gc5_reviewCard {
@@ -338,14 +333,9 @@ const ShopProfileData = ({ isOwner }) => {
           gap: 14px;
           padding: 14px;
           border-radius: 18px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: linear-gradient(
-            90deg,
-            rgba(236, 72, 153, 0.05),
-            rgba(168, 85, 247, 0.05),
-            rgba(124, 58, 237, 0.04)
-          );
-          box-shadow: 0 12px 26px rgba(17, 24, 39, 0.08);
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(56, 189, 248, 0.12));
+          box-shadow: 0 12px 26px rgba(2, 6, 23, 0.5);
         }
 
         .gc5_reviewAvatar {
@@ -353,17 +343,17 @@ const ShopProfileData = ({ isOwner }) => {
           height: 58px;
           border-radius: 999px;
           object-fit: cover;
-          border: 2px solid rgba(0, 0, 0, 0.06);
-          box-shadow: 0 10px 18px rgba(17, 24, 39, 0.12);
+          border: 2px solid rgba(148, 163, 184, 0.2);
+          box-shadow: 0 10px 18px rgba(2, 6, 23, 0.5);
         }
 
         .gc5_reviewBubble {
           margin-top: 10px;
           border-radius: 16px;
           padding: 10px 12px;
-          background: #fff;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          box-shadow: 0 10px 18px rgba(17, 24, 39, 0.06);
+          background: #0b1120;
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          box-shadow: 0 10px 18px rgba(2, 6, 23, 0.5);
         }
       `}</style>
     </div>
@@ -371,3 +361,4 @@ const ShopProfileData = ({ isOwner }) => {
 }
 
 export default ShopProfileData
+

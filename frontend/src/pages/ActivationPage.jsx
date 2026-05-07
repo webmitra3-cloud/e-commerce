@@ -24,7 +24,7 @@ const ActivationPage = () => {
       };
       sendRequest();
     }
-  }, []);
+  }, [activation_token]);
 
   return (
     <div
@@ -46,3 +46,4 @@ const ActivationPage = () => {
 };
 
 export default ActivationPage;
+

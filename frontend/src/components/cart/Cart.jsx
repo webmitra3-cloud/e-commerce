@@ -20,7 +20,7 @@ const Cart = ({ setOpenCart }) => {
   const quantityChangeHandler = (data) => dispatch(addTocart(data))
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[999] flex items-center justify-center">
       {/* Backdrop */}
       <button
         aria-label="Close cart"
@@ -29,17 +29,17 @@ const Cart = ({ setOpenCart }) => {
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/40 bg-white/70 shadow-[0_30px_90px_rgba(0,0,0,0.25)] backdrop-blur-xl">
+      <div className="relative w-full max-w-3xl h-full sm:h-auto overflow-hidden rounded-none sm:rounded-[32px] border border-white/40 bg-white/85 shadow-[0_30px_90px_rgba(0,0,0,0.25)] backdrop-blur-xl">
         {/* Top Bar */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/40 bg-white/60 px-6 py-4 backdrop-blur-xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/40 bg-white/70 px-6 py-4 backdrop-blur-xl">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-gradient-to-r from-[#ff5aa5] to-[#7b61ff] text-white flex items-center justify-center shadow-md">
+            <div className="h-10 w-10 rounded-2xl bg-[var(--brand-forest)] text-white flex items-center justify-center shadow-md">
               <FiShoppingBag size={18} />
             </div>
             <div>
-              <h2 className="text-lg font-extrabold text-[#14152b]">Your Bag</h2>
-              <p className="text-xs text-[#6b6f86]">
-                {cart?.length || 0} item{cart?.length === 1 ? "" : "s"} • Beauty checkout experience ✨
+              <h2 className="text-lg font-extrabold text-[var(--brand-ink)]">Your Bag</h2>
+              <p className="text-xs text-gray-500">
+                {cart?.length || 0} item{cart?.length === 1 ? "" : "s"} ready for checkout
               </p>
             </div>
           </div>
@@ -49,24 +49,24 @@ const Cart = ({ setOpenCart }) => {
             className="h-10 w-10 rounded-full bg-white/80 border border-white/60 hover:bg-white shadow-sm flex items-center justify-center transition"
             title="Close"
           >
-            <RxCross1 className="text-[#14152b]" size={20} />
+            <RxCross1 className="text-[var(--brand-ink)]" size={20} />
           </button>
         </div>
 
         {/* Content */}
         {cart?.length === 0 ? (
           <div className="p-10 flex flex-col items-center justify-center text-center">
-            <div className="h-20 w-20 rounded-3xl bg-[#f3f4ff] flex items-center justify-center mb-5">
-              <BsCartX size={44} className="text-[#7b61ff]" />
+            <div className="h-20 w-20 rounded-3xl bg-[var(--brand-mist)] flex items-center justify-center mb-5">
+              <BsCartX size={44} className="text-[var(--brand-forest)]" />
             </div>
-            <h3 className="text-2xl font-extrabold text-[#14152b]">Your bag is empty</h3>
-            <p className="text-[#6b6f86] mt-2 max-w-md">
-              Add some products and come back — your favorites deserve a place here.
+            <h3 className="text-2xl font-extrabold text-[var(--brand-ink)]">Your bag is empty</h3>
+            <p className="text-gray-500 mt-2 max-w-md">
+              Add some products and come back, your favorites deserve a place here.
             </p>
 
             <button
               onClick={() => setOpenCart(false)}
-              className="mt-6 px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5aa5] to-[#7b61ff] text-white font-semibold shadow-md hover:shadow-lg transition"
+              className="mt-6 px-6 py-3 rounded-xl bg-[var(--brand-forest)] text-white font-semibold shadow-md hover:shadow-lg transition"
             >
               Continue Shopping
             </button>
@@ -76,9 +76,9 @@ const Cart = ({ setOpenCart }) => {
             {/* Left: items */}
             <div className="min-h-[320px]">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base font-bold text-[#14152b]">Items</h3>
-                <span className="text-xs px-3 py-1 rounded-full bg-white/70 border border-white/50 text-[#6b6f86]">
-                  Swipe / scroll
+                <h3 className="text-base font-bold text-[var(--brand-ink)]">Items</h3>
+                <span className="text-xs px-3 py-1 rounded-full bg-white/70 border border-white/50 text-gray-500">
+                  Scroll to view
                 </span>
               </div>
 
@@ -97,44 +97,44 @@ const Cart = ({ setOpenCart }) => {
             {/* Right: summary */}
             <div className="lg:sticky lg:top-[90px] h-fit">
               <div className="rounded-2xl bg-white/70 border border-white/50 shadow-sm p-5">
-                <h3 className="text-base font-extrabold text-[#14152b]">Order Summary</h3>
+                <h3 className="text-base font-extrabold text-[var(--brand-ink)]">Order Summary</h3>
 
                 <div className="mt-4 space-y-3 text-sm">
-                  <div className="flex justify-between text-[#6b6f86]">
+                  <div className="flex justify-between text-gray-500">
                     <span>Subtotal</span>
-                    <span className="font-semibold text-[#14152b]">Rs.{totalPrice.toLocaleString()}</span>
+                    <span className="font-semibold text-[var(--brand-ink)]">Rs.{totalPrice.toLocaleString()}</span>
                   </div>
 
-                  <div className="flex justify-between text-[#6b6f86]">
+                  <div className="flex justify-between text-gray-500">
                     <span>Shipping</span>
-                    <span className="font-semibold text-[#14152b]">Calculated at checkout</span>
+                    <span className="font-semibold text-[var(--brand-ink)]">Calculated at checkout</span>
                   </div>
 
                   <div className="h-px bg-white/70" />
 
                   <div className="flex justify-between">
-                    <span className="text-[#14152b] font-bold">Estimated Total</span>
-                    <span className="text-[#14152b] font-extrabold text-lg">
+                    <span className="text-[var(--brand-ink)] font-bold">Estimated Total</span>
+                    <span className="text-[var(--brand-ink)] font-extrabold text-lg">
                       Rs.{totalPrice.toLocaleString()}
                     </span>
                   </div>
                 </div>
 
                 <Link to="/checkout" className="block mt-5">
-                  <button className="w-full py-3 rounded-xl bg-gradient-to-r from-[#14152b] to-[#7b61ff] text-white font-semibold shadow-md hover:shadow-lg transition">
+                  <button className="w-full py-3 rounded-xl bg-[var(--brand-forest)] text-white font-semibold shadow-md hover:shadow-lg transition">
                     Proceed to Checkout
                   </button>
                 </Link>
 
                 <button
                   onClick={() => setOpenCart(false)}
-                  className="w-full mt-3 py-3 rounded-xl border border-white/60 bg-white/60 text-[#14152b] font-semibold hover:bg-white transition"
+                  className="w-full mt-3 py-3 rounded-xl border border-white/60 bg-white/60 text-[var(--brand-ink)] font-semibold hover:bg-white transition"
                 >
                   Continue Shopping
                 </button>
 
-                <div className="mt-4 text-xs text-[#6b6f86] bg-white/50 border border-white/50 rounded-xl p-3">
-                  Tip: Add more items to enjoy a smoother single checkout ✨
+                <div className="mt-4 text-xs text-gray-500 bg-white/50 border border-white/50 rounded-xl p-3">
+                  Tip: Add more items to enjoy a smoother single checkout.
                 </div>
               </div>
             </div>
@@ -172,15 +172,7 @@ const CartSingle = ({ data, quantityChangeHandler, removeFromCartHandler }) => {
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-white/50 bg-white/70 p-4 shadow-sm hover:shadow-md transition">
       {/* decorative gradient corner */}
-      <div className="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-gradient-to-r from-[#ff5aa5]/40 to-[#7b61ff]/40 blur-2xl" />
-
-      <button
-        onClick={() => removeFromCartHandler(data)}
-        className="absolute right-3 top-3 h-9 w-9 rounded-full bg-white/70 border border-white/60 hover:bg-white flex items-center justify-center transition"
-        title="Remove"
-      >
-        <RxCross1 size={18} className="text-[#14152b]" />
-      </button>
+      <div className="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-[var(--brand-sage)]/40 blur-2xl" />
 
       <div className="flex gap-4">
         {/* Image */}
@@ -194,9 +186,18 @@ const CartSingle = ({ data, quantityChangeHandler, removeFromCartHandler }) => {
 
         {/* Info */}
         <div className="flex-1">
-          <h4 className="font-bold text-[#14152b] leading-snug line-clamp-1">{data?.name}</h4>
-          <p className="text-xs text-[#6b6f86] mt-1">
-            Rs.{data.discountPrice.toLocaleString()} • In stock: {data.stock}
+          <div className="flex items-start justify-between gap-3">
+            <h4 className="font-bold text-[var(--brand-ink)] leading-snug line-clamp-2">{data?.name}</h4>
+            <button
+              onClick={() => removeFromCartHandler(data)}
+              className="h-8 w-8 rounded-full bg-white/80 border border-white/70 hover:bg-white flex items-center justify-center transition flex-shrink-0"
+              title="Remove"
+            >
+              <RxCross1 size={16} className="text-[var(--brand-ink)]" />
+            </button>
+          </div>
+          <p className="text-xs text-gray-500 mt-1">
+            Rs.{data.discountPrice.toLocaleString()} | In stock: {data.stock}
           </p>
 
           <div className="mt-3 flex items-center justify-between gap-3">
@@ -206,21 +207,21 @@ const CartSingle = ({ data, quantityChangeHandler, removeFromCartHandler }) => {
                 onClick={decrement}
                 className="h-10 w-10 flex items-center justify-center hover:bg-white transition"
               >
-                <HiOutlineMinus className="text-[#14152b]" />
+                <HiOutlineMinus className="text-[var(--brand-ink)]" />
               </button>
-              <div className="min-w-[40px] text-center font-bold text-[#14152b]">{value}</div>
+              <div className="min-w-[40px] text-center font-bold text-[var(--brand-ink)]">{value}</div>
               <button
                 onClick={increment}
                 className="h-10 w-10 flex items-center justify-center hover:bg-white transition"
               >
-                <HiPlus className="text-[#14152b]" />
+                <HiPlus className="text-[var(--brand-ink)]" />
               </button>
             </div>
 
             {/* Price */}
             <div className="text-right">
-              <p className="text-xs text-[#6b6f86]">Total</p>
-              <p className="text-lg font-extrabold text-[#14152b]">
+              <p className="text-xs text-gray-500">Total</p>
+              <p className="text-lg font-extrabold text-[var(--brand-ink)]">
                 Rs.{total.toLocaleString()}
               </p>
             </div>
@@ -232,3 +233,5 @@ const CartSingle = ({ data, quantityChangeHandler, removeFromCartHandler }) => {
 }
 
 export default Cart
+
+

@@ -1,7 +1,7 @@
 import React from "react"
 import { Button } from "@material-ui/core"
 import { DataGrid } from "@material-ui/data-grid"
-import { useEffect, useState, useCallback } from "react" // ✅ add useCallback
+import { useEffect, useState, useCallback } from "react" // add useCallback
 import { AiOutlineDelete, AiOutlineEye } from "react-icons/ai"
 import { useDispatch, useSelector } from "react-redux"
 import { Link } from "react-router-dom"
@@ -25,7 +25,7 @@ const AllProducts = () => {
     setLocalProducts(products)
   }, [products])
 
-  // ✅ ONLY CHANGE: wrap handleDelete in useCallback
+  // ONLY CHANGE: wrap handleDelete in useCallback
   const handleDelete = useCallback(
     async (id) => {
       const confirmDelete = window.confirm("Are you sure you want to delete this product?")
@@ -51,7 +51,7 @@ const AllProducts = () => {
       minWidth: 180,
       flex: 1.4,
       renderCell: (params) => {
-        return <div className="font-medium text-[#1a2240]">{params.value}</div>
+        return <div className="font-medium text-[#0f172a]">{params.value}</div>
       },
     },
     {
@@ -60,7 +60,7 @@ const AllProducts = () => {
       minWidth: 100,
       flex: 0.6,
       renderCell: (params) => {
-        return <div className="font-semibold text-[#3d569a]">{params.value}</div>
+        return <div className="font-semibold text-[#0f172a]">{params.value}</div>
       },
     },
     {
@@ -71,7 +71,7 @@ const AllProducts = () => {
       flex: 0.5,
       renderCell: (params) => {
         return (
-          <div className={`font-medium ${params.value < 10 ? "text-red-500" : "text-green-600"}`}>{params.value}</div>
+          <div className={`font-medium ${params.value < 10 ? "text-rose-300" : "text-emerald-300"}`}>{params.value}</div>
         )
       },
     },
@@ -82,7 +82,7 @@ const AllProducts = () => {
       minWidth: 130,
       flex: 0.6,
       renderCell: (params) => {
-        return <div className="font-medium text-[#334580]">{params.value}</div>
+        return <div className="font-medium text-[#64748b]">{params.value}</div>
       },
     },
     {
@@ -94,8 +94,8 @@ const AllProducts = () => {
       renderCell: (params) => {
         return (
           <Link to={`/product/${params.id}`}>
-            <Button className="!p-2 !min-w-[40px] !rounded-full hover:!bg-[#f0f4fa]">
-              <AiOutlineEye size={20} className="text-[#3d569a]" />
+            <Button className="!p-2 !min-w-[40px] !rounded-full hover:!bg-[#f1f5f9]">
+              <AiOutlineEye size={20} className="text-[#0f172a]" />
             </Button>
           </Link>
         )
@@ -111,9 +111,9 @@ const AllProducts = () => {
         return (
           <Button
             onClick={() => handleDelete(params.id)}
-            className="!p-2 !min-w-[40px] !rounded-full hover:!bg-[#fff3f3]"
+            className="!p-2 !min-w-[40px] !rounded-full hover:!bg-rose-500/15"
           >
-            <AiOutlineDelete size={20} className="text-red-500" />
+            <AiOutlineDelete size={20} className="text-rose-300" />
           </Button>
         )
       },
@@ -138,16 +138,24 @@ const AllProducts = () => {
       {isLoading ? (
         <Loader />
       ) : (
-        <div className="w-full px-8 pt-6 mt-6">
-          <h2 className="text-2xl font-bold text-[#1a2240] mb-6">All Products</h2>
-          <div className="bg-white rounded-xl shadow-md border border-[#dce5f3] overflow-hidden">
+        <div className="w-full px-4 md:px-8 pt-6 mt-6 bg-white text-[#0f172a]">
+          <div className="mb-6 flex flex-col gap-2">
+            <div className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#22c55e] to-[#38bdf8]" />
+              <p className="text-xs font-semibold tracking-[0.3em] text-[#94a3b8] uppercase">Catalog</p>
+            </div>
+            <h2 className="text-2xl font-extrabold text-[#0f172a]">All Products</h2>
+            <p className="text-sm text-[#64748b]">Manage your storefront inventory and availability.</p>
+          </div>
+
+          <div className="bg-white rounded-3xl shadow-sm border border-[#e2e8f0] overflow-hidden">
             <DataGrid
               rows={row}
               columns={columns}
               pageSize={10}
               disableSelectionOnClick
               autoHeight
-              className="bg-white rounded-xl"
+              className="bg-white rounded-3xl"
             />
           </div>
 
@@ -156,20 +164,21 @@ const AllProducts = () => {
               border: none !important;
             }
             .MuiDataGrid-columnHeaders {
-              background-color: #f0f4fa;
-              color: #1a2240;
-              font-weight: 600;
+              background: #f8fafc;
+              color: #0f172a;
+              font-weight: 700;
+              border-bottom: 1px solid rgba(148, 163, 184, 0.25);
             }
             .MuiDataGrid-footerContainer {
-              background-color: #f0f4fa;
-              border-top: none;
+              background-color: #ffffff;
+              border-top: 1px solid rgba(148, 163, 184, 0.25);
             }
             .MuiDataGrid-cell:focus,
             .MuiDataGrid-cell:focus-within {
               outline: none !important;
             }
             .MuiDataGrid-row:hover {
-              background-color: #f0f4fa !important;
+              background-color: rgba(148, 163, 184, 0.08) !important;
             }
           `}</style>
         </div>
@@ -179,3 +188,5 @@ const AllProducts = () => {
 }
 
 export default AllProducts
+
+

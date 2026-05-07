@@ -16,14 +16,15 @@ const Login = () => {
     e.preventDefault()
 
     await axios
-      .post(
-        `${server}/user/login-user`,
-        { email, password },
-        { withCredentials: true }
-      )
-      .then(() => {
+      .post(`${server}/user/login-user`, { email, password }, { withCredentials: true })
+      .then((res) => {
+        const role = res?.data?.user?.role
         toast.success("Login Success!")
-        navigate("/")
+        if (role === "Admin" || role === "admin") {
+          navigate("/admin/dashboard")
+        } else {
+          navigate("/")
+        }
         window.location.reload(true)
       })
       .catch((err) => {
@@ -32,132 +33,117 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative px-4">
-      {/* Background */}
-      <div className="absolute inset-0 bg-[#0b1020]" />
-      <div className="absolute inset-0 bg-[radial-gradient(800px_500px_at_20%_10%,rgba(236,72,153,0.25),transparent_60%),radial-gradient(800px_500px_at_80%_20%,rgba(139,92,246,0.25),transparent_60%)]" />
-
-      {/* Card */}
-      <div className="relative w-full max-w-md rounded-3xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-[0_25px_60px_-25px_rgba(0,0,0,0.9)] p-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20">
-            <span className="w-2 h-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600" />
-            <span className="text-xs text-white/80 font-semibold tracking-wide">
-              Welcome back
+    <div className="min-h-screen bg-white">
+      <header className="border-b border-[#e2e8f0] bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2">
+            <span className="h-9 w-9 rounded-xl border border-[#e2e8f0] flex items-center justify-center text-[#0f172a] font-black">
+              C
             </span>
+            <span className="text-sm font-bold text-[#0f172a]">Curaluxe</span>
+          </Link>
+          <nav className="flex flex-wrap items-center gap-2 text-sm">
+            <Link to="/" className="px-3 py-1.5 rounded-full border border-[#e2e8f0] text-[#0f172a]">
+              Home
+            </Link>
+            <Link to="/login" className="px-3 py-1.5 rounded-full border border-[#0f172a] bg-[#0f172a] text-white">
+              Login
+            </Link>
+            <Link to="/sign-up" className="px-3 py-1.5 rounded-full border border-[#e2e8f0] text-[#0f172a]">
+              Sign Up
+            </Link>
+            <Link to="/shop-create" className="px-3 py-1.5 rounded-full border border-[#e2e8f0] text-[#0f172a]">
+              Vendor Request
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <div className="min-h-[calc(100vh-72px)] flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-md rounded-2xl border border-[#e2e8f0] bg-white shadow-sm p-8">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f8fafc] border border-[#e2e8f0]">
+              <span className="w-2 h-2 rounded-full bg-[#0ea5e9]" />
+              <span className="text-xs text-[#64748b] font-semibold tracking-wide">Welcome back</span>
+            </div>
+
+            <h2 className="mt-4 text-3xl font-extrabold text-[#0f172a]">Login</h2>
+            <p className="mt-2 text-sm text-[#64748b]">Sign in to continue shopping.</p>
           </div>
 
-          <h2 className="mt-4 text-3xl font-extrabold text-white">
-            Login to GlamCart
-          </h2>
-          <p className="mt-2 text-sm text-white/70">
-            Sign in to continue shopping beauty essentials
-          </p>
-        </div>
-
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-white/80 mb-1">
-              Email address
-            </label>
+            <label className="block text-sm font-medium text-[#0f172a] mb-1">Email address</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="
-                w-full rounded-xl bg-white/10 border border-white/20
-                px-4 py-3 text-white placeholder-white/50
-                outline-none focus:ring-4 focus:ring-pink-500/30
-                focus:border-pink-400/50 transition
-              "
+              className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
               placeholder="you@example.com"
             />
           </div>
 
-          {/* Password */}
           <div>
-            <label className="block text-sm font-medium text-white/80 mb-1">
-              Password
-            </label>
+            <label className="block text-sm font-medium text-[#0f172a] mb-1">Password</label>
             <div className="relative">
               <input
                 type={visible ? "text" : "password"}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="
-                  w-full rounded-xl bg-white/10 border border-white/20
-                  px-4 py-3 text-white placeholder-white/50
-                  outline-none focus:ring-4 focus:ring-pink-500/30
-                  focus:border-pink-400/50 transition
-                "
-                placeholder="••••••••"
+                className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
+                placeholder="Enter your password"
               />
               {visible ? (
                 <AiOutlineEye
                   size={22}
-                  className="absolute right-4 top-3.5 cursor-pointer text-white/70 hover:text-white"
+                  className="absolute right-4 top-3.5 cursor-pointer text-[#64748b] hover:text-[#0f172a]"
                   onClick={() => setVisible(false)}
                 />
               ) : (
                 <AiOutlineEyeInvisible
                   size={22}
-                  className="absolute right-4 top-3.5 cursor-pointer text-white/70 hover:text-white"
+                  className="absolute right-4 top-3.5 cursor-pointer text-[#64748b] hover:text-[#0f172a]"
                   onClick={() => setVisible(true)}
                 />
               )}
             </div>
           </div>
 
-          {/* Options */}
           <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 text-white/70">
+            <label className="flex items-center gap-2 text-[#64748b]">
               <input
                 type="checkbox"
-                className="h-4 w-4 rounded border-white/30 bg-white/10 text-pink-500 focus:ring-pink-500"
+                className="h-4 w-4 rounded border-[#e2e8f0] text-[#0ea5e9] focus:ring-[#0ea5e9]"
               />
               Remember me
             </label>
 
-            <Link
-              to="/forgot-password"
-              className="text-pink-400 hover:text-pink-300 transition"
-            >
+            <Link to="/forgot-password" className="text-[#0ea5e9] hover:underline transition">
               Forgot password?
             </Link>
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
-            className="
-              w-full rounded-xl py-3 font-bold text-white
-              bg-gradient-to-r from-pink-500 to-violet-600
-              hover:brightness-110 transition
-              shadow-[0_15px_35px_-15px_rgba(236,72,153,0.9)]
-            "
+            className="w-full rounded-xl py-3 font-bold text-white bg-[#0f172a] hover:opacity-90 transition"
           >
             Login
           </button>
 
-          {/* Footer */}
-          <div className="text-center text-sm text-white/70">
-            Don’t have an account?
-            <Link
-              to="/sign-up"
-              className="ml-1 text-pink-400 hover:text-pink-300 font-semibold"
-            >
+          <div className="text-center text-sm text-[#64748b]">
+            Do not have an account?
+            <Link to="/sign-up" className="ml-1 text-[#0ea5e9] font-semibold hover:underline">
               Sign Up
             </Link>
           </div>
         </form>
+      </div>
       </div>
     </div>
   )
 }
 
 export default Login
+

@@ -11,9 +11,15 @@ const ErrorHandler = require("../utils/ErrorHandler");
 // create product
 router.post(
   "/create-product",
+  isSeller,
   catchAsyncErrors(async (req, res, next) => {
     try {
       const shopId = req.body.shopId;
+
+      if (String(shopId) !== String(req.seller._id)) {
+        return next(new ErrorHandler("You can only manage your own products", 403));
+      }
+
       const shop = await Shop.findById(shopId);
       if (!shop) {
         return next(new ErrorHandler("Shop Id is invalid!", 400));

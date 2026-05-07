@@ -5,5 +5,19 @@ const KHALTI_CONFIG = {
   TIMEOUT: 15000,
   MAX_RETRIES: 3,
 };
-
 module.exports = KHALTI_CONFIG;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -85,7 +85,7 @@ const TrackOrder = () => {
 
   if (!order) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center text-[#6b6f86]">
+      <div className="min-h-[70vh] flex items-center justify-center text-gray-500">
         Order not found.
       </div>
     )
@@ -96,10 +96,10 @@ const TrackOrder = () => {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-10 text-center">
-          <h1 className="text-3xl font-extrabold text-[#14152b]">
+          <h1 className="text-3xl font-extrabold text-[var(--brand-ink)]">
             Track Your Order
           </h1>
-          <p className="text-sm text-[#6b6f86] mt-2">
+          <p className="text-sm text-gray-500 mt-2">
             Order ID: <span className="font-mono">{order._id}</span>
           </p>
         </div>
@@ -125,7 +125,7 @@ const TrackOrder = () => {
                         isCompleted
                           ? "bg-green-500 text-white"
                           : isActive
-                          ? "bg-gradient-to-r from-[#ff5aa5] to-[#7b61ff] text-white shadow-lg"
+                          ? "bg-gradient-to-r from-[var(--brand-amber)] to-[var(--brand-reef)] text-white shadow-lg"
                           : "bg-[#f0f2ff] text-[#9aa0c3]",
                       ].join(" ")}
                     >
@@ -148,13 +148,13 @@ const TrackOrder = () => {
                     <h3
                       className={`font-bold ${
                         isActive
-                          ? "text-[#14152b]"
-                          : "text-[#6b6f86]"
+                          ? "text-[var(--brand-ink)]"
+                          : "text-gray-500"
                       }`}
                     >
                       {meta.label}
                     </h3>
-                    <p className="text-sm text-[#6b6f86]">
+                    <p className="text-sm text-gray-500">
                       {meta.desc}
                     </p>
 
@@ -175,3 +175,5 @@ const TrackOrder = () => {
 }
 
 export default TrackOrder
+
+

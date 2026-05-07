@@ -49,6 +49,15 @@ router.post(
         orders.push(order);
       }
 
+      // Update product stock and sold_out immediately for standard orders
+      for (const item of cart) {
+        const product = await Product.findById(item._id);
+        if (!product) continue;
+        product.stock = Math.max(0, product.stock - item.qty);
+        product.sold_out += item.qty;
+        await product.save({ validateBeforeSave: false });
+      }
+
       res.status(201).json({
         success: true,
         orders,
@@ -82,8 +91,13 @@ router.get(
 // get all orders of seller
 router.get(
   "/get-seller-all-orders/:shopId",
+  isSeller,
   catchAsyncErrors(async (req, res, next) => {
     try {
+      if (String(req.params.shopId) !== String(req.seller._id)) {
+        return next(new ErrorHandler("You can only view your own orders", 403));
+      }
+
       const orders = await Order.find({
         "cart.shopId": req.params.shopId,
       }).sort({
@@ -111,10 +125,13 @@ router.put(
       if (!order) {
         return next(new ErrorHandler("Order not found with this id", 400));
       }
-      if (req.body.status === "Transferred to delivery partner") {
-        order.cart.forEach(async (o) => {
-          await updateOrder(o._id, o.qty);
-        });
+
+      const sellerOwnsOrder = order.cart.some(
+        (item) => String(item.shopId) === String(req.seller._id)
+      );
+
+      if (!sellerOwnsOrder) {
+        return next(new ErrorHandler("You can only update your own orders", 403));
       }
 
       order.status = req.body.status;
@@ -132,20 +149,10 @@ router.put(
         success: true,
         order,
       });
-
-      async function updateOrder(id, qty) {
-        const product = await Product.findById(id);
-
-        product.stock -= qty;
-        product.sold_out += qty;
-
-        await product.save({ validateBeforeSave: false });
-      }
-
       async function updateSellerInfo(amount) {
         const seller = await Shop.findById(req.seller.id);
         
-        seller.availableBalance = amount;
+        seller.availableBalance += amount;
 
         await seller.save();
       }
@@ -164,6 +171,14 @@ router.put(
 
       if (!order) {
         return next(new ErrorHandler("Order not found with this id", 400));
+      }
+
+      const sellerOwnsOrder = order.cart.some(
+        (item) => String(item.shopId) === String(req.seller._id)
+      );
+
+      if (!sellerOwnsOrder) {
+        return next(new ErrorHandler("You can only update your own orders", 403));
       }
 
       order.status = req.body.status;
@@ -487,6 +502,17 @@ router.post(
 
         const updatedOrders = await Order.find({ _id: { $in: orderIdArray } });
 
+        // Update product stock and sold_out after successful payment
+        for (const order of updatedOrders) {
+          for (const item of order.cart || []) {
+            const product = await Product.findById(item._id);
+            if (!product) continue;
+            product.stock = Math.max(0, product.stock - item.qty);
+            product.sold_out += item.qty;
+            await product.save({ validateBeforeSave: false });
+          }
+        }
+
         res.status(200).json({
           success: true,
           message: "Payment verified and orders updated successfully",
@@ -561,6 +587,49 @@ router.get(
         success: true,
         orders,
       });
+    } catch (error) {
+      return next(new ErrorHandler(error.message, 500));
+    }
+  })
+);
+
+// update order status for admin
+router.put(
+  "/admin-update-order-status/:id",
+  isAuthenticated,
+  isAdmin("Admin"),
+  catchAsyncErrors(async (req, res, next) => {
+    try {
+      const order = await Order.findById(req.params.id);
+
+      if (!order) {
+        return next(new ErrorHandler("Order not found with this id", 400));
+      }
+
+      order.status = req.body.status;
+
+      if (req.body.status === "Delivered") {
+        order.deliveredAt = Date.now();
+        order.paymentInfo.status = "Succeeded";
+        const serviceCharge = order.totalPrice * .10;
+        const shopId = order.cart?.[0]?.shopId;
+        if (shopId) {
+          await updateSellerInfo(shopId, order.totalPrice - serviceCharge);
+        }
+      }
+
+      await order.save({ validateBeforeSave: false });
+
+      res.status(200).json({
+        success: true,
+        order,
+      });
+      async function updateSellerInfo(shopId, amount) {
+        const seller = await Shop.findById(shopId);
+        if (!seller) return;
+        seller.availableBalance += amount;
+        await seller.save();
+      }
     } catch (error) {
       return next(new ErrorHandler(error.message, 500));
     }

@@ -3,12 +3,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import axios from 'axios'
 import { server } from '../../server'
 import { toast } from 'react-toastify'
-import { FiCheckCircle, FiXCircle, FiLoader } from 'react-icons/fi'
 
 const KhaltiVerification = () => {
   const [searchParams] = useSearchParams()
   const [verificationStatus, setVerificationStatus] = useState('loading')
-  const [orderDetails, setOrderDetails] = useState(null)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -47,7 +45,6 @@ const KhaltiVerification = () => {
 
       if (data.success) {
         setVerificationStatus('success')
-        setOrderDetails(data.orders)
         toast.success('Payment verified successfully!')
 
         // Clean up localStorage

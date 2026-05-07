@@ -4,7 +4,7 @@ const router = express.Router();
 const cloudinary = require("cloudinary");
 const ErrorHandler = require("../utils/ErrorHandler");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
-const jwt = require("jsonwebtoken");
+const jwt = require("../utils/simpleJwt");
 const sendMail = require("../utils/sendMail");
 const sendToken = require("../utils/jwtToken");
 const { isAuthenticated, isAdmin } = require("../middleware/auth");
@@ -13,7 +13,8 @@ const { isAuthenticated, isAdmin } = require("../middleware/auth");
 router.post("/create-user", async (req, res, next) => {
   try {
     const { name, email, password, avatar } = req.body;
-    const userEmail = await User.findOne({ email });
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    const userEmail = await User.findOne({ email: normalizedEmail });
 
     if (userEmail) {
       return next(new ErrorHandler("User already exists", 400));
@@ -25,7 +26,7 @@ router.post("/create-user", async (req, res, next) => {
 
     const user = {
       name: name,
-      email: email,
+      email: normalizedEmail,
       password: password,
       avatar: {
         public_id: myCloud.public_id,
@@ -38,6 +39,16 @@ router.post("/create-user", async (req, res, next) => {
     const activationUrl = `http://localhost:3000/activation/${activationToken}`;
 
     try {
+      const skipEmail = String(process.env.SKIP_EMAIL || "").toLowerCase() === "true";
+      if (skipEmail) {
+        console.log(`Activation link for ${user.email}: ${activationUrl}`);
+        return res.status(201).json({
+          success: true,
+          message: "Activation email skipped (dev mode).",
+          activationUrl,
+        });
+      }
+
       await sendMail({
         email: user.email,
         subject: "Activate your account",
@@ -107,12 +118,13 @@ router.post(
   catchAsyncErrors(async (req, res, next) => {
     try {
       const { email, password } = req.body;
+      const normalizedEmail = String(email || "").trim().toLowerCase();
 
       if (!email || !password) {
         return next(new ErrorHandler("Please provide the all fields!", 400));
       }
 
-      const user = await User.findOne({ email }).select("+password");
+      const user = await User.findOne({ email: normalizedEmail }).select("+password");
 
       if (!user) {
         return next(new ErrorHandler("User doesn't exists!", 400));
@@ -160,11 +172,12 @@ router.get(
   "/logout",
   catchAsyncErrors(async (req, res, next) => {
     try {
+      const isProduction = process.env.NODE_ENV === "PRODUCTION";
       res.cookie("token", null, {
         expires: new Date(Date.now()),
         httpOnly: true,
-        sameSite: "none",
-        secure: true,
+        sameSite: isProduction ? "none" : "lax",
+        secure: isProduction,
       });
       res.status(201).json({
         success: true,
@@ -183,8 +196,9 @@ router.put(
   catchAsyncErrors(async (req, res, next) => {
     try {
       const { email, password, phoneNumber, name } = req.body;
+      const normalizedEmail = String(email || "").trim().toLowerCase();
 
-      const user = await User.findOne({ email }).select("+password");
+      const user = await User.findOne({ email: normalizedEmail }).select("+password");
 
       if (!user) {
         return next(new ErrorHandler("User not found", 400));
@@ -199,7 +213,7 @@ router.put(
       }
 
       user.name = name;
-      user.email = email;
+      user.email = normalizedEmail;
       user.phoneNumber = phoneNumber;
 
       await user.save();

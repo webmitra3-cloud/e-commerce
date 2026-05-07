@@ -87,51 +87,70 @@ const ShopSettings = () => {
     }
   }
 
+  const logoutHandler = async () => {
+    try {
+      await axios.get(`${server}/shop/logout`, { withCredentials: true })
+      toast.success("Logged out successfully.")
+      window.location.reload()
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to log out.")
+    }
+  }
+
   return (
-    <div className="w-full min-h-screen px-4 md:px-8 pt-6 mt-6">
+    <div className="w-full min-h-screen px-4 md:px-8 pt-6 mt-6 bg-[#0b1120] text-slate-100">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-2">
             <span className="gc_dot" />
-            <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Settings</p>
+            <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Settings</p>
           </div>
 
           <div className="mt-2 flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900">Shop Settings</h1>
-              <p className="text-sm text-gray-600 mt-1">Update your shop profile, contact info and description.</p>
+              <h1 className="text-2xl md:text-3xl font-extrabold text-white">Shop Settings</h1>
+              <p className="text-sm text-slate-300 mt-1">Update your shop profile, contact info and description.</p>
             </div>
 
-            <button
-              type="submit"
-              form="shop-settings-form"
-              disabled={isSubmitting}
-              className={`hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-extrabold text-white
-                          bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 shadow-lg hover:shadow-xl transition
-                          ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
-            >
-              <FiSave />
-              Save
-            </button>
+            <div className="hidden sm:flex items-center gap-2">
+              <button
+                type="button"
+                onClick={logoutHandler}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-extrabold text-[#0f172a] border border-[#e2e8f0] bg-white hover:bg-[#f8fafc] transition"
+              >
+                Log out
+              </button>
+              <button
+                type="submit"
+                form="shop-settings-form"
+                disabled={isSubmitting}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-extrabold text-white
+                            bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 shadow-lg hover:shadow-xl transition
+                            ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
+              >
+                <FiSave />
+                Save
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Card */}
-        <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-          <div className="h-[5px] w-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600" />
+        <div className="rounded-2xl border border-[#1f2937] bg-[#0f172a] shadow-xl overflow-hidden">
+          <div className="h-[5px] w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500" />
 
           {/* Hero */}
-          <div className="relative px-6 md:px-8 py-6 bg-white">
+          <div className="relative px-6 md:px-8 py-6 bg-[#0f172a]">
             <div className="gc_softGlow" />
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 relative">
               <div>
-                <h2 className="text-xl md:text-2xl font-extrabold text-gray-900">Profile & Branding</h2>
-                <p className="text-sm text-gray-600 mt-1">Your logo and details are visible to customers.</p>
+                <h2 className="text-xl md:text-2xl font-extrabold text-white">Profile & Branding</h2>
+                <p className="text-sm text-slate-300 mt-1">Your logo and details are visible to customers.</p>
               </div>
 
-              <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-gray-50 border border-gray-200 text-xs font-extrabold text-gray-900">
-                <FiInfo className="text-gray-700" />
+              <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-[#0b1120] border border-[#1f2937] text-xs font-extrabold text-slate-200">
+                <FiInfo className="text-slate-300" />
                 Public profile
               </span>
             </div>
@@ -167,8 +186,8 @@ const ShopSettings = () => {
               </div>
 
               <div className="flex-1">
-                <h3 className="text-lg md:text-xl font-extrabold text-gray-900">{seller?.name || "Your Shop"}</h3>
-                <p className="text-sm text-gray-600 mt-1">JPG/PNG/WebP • Max 5MB • Square logo recommended.</p>
+                <h3 className="text-lg md:text-xl font-extrabold text-white">{seller?.name || "Your Shop"}</h3>
+                <p className="text-sm text-slate-300 mt-1">JPG/PNG/WebP - Max 5MB - Square logo recommended.</p>
 
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="gc_stat">
@@ -209,7 +228,7 @@ const ShopSettings = () => {
                     <FiMail className="gc_icon" /> Email Address
                   </label>
                   <input type="email" value={email} className="gc_input gc_readonly" readOnly />
-                  <p className="text-xs text-gray-500 mt-1">Email cannot be changed</p>
+                  <p className="text-xs text-slate-400 mt-1">Email cannot be changed</p>
                 </div>
 
                 <div className="gc_field">
@@ -264,7 +283,7 @@ const ShopSettings = () => {
                     onChange={(e) => setDescription(e.target.value)}
                     className="gc_textarea"
                   />
-                  <p className="text-xs text-gray-500 mt-1">This appears on your shop page.</p>
+                  <p className="text-xs text-slate-400 mt-1">This appears on your shop page.</p>
                 </div>
               </div>
 
@@ -272,66 +291,71 @@ const ShopSettings = () => {
               <div className="gc_infoBox">
                 <FiInfo className="gc_infoIcon" />
                 <div>
-                  <p className="font-extrabold text-gray-900">Tip</p>
-                  <p className="text-sm text-gray-600 mt-1">
+                  <p className="font-extrabold text-white">Tip</p>
+                  <p className="text-sm text-slate-300 mt-1">
                     Keep your logo and contact details accurate to build customer trust.
                   </p>
                 </div>
               </div>
 
               {/* Mobile Save */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`sm:hidden w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl font-extrabold text-white
-                            bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 shadow-lg hover:shadow-xl transition
-                            ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
-              >
-                {isSubmitting ? (
-                  <>
-                    <svg
-                      className="animate-spin -ml-1 mr-1 h-5 w-5 text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      />
-                    </svg>
-                    Updating...
-                  </>
-                ) : (
-                  <>
-                    <FiSave />
-                    Save Changes
-                  </>
-                )}
-              </button>
+              <div className="sm:hidden flex flex-col gap-3">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl font-extrabold text-white
+                              bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 shadow-lg hover:shadow-xl transition
+                              ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <svg
+                        className="animate-spin -ml-1 mr-1 h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        />
+                      </svg>
+                      Updating...
+                    </>
+                  ) : (
+                    <>
+                      <FiSave />
+                      Save Changes
+                    </>
+                  )}
+                </button>
+                <button type="button" onClick={logoutHandler} className="gc_logoutBtn">
+                  Log out
+                </button>
+              </div>
             </form>
           </div>
         </div>
 
-        {/* GlamCart5 theme styles */}
+        {/* Elaris5 theme styles */}
         <style jsx global>{`
           .gc_dot {
             width: 10px;
             height: 10px;
             border-radius: 999px;
-            background: linear-gradient(90deg, #ec4899, #a855f7);
-            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+            background: linear-gradient(90deg, #22c55e, #38bdf8);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
             display: inline-block;
           }
 
           .gc_softGlow {
             position: absolute;
             inset: -60px;
-            background: radial-gradient(circle at 20% 30%, rgba(236, 72, 153, 0.14), transparent 45%),
-              radial-gradient(circle at 70% 20%, rgba(168, 85, 247, 0.14), transparent 45%),
-              radial-gradient(circle at 60% 80%, rgba(124, 58, 237, 0.12), transparent 45%);
+            background: radial-gradient(circle at 20% 30%, rgba(34, 197, 94, 0.16), transparent 45%),
+              radial-gradient(circle at 70% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
+              radial-gradient(circle at 60% 80%, rgba(14, 116, 144, 0.2), transparent 45%);
             pointer-events: none;
           }
 
@@ -340,8 +364,8 @@ const ShopSettings = () => {
             height: 118px;
             border-radius: 999px;
             padding: 4px;
-            background: linear-gradient(135deg, #ec4899, #a855f7, #7c3aed);
-            box-shadow: 0 20px 40px rgba(17, 24, 39, 0.16);
+            background: linear-gradient(135deg, #22c55e, #38bdf8, #0ea5e9);
+            box-shadow: 0 20px 40px rgba(2, 6, 23, 0.5);
             position: relative;
           }
           @media (min-width: 768px) {
@@ -355,8 +379,8 @@ const ShopSettings = () => {
             height: 100%;
             border-radius: 999px;
             overflow: hidden;
-            border: 4px solid #ffffff;
-            background: #f8fafc;
+            border: 4px solid #0b1120;
+            background: #111827;
           }
 
           .gc_fab {
@@ -367,38 +391,33 @@ const ShopSettings = () => {
             place-items: center;
             cursor: pointer;
             color: white;
-            background: linear-gradient(135deg, #ec4899, #a855f7, #7c3aed);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            box-shadow: 0 18px 30px rgba(17, 24, 39, 0.18);
+            background: linear-gradient(135deg, #22c55e, #38bdf8, #0ea5e9);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 18px 30px rgba(2, 6, 23, 0.5);
             transition: transform 160ms ease, box-shadow 160ms ease;
           }
           .gc_fab:hover {
             transform: translateY(-1px);
-            box-shadow: 0 22px 40px rgba(17, 24, 39, 0.22);
+            box-shadow: 0 22px 40px rgba(2, 6, 23, 0.6);
           }
 
           .gc_stat {
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: linear-gradient(
-              90deg,
-              rgba(236, 72, 153, 0.06),
-              rgba(168, 85, 247, 0.06),
-              rgba(124, 58, 237, 0.05)
-            );
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.14), rgba(56, 189, 248, 0.14));
             border-radius: 18px;
             padding: 10px 12px;
-            box-shadow: 0 14px 26px rgba(17, 24, 39, 0.08);
+            box-shadow: 0 14px 26px rgba(2, 6, 23, 0.4);
           }
           .gc_statLabel {
             font-size: 11px;
             font-weight: 900;
-            color: rgba(17, 24, 39, 0.55);
+            color: rgba(226, 232, 240, 0.7);
             letter-spacing: 0.08em;
           }
           .gc_statValue {
             margin-top: 4px;
             font-weight: 900;
-            color: #111827;
+            color: #f8fafc;
             font-size: 13px;
           }
 
@@ -412,32 +431,32 @@ const ShopSettings = () => {
             gap: 8px;
             font-size: 13px;
             font-weight: 900;
-            color: rgba(17, 24, 39, 0.75);
+            color: rgba(226, 232, 240, 0.8);
             margin-bottom: 8px;
           }
           .gc_icon {
-            color: rgba(17, 24, 39, 0.55);
+            color: rgba(226, 232, 240, 0.6);
           }
 
           .gc_input {
             width: 100%;
             padding: 12px 14px;
             border-radius: 16px;
-            border: 1px solid rgba(0, 0, 0, 0.12);
-            background: #fff;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: #0b1120;
             outline: none;
             transition: 160ms ease;
             font-weight: 800;
-            color: #111827;
-            box-shadow: 0 10px 18px rgba(17, 24, 39, 0.05);
+            color: #e2e8f0;
+            box-shadow: 0 10px 18px rgba(2, 6, 23, 0.4);
           }
           .gc_input:focus {
-            border-color: rgba(168, 85, 247, 0.55);
-            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.18), 0 14px 24px rgba(17, 24, 39, 0.06);
+            border-color: rgba(56, 189, 248, 0.6);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 14px 24px rgba(2, 6, 23, 0.5);
           }
           .gc_readonly {
-            background: rgba(248, 250, 252, 0.9);
-            color: rgba(17, 24, 39, 0.55);
+            background: rgba(15, 23, 42, 0.9);
+            color: rgba(226, 232, 240, 0.5);
           }
 
           .gc_textarea {
@@ -445,18 +464,18 @@ const ShopSettings = () => {
             min-height: 120px;
             padding: 12px 14px;
             border-radius: 16px;
-            border: 1px solid rgba(0, 0, 0, 0.12);
-            background: #fff;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: #0b1120;
             outline: none;
             transition: 160ms ease;
             font-weight: 800;
-            color: #111827;
+            color: #e2e8f0;
             resize: vertical;
-            box-shadow: 0 10px 18px rgba(17, 24, 39, 0.05);
+            box-shadow: 0 10px 18px rgba(2, 6, 23, 0.4);
           }
           .gc_textarea:focus {
-            border-color: rgba(236, 72, 153, 0.55);
-            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.16), 0 14px 24px rgba(17, 24, 39, 0.06);
+            border-color: rgba(34, 197, 94, 0.6);
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2), 0 14px 24px rgba(2, 6, 23, 0.5);
           }
 
           .gc_infoBox {
@@ -465,17 +484,28 @@ const ShopSettings = () => {
             align-items: flex-start;
             border-radius: 20px;
             padding: 14px 14px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: linear-gradient(
-              90deg,
-              rgba(236, 72, 153, 0.08),
-              rgba(168, 85, 247, 0.08),
-              rgba(124, 58, 237, 0.07)
-            );
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(56, 189, 248, 0.12));
           }
           .gc_infoIcon {
-            color: #7c3aed;
+            color: #38bdf8;
             margin-top: 2px;
+          }
+
+          .gc_logoutBtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            font-weight: 900;
+            color: #0f172a;
+            transition: 160ms ease;
+          }
+          .gc_logoutBtn:hover {
+            background: #f8fafc;
           }
         `}</style>
       </div>
@@ -484,3 +514,4 @@ const ShopSettings = () => {
 }
 
 export default ShopSettings
+

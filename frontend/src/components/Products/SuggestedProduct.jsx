@@ -27,25 +27,25 @@ const SuggestedProduct = ({ data }) => {
   return (
     <section className="w-full mt-10">
       {/* Beauty Header */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/40 bg-gradient-to-r from-[#ff5aa5]/12 via-white/60 to-[#7b61ff]/12 shadow-[0_24px_80px_rgba(0,0,0,0.10)]">
+      <div className="relative overflow-hidden rounded-3xl border border-white/40 bg-gradient-to-r from-[var(--brand-amber)]/12 via-white/60 to-[var(--brand-reef)]/12 shadow-[0_24px_80px_rgba(0,0,0,0.10)]">
         <div className="px-5 py-5 sm:px-8 sm:py-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-[#6b6f86] uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gray-500 uppercase">
                 Curated for you
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14152b]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--brand-ink)]">
                 You may also love
               </h2>
-              <p className="mt-1 text-sm text-[#6b6f86]">
+              <p className="mt-1 text-sm text-gray-500">
                 Similar picks from <span className="font-semibold">{category}</span>
               </p>
             </div>
 
             {/* Mini chip */}
             <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-2xl bg-white/70 border border-white/60 px-4 py-2">
-              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#ff5aa5] to-[#7b61ff]" />
-              <span className="text-sm font-semibold text-[#14152b]">
+              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[var(--brand-amber)] to-[var(--brand-reef)]" />
+              <span className="text-sm font-semibold text-[var(--brand-ink)]">
                 {items?.length || 0} suggestions
               </span>
             </div>
@@ -76,8 +76,8 @@ const SuggestedProduct = ({ data }) => {
             </>
           ) : (
             <div className="bg-white/70 border border-white/60 rounded-2xl p-8 text-center">
-              <h3 className="text-lg font-extrabold text-[#14152b]">No related products found</h3>
-              <p className="text-sm text-[#6b6f86] mt-1">
+              <h3 className="text-lg font-extrabold text-[var(--brand-ink)]">No related products found</h3>
+              <p className="text-sm text-gray-500 mt-1">
                 Try exploring other categories — we’ll keep recommending the best matches.
               </p>
             </div>
@@ -89,3 +89,5 @@ const SuggestedProduct = ({ data }) => {
 }
 
 export default SuggestedProduct
+
+

@@ -54,8 +54,8 @@ const ProductCard = ({ data, isEvent }) => {
       <div
         className="
           group relative
-          rounded-[26px]
-          border border-gray-200
+          rounded-[28px]
+          border border-[var(--brand-mist)]
           bg-white
           overflow-hidden
           shadow-sm
@@ -63,14 +63,11 @@ const ProductCard = ({ data, isEvent }) => {
           transition-all duration-300
         "
       >
-        {/* Gradient ring (beauty style) */}
         <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition duration-300">
-          <div className="absolute -inset-[2px] rounded-[28px] bg-gradient-to-r from-pink-500/30 via-fuchsia-500/20 to-violet-600/30" />
+          <div className="absolute -inset-[2px] rounded-[30px] bg-[var(--brand-reef)]/12" />
         </div>
 
-        {/* ================= HERO IMAGE ================= */}
         <div className="relative h-[260px]">
-          {/* Image as cover */}
           <Link to={productLink} className="block h-full">
             <img
               src={data?.images?.[0]?.url}
@@ -79,10 +76,8 @@ const ProductCard = ({ data, isEvent }) => {
             />
           </Link>
 
-          {/* Soft overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
-          {/* Wishlist pill (top-left) */}
           <button
             type="button"
             onClick={() => (click ? removeFromWishlistHandler(data) : addToWishlistHandler(data))}
@@ -98,20 +93,18 @@ const ProductCard = ({ data, isEvent }) => {
               text-sm font-semibold text-gray-800
             "
           >
-            {click ? <AiFillHeart size={18} color="#e11d48" /> : <AiOutlineHeart size={18} />}
+            {click ? <AiFillHeart size={18} color="#cf6b5a" /> : <AiOutlineHeart size={18} />}
             <span className="hidden sm:block">{click ? "Saved" : "Save"}</span>
           </button>
 
-          {/* Discount badge (top-right) */}
           {discountPercent ? (
             <div className="absolute top-4 right-4">
-              <span className="px-3 py-2 rounded-full text-xs font-extrabold text-white bg-gradient-to-r from-pink-500 to-violet-600 shadow">
+              <span className="px-3 py-2 rounded-full text-xs font-extrabold text-white bg-[var(--brand-forest)] shadow">
                 -{discountPercent}%
               </span>
             </div>
           ) : null}
 
-          {/* Hover actions in center */}
           <div
             className="
               absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
@@ -141,7 +134,7 @@ const ProductCard = ({ data, isEvent }) => {
               onClick={() => addToCartHandler(data._id)}
               className="
                 px-5 py-2.5 rounded-full
-                bg-gradient-to-r from-[#14152b] to-black
+                bg-[var(--brand-forest)]
                 text-white font-semibold text-sm
                 shadow
                 hover:opacity-95
@@ -151,7 +144,6 @@ const ProductCard = ({ data, isEvent }) => {
             </button>
           </div>
 
-          {/* Bottom chip row */}
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
             <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/20 text-white backdrop-blur border border-white/20">
               {data?.sold_out || 0} sold
@@ -163,31 +155,27 @@ const ProductCard = ({ data, isEvent }) => {
           </div>
         </div>
 
-        {/* ================= CONTENT ================= */}
         <div className="p-5">
-          {/* Product name */}
           <Link to={productLink}>
-            <h3 className="text-[15px] md:text-[16px] font-extrabold text-[#14152b] leading-snug line-clamp-2">
+            <h3 className="text-[15px] md:text-[16px] font-extrabold text-[var(--brand-ink)] leading-snug line-clamp-2">
               {data?.name}
             </h3>
           </Link>
 
-          {/* Price block (beauty tag style) */}
           <div className="mt-3 flex items-center justify-between gap-3">
             <div className="flex items-end gap-2">
-              <span className="text-[18px] font-extrabold text-gray-900">Rs.{finalPrice}</span>
+              <span className="text-[18px] font-extrabold text-[var(--brand-ink)]">Rs.{finalPrice}</span>
 
               {showOriginal ? (
                 <span className="text-sm text-gray-400 line-through">Rs.{data?.originalPrice}</span>
               ) : null}
             </div>
 
-            <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-gray-50 border border-gray-200 text-gray-700">
-              Beauty Pick ✨
+            <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-[var(--brand-mist)] border border-white text-[var(--brand-forest)]">
+              Curaluxe pick
             </span>
           </div>
 
-          {/* Signature row (rating + shop) */}
           <div className="mt-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Ratings rating={data?.ratings} />
@@ -197,7 +185,7 @@ const ProductCard = ({ data, isEvent }) => {
             </div>
 
             <Link to={`/shop/preview/${data?.shop?._id}`}>
-              <span className="text-xs font-bold text-[#3d569a] hover:underline">
+              <span className="text-xs font-bold text-[var(--brand-forest)] hover:underline">
                 {data?.shop?.name}
               </span>
             </Link>
@@ -211,3 +199,4 @@ const ProductCard = ({ data, isEvent }) => {
 }
 
 export default ProductCard
+

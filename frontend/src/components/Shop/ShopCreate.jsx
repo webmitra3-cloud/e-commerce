@@ -53,45 +53,66 @@ const ShopCreate = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative px-4 py-10">
-      {/* Background (GlamCart Seller style) */}
-      <div className="absolute inset-0 bg-[#0b1020]" />
-      <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_18%_10%,rgba(61,86,154,0.22),transparent_60%),radial-gradient(900px_520px_at_85%_18%,rgba(139,92,246,0.22),transparent_60%),radial-gradient(700px_420px_at_50%_100%,rgba(236,72,153,0.14),transparent_60%)]" />
+    <div className="min-h-screen bg-white">
+      <header className="border-b border-[#e2e8f0] bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2">
+            <span className="h-9 w-9 rounded-xl border border-[#e2e8f0] flex items-center justify-center text-[#0f172a] font-black">
+              C
+            </span>
+            <span className="text-sm font-bold text-[#0f172a]">Curaluxe</span>
+          </Link>
+          <nav className="flex flex-wrap items-center gap-2 text-sm">
+            <Link to="/" className="px-3 py-1.5 rounded-full border border-[#e2e8f0] text-[#0f172a]">
+              Home
+            </Link>
+            <Link to="/shop-create" className="px-3 py-1.5 rounded-full border border-[#0f172a] bg-[#0f172a] text-white">
+              Vendor Request
+            </Link>
+            <Link to="/login" className="px-3 py-1.5 rounded-full border border-[#e2e8f0] text-[#0f172a]">
+              User Login
+            </Link>
+            <Link to="/sign-up" className="px-3 py-1.5 rounded-full border border-[#e2e8f0] text-[#0f172a]">
+              User Sign Up
+            </Link>
+          </nav>
+        </div>
+      </header>
 
-      {/* Card */}
-      <div className="relative w-full max-w-[38rem] rounded-3xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-[0_25px_60px_-25px_rgba(0,0,0,0.9)] p-8">
+      <div className="min-h-[calc(100vh-72px)] flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-[38rem] rounded-2xl border border-[#e2e8f0] bg-white shadow-sm p-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20">
-            <span className="w-2 h-2 rounded-full bg-gradient-to-r from-violet-500 to-pink-500" />
-            <span className="text-xs text-white/80 font-semibold tracking-wide">Become a Seller</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f8fafc] border border-[#e2e8f0]">
+            <span className="w-2 h-2 rounded-full bg-[#0ea5e9]" />
+            <span className="text-xs text-[#64748b] font-semibold tracking-wide">Become a Seller</span>
           </div>
 
-          <h2 className="mt-4 text-3xl font-extrabold text-white">Create your shop</h2>
-          <p className="mt-2 text-sm text-white/70">
-            Start selling makeup, skincare, and beauty products on GlamCart
+          <h2 className="mt-4 text-3xl font-extrabold text-[#0f172a]">Create your shop</h2>
+          <p className="mt-2 text-sm text-[#64748b]">
+            Submit your vendor details. An admin must approve the request before any vendor access is enabled.
           </p>
         </div>
 
         {/* Logo upload (new UI) */}
-        <div className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+        <div className="mb-6 rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
           <div className="flex items-center gap-4">
             <div className="relative">
-              <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white/10 border border-white/15 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white border border-[#e2e8f0] flex items-center justify-center">
                 {avatar ? (
                   <img src={avatar || "/placeholder.svg"} alt="logo" className="w-full h-full object-cover" />
                 ) : (
-                  <RxAvatar className="text-white/70" size={34} />
+                  <RxAvatar className="text-[#64748b]" size={34} />
                 )}
               </div>
-              <div className="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 border border-white/20" />
+              <div className="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-[#0ea5e9] border border-white/60" />
             </div>
 
             <div className="flex-1">
-              <p className="text-sm font-semibold text-white">Shop Logo</p>
-              <p className="text-xs text-white/60">Upload your brand identity (PNG/JPG)</p>
+              <p className="text-sm font-semibold text-[#0f172a]">Shop Logo</p>
+              <p className="text-xs text-[#64748b]">Upload your brand identity (PNG/JPG)</p>
 
-              <label className="mt-3 inline-flex cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-white bg-white/10 border border-white/15 hover:bg-white/15 transition">
+              <label className="mt-3 inline-flex cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-[#0f172a] bg-white border border-[#e2e8f0] hover:bg-[#f8fafc] transition">
                 Upload Logo
                 <input
                   type="file"
@@ -110,35 +131,25 @@ const ShopCreate = () => {
           {/* Row 1 */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-medium text-white/80 mb-1">Shop Name</label>
+              <label className="block text-sm font-medium text-[#0f172a] mb-1">Shop Name</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="
-                  w-full rounded-xl bg-white/10 border border-white/20
-                  px-4 py-3 text-white placeholder-white/50
-                  outline-none focus:ring-4 focus:ring-violet-500/30
-                  focus:border-violet-400/50 transition
-                "
+                className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
                 placeholder="Your shop name"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-white/80 mb-1">Phone Number</label>
+              <label className="block text-sm font-medium text-[#0f172a] mb-1">Phone Number</label>
               <input
                 type="number"
                 required
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
-                className="
-                  w-full rounded-xl bg-white/10 border border-white/20
-                  px-4 py-3 text-white placeholder-white/50
-                  outline-none focus:ring-4 focus:ring-violet-500/30
-                  focus:border-violet-400/50 transition
-                "
+                className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
                 placeholder="98XXXXXXXX"
               />
             </div>
@@ -146,37 +157,27 @@ const ShopCreate = () => {
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-white/80 mb-1">Email address</label>
+            <label className="block text-sm font-medium text-[#0f172a] mb-1">Email address</label>
             <input
               type="email"
               autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="
-                w-full rounded-xl bg-white/10 border border-white/20
-                px-4 py-3 text-white placeholder-white/50
-                outline-none focus:ring-4 focus:ring-violet-500/30
-                focus:border-violet-400/50 transition
-              "
+              className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
               placeholder="shop@email.com"
             />
           </div>
 
           {/* Address */}
           <div>
-            <label className="block text-sm font-medium text-white/80 mb-1">Address</label>
+            <label className="block text-sm font-medium text-[#0f172a] mb-1">Address</label>
             <input
               type="text"
               required
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="
-                w-full rounded-xl bg-white/10 border border-white/20
-                px-4 py-3 text-white placeholder-white/50
-                outline-none focus:ring-4 focus:ring-violet-500/30
-                focus:border-violet-400/50 transition
-              "
+              className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
               placeholder="Your shop address"
             />
           </div>
@@ -184,24 +185,19 @@ const ShopCreate = () => {
           {/* Row 2 */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-medium text-white/80 mb-1">Zip Code</label>
+              <label className="block text-sm font-medium text-[#0f172a] mb-1">Zip Code</label>
               <input
                 type="number"
                 required
                 value={zipCode}
                 onChange={(e) => setZipCode(e.target.value)}
-                className="
-                  w-full rounded-xl bg-white/10 border border-white/20
-                  px-4 py-3 text-white placeholder-white/50
-                  outline-none focus:ring-4 focus:ring-violet-500/30
-                  focus:border-violet-400/50 transition
-                "
+                className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
                 placeholder="Zip code"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-white/80 mb-1">Password</label>
+              <label className="block text-sm font-medium text-[#0f172a] mb-1">Password</label>
               <div className="relative">
                 <input
                   type={visible ? "text" : "password"}
@@ -209,24 +205,19 @@ const ShopCreate = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="
-                    w-full rounded-xl bg-white/10 border border-white/20
-                    px-4 py-3 text-white placeholder-white/50
-                    outline-none focus:ring-4 focus:ring-violet-500/30
-                    focus:border-violet-400/50 transition
-                  "
+                  className="w-full rounded-xl border border-[#e2e8f0] px-4 py-3 text-[#0f172a] placeholder-[#94a3b8] outline-none focus:ring-4 focus:ring-[#0ea5e9]/15 focus:border-[#0ea5e9] transition"
                   placeholder="Create password"
                 />
                 {visible ? (
                   <AiOutlineEye
                     size={22}
-                    className="absolute right-4 top-3.5 cursor-pointer text-white/70 hover:text-white"
+                    className="absolute right-4 top-3.5 cursor-pointer text-[#64748b] hover:text-[#0f172a]"
                     onClick={() => setVisible(false)}
                   />
                 ) : (
                   <AiOutlineEyeInvisible
                     size={22}
-                    className="absolute right-4 top-3.5 cursor-pointer text-white/70 hover:text-white"
+                    className="absolute right-4 top-3.5 cursor-pointer text-[#64748b] hover:text-[#0f172a]"
                     onClick={() => setVisible(true)}
                   />
                 )}
@@ -237,34 +228,29 @@ const ShopCreate = () => {
           {/* Submit */}
           <button
             type="submit"
-            className="
-              w-full rounded-xl py-3 font-bold text-white
-              bg-gradient-to-r from-violet-600 to-pink-500
-              hover:brightness-110 transition
-              shadow-[0_15px_35px_-15px_rgba(139,92,246,0.9)]
-            "
+            className="w-full rounded-xl py-3 font-bold text-white bg-[#0f172a] hover:opacity-90 transition"
           >
-            Create Shop ✨
+            Submit Vendor Request
           </button>
 
           {/* Footer */}
-          <div className="text-center text-sm text-white/70">
-            Already have a shop account?
-            <Link to="/shop-login" className="ml-1 text-pink-300 hover:text-pink-200 font-semibold">
-              Sign in
-            </Link>
-          </div>
+          <p className="text-center text-sm text-[#64748b]">
+            Admin approval is required before a vendor account becomes active.
+          </p>
         </form>
 
         {/* Helper */}
-        <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
-          <p className="text-xs text-white/65">
-            Tip: Use a clean logo and complete your store details to build customer trust.
+        <div className="mt-6 rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
+          <p className="text-xs text-[#64748b]">
+            Tip: Submit complete store information so the admin can review and approve the vendor request quickly.
           </p>
         </div>
+      </div>
       </div>
     </div>
   )
 }
 
 export default ShopCreate
+
+

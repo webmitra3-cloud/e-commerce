@@ -12,79 +12,65 @@ const SOCIALS = [
 const Footer = () => {
   return (
     <footer className="relative text-white">
-      {/* Background */}
-      <div className="absolute inset-0 -z-10 bg-[#0b1020]" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_20%_10%,rgba(236,72,153,0.18),transparent_60%),radial-gradient(900px_500px_at_80%_20%,rgba(139,92,246,0.18),transparent_60%),radial-gradient(700px_400px_at_50%_100%,rgba(61,86,154,0.18),transparent_60%)]" />
+      <div className="absolute inset-0 -z-10 bg-[#0a1211]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(820px_460px_at_8%_10%,rgba(31,122,111,0.24),transparent_60%),radial-gradient(760px_420px_at_92%_18%,rgba(245,162,74,0.18),transparent_60%)]" />
 
-      {/* Top divider */}
-      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-
-      {/* ================== Newsletter Card ================== */}
       <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-12">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_20px_80px_-30px_rgba(0,0,0,0.7)]">
-          <div className="absolute inset-0 bg-[radial-gradient(600px_260px_at_15%_20%,rgba(236,72,153,0.25),transparent_60%),radial-gradient(600px_260px_at_85%_30%,rgba(139,92,246,0.22),transparent_60%)]" />
-          <div className="absolute -top-10 -right-10 w-52 h-52 rounded-full bg-gradient-to-r from-pink-500/25 to-violet-600/25 blur-2xl" />
-          <div className="absolute -bottom-10 -left-10 w-52 h-52 rounded-full bg-gradient-to-r from-violet-600/25 to-blue-500/25 blur-2xl" />
-
-          <div className="relative p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            {/* Left text */}
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 bg-white/5">
-                <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-pink-500 to-violet-600" />
-                <span className="text-xs font-semibold text-white/90 tracking-wide">GlamCart Insider</span>
-              </div>
-
-              <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
-                Get beauty drops, deals & skincare tips
-              </h2>
-
-              <p className="mt-2 text-sm sm:text-base text-white/70 max-w-xl">
-                Subscribe for early access to new launches, limited offers, and curated beauty recommendations.
-              </p>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 items-stretch">
+          <div className="rounded-[30px] border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_24px_70px_-30px_rgba(0,0,0,0.7)] p-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 bg-white/5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-gold)]" />
+              <span className="text-xs font-semibold text-white/90 tracking-wide">Insider list</span>
             </div>
-
-            {/* Right form */}
-            <div className="w-full lg:w-[520px]">
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-3 sm:p-4">
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <input
-                    type="email"
-                    required
-                    placeholder="Enter your email"
-                    className="w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-white placeholder:text-white/55 outline-none focus:ring-4 focus:ring-pink-500/20 focus:border-pink-400/40 transition"
-                  />
-                  <button className="rounded-xl px-6 py-3 font-bold bg-gradient-to-r from-pink-500 to-violet-600 hover:brightness-110 transition shadow-[0_12px_30px_-18px_rgba(236,72,153,0.9)] whitespace-nowrap">
-                    Subscribe ✨
-                  </button>
-                </div>
-
-                <p className="mt-3 text-xs text-white/55">No spam. Unsubscribe anytime.</p>
-              </div>
+            <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold leading-tight">
+              Fresh drops + verified essentials, delivered weekly
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-white/70">
+              Simple updates, real pricing, and curated routines for your everyday care.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs text-white/70">
+              <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/10">Verified sellers</span>
+              <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/10">Weekly deals</span>
+              <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/10">No spam</span>
             </div>
+          </div>
+
+          <div className="rounded-[30px] border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_24px_70px_-30px_rgba(0,0,0,0.7)] p-8">
+            <div className="text-xs uppercase tracking-[0.3em] text-white/70 font-semibold">Get updates</div>
+            <div className="mt-4">
+              <label className="text-sm text-white/80">Email address</label>
+              <input
+                type="email"
+                required
+                placeholder="you@example.com"
+                className="mt-2 w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-white placeholder:text-white/55 outline-none focus:ring-4 focus:ring-[var(--brand-gold)]/20 focus:border-[var(--brand-gold)]/40 transition"
+              />
+            </div>
+            <button className="mt-4 w-full rounded-xl px-6 py-3 font-bold bg-[var(--brand-gold)] text-[#1b1b1f] hover:brightness-110 transition shadow-[0_12px_30px_-18px_rgba(241,199,119,0.9)]">
+              Subscribe
+            </button>
+            <p className="mt-3 text-xs text-white/55">We only send helpful updates. Unsubscribe anytime.</p>
           </div>
         </div>
       </div>
 
-      {/* ================== Links Area ================== */}
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-12 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Brand column */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center">
-                <span className="font-extrabold text-white">G</span>
+                <span className="font-extrabold text-white">S</span>
               </div>
               <div>
-                <h3 className="text-xl font-extrabold">GlamCart</h3>
-                <p className="text-xs text-white/60 -mt-0.5">Beauty • Skincare • Glow</p>
+                <h3 className="text-xl font-extrabold">Curaluxe</h3>
+                <p className="text-xs text-white/60 -mt-0.5">Pharmacy and Beauty</p>
               </div>
             </div>
 
             <p className="mt-4 text-sm text-white/70 leading-relaxed max-w-sm">
-              Shop authentic makeup and skincare essentials from trusted global brands — curated for your glow.
+              Shop verified essentials and curated routines from trusted partners across the region.
             </p>
 
-            {/* Social links (✅ no eslint warning) */}
             <div className="mt-5 flex items-center gap-3">
               {SOCIALS.map((s) => (
                 <a
@@ -102,25 +88,24 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Link groups */}
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
             <div>
               <h4 className="text-sm font-bold tracking-wide text-white/90">Company</h4>
               <ul className="mt-4 space-y-3 text-sm text-white/70">
-                <li><Link to="#" className="hover:text-white transition">About GlamCart</Link></li>
+                <li><Link to="#" className="hover:text-white transition">About Curaluxe</Link></li>
                 <li><Link to="#" className="hover:text-white transition">Careers</Link></li>
-                <li><Link to="#" className="hover:text-white transition">Beauty Blog</Link></li>
-                <li><Link to="#" className="hover:text-white transition">Partnerships</Link></li>
+                <li><Link to="#" className="hover:text-white transition">Journal</Link></li>
+                <li><Link to="#" className="hover:text-white transition">Partner Program</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-sm font-bold tracking-wide text-white/90">Shop</h4>
               <ul className="mt-4 space-y-3 text-sm text-white/70">
-                <li><Link to="#" className="hover:text-white transition">Makeup</Link></li>
                 <li><Link to="#" className="hover:text-white transition">Skincare</Link></li>
-                <li><Link to="#" className="hover:text-white transition">Hair Care</Link></li>
-                <li><Link to="#" className="hover:text-white transition">Fragrances</Link></li>
+                <li><Link to="#" className="hover:text-white transition">Pharmacy</Link></li>
+                <li><Link to="#" className="hover:text-white transition">Personal Care</Link></li>
+                <li><Link to="#" className="hover:text-white transition">Supplements</Link></li>
               </ul>
             </div>
 
@@ -128,7 +113,7 @@ const Footer = () => {
               <h4 className="text-sm font-bold tracking-wide text-white/90">Support</h4>
               <ul className="mt-4 space-y-3 text-sm text-white/70">
                 <li><Link to="#" className="hover:text-white transition">Help Center</Link></li>
-                <li><Link to="#" className="hover:text-white transition">Orders & Returns</Link></li>
+                <li><Link to="#" className="hover:text-white transition">Orders and Returns</Link></li>
                 <li><Link to="#" className="hover:text-white transition">Shipping Info</Link></li>
                 <li><Link to="#" className="hover:text-white transition">Track Order</Link></li>
               </ul>
@@ -146,18 +131,17 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div className="mt-10">
           <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
-            <p>© {new Date().getFullYear()} GlamCart. All rights reserved.</p>
+            <p>Copyright {new Date().getFullYear()} Curaluxe. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[var(--brand-gold)] animate-pulse" />
                 Secure checkout
               </span>
-              <span className="hidden sm:inline">•</span>
-              <span>Made for glow ✨</span>
+              <span className="hidden sm:inline">|</span>
+              <span>Designed for everyday care</span>
             </div>
           </div>
         </div>
@@ -167,3 +151,4 @@ const Footer = () => {
 }
 
 export default Footer
+

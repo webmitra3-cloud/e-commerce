@@ -147,7 +147,7 @@ const ProductDetailsCard = ({ setOpen, data }) => {
                   <div className="min-w-0">
                     <p className="font-semibold text-gray-900 truncate">{data.shop?.name}</p>
                     <p className="text-xs text-gray-500">
-                      {data?.ratings || 0} ratings • <span className="text-[#3d569a] font-semibold">View shop</span>
+                      {data?.ratings || 0} ratings • <span className="text-[var(--brand-reef)] font-semibold">View shop</span>
                     </p>
                   </div>
                 </Link>
@@ -263,7 +263,7 @@ const ProductDetailsCard = ({ setOpen, data }) => {
                 <button
                   className="
                     w-full rounded-xl
-                    bg-[#1a2240] hover:bg-black
+                    bg-[var(--brand-forest)] hover:brightness-110
                     text-white font-semibold
                     py-3.5
                     flex items-center justify-center gap-2
@@ -315,3 +315,5 @@ const ProductDetailsCard = ({ setOpen, data }) => {
 }
 
 export default ProductDetailsCard
+
+

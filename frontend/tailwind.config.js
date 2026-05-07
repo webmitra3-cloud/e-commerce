@@ -4,8 +4,8 @@ module.exports = {
   mode: "jit",
   theme: {
     fontFamily: {
-      Roboto: ["Roboto", "sans-serif"],
-      Poppins: ['Poppins', "sans-serif"],
+      Roboto: ["Space Grotesk", "sans-serif"],
+      Poppins: ["Unbounded", "serif"],
     },
     extend: {
       screens: {

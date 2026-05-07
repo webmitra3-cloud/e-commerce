@@ -3,11 +3,18 @@ import { useState } from "react"
 import Footer from "../components/Layout/Footer"
 import Header from "../components/Layout/Header"
 import styles from "../styles/styles"
+import PageHeader from "../components/Layout/PageHeader"
 
 const FAQPage = () => {
   return (
-    <div className="bg-[#f0f4fa] min-h-screen">
+    <div className="bg-[var(--brand-cream)] min-h-screen">
       <Header activeHeading={5} />
+      <PageHeader
+        kicker="Support"
+        title="Frequently asked questions"
+        subtitle="Quick answers for orders, payments, shipping, and account details."
+        align="center"
+      />
       <Faq />
       <Footer />
     </div>
@@ -26,7 +33,7 @@ const Faq = () => {
       question: "What is your return policy?",
       answer:
         "If you're not satisfied with your purchase, we accept returns within 30 days of delivery. To initiate a return, please email us at ",
-      highlight: "supportshoesphere@gmail.com",
+      highlight: "support@elaris.com",
       suffix: " with your order number and a brief explanation of why you're returning the item.",
     },
     {
@@ -37,7 +44,7 @@ const Faq = () => {
     {
       question: "How do I contact customer support?",
       answer: "You can contact our customer support team by emailing us at ",
-      highlight: "shoesphere@gmail.com",
+      highlight: "help@elaris.com",
       suffix: ", or by calling us at ",
       highlight2: "+977 9869672736",
       suffix2: " — available 24/7, Sunday through Saturday.",
@@ -67,24 +74,24 @@ const Faq = () => {
   return (
     <div className={`${styles.section} py-8 sm:py-12 px-4 sm:px-6`}>
       <div className="text-center mb-10 sm:mb-12">
-        <h2 className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-[#1a2240] via-[#3d569a] to-[#6a8cca] text-transparent bg-clip-text">
-          Frequently Asked Questions
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--brand-ink)] font-Poppins">
+          Frequently asked questions
         </h2>
-        <p className="mt-3 sm:mt-4 text-[#334580] text-base sm:text-lg">Have questions? We're here to help.</p>
+        <p className="mt-3 sm:mt-4 text-[var(--brand-ink)]/70 text-base sm:text-lg">Have questions? We are here to help.</p>
       </div>
 
       <div className="mx-auto space-y-5 sm:space-y-6 max-w-xl sm:max-w-3xl">
         {faqs.map((faq, index) => (
           <div
             key={index}
-            className="bg-white p-5 sm:p-6 rounded-xl sm:rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100"
+            className="bg-white p-5 sm:p-6 rounded-xl sm:rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-[var(--brand-mist)]"
           >
             <button onClick={() => toggleTab(index)} className="flex justify-between items-center w-full">
-              <span className="text-base sm:text-lg font-semibold text-[#1a2240] text-left">{faq.question}</span>
+              <span className="text-base sm:text-lg font-semibold text-[var(--brand-ink)] text-left">{faq.question}</span>
               <span className="ml-4 transform transition-transform duration-200">
                 {activeTab === index ? (
                   <svg
-                    className="h-5 w-5 sm:h-6 sm:w-6 text-[#1a2240]"
+                    className="h-5 w-5 sm:h-6 sm:w-6 text-[var(--brand-ink)]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -93,7 +100,7 @@ const Faq = () => {
                   </svg>
                 ) : (
                   <svg
-                    className="h-5 w-5 sm:h-6 sm:w-6 text-[#3d569a]"
+                    className="h-5 w-5 sm:h-6 sm:w-6 text-[var(--brand-reef)]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -111,13 +118,13 @@ const Faq = () => {
               }`}
             >
               {activeTab === index && (
-                <div className="text-[#334580] text-sm sm:text-base leading-relaxed">
+                <div className="text-[var(--brand-ink)]/70 text-sm sm:text-base leading-relaxed">
                   {faq.answer}
-                  {faq.highlight && <span className="text-[#3d569a] font-medium">{faq.highlight}</span>}
+                  {faq.highlight && <span className="text-[var(--brand-reef)] font-medium">{faq.highlight}</span>}
                   {faq.suffix && <span>{faq.suffix}</span>}
-                  {faq.highlight2 && <span className="text-[#3d569a] font-medium"> {faq.highlight2}</span>}
+                  {faq.highlight2 && <span className="text-[var(--brand-reef)] font-medium"> {faq.highlight2}</span>}
                   {faq.suffix2 && <span>{faq.suffix2}</span>}
-                  {faq.highlight3 && <span className="text-[#3d569a] font-semibold"> {faq.highlight3}</span>}
+                  {faq.highlight3 && <span className="text-[var(--brand-reef)] font-semibold"> {faq.highlight3}</span>}
                   {faq.suffix3 && <span>{faq.suffix3}</span>}
                 </div>
               )}
@@ -130,3 +137,7 @@ const Faq = () => {
 }
 
 export default FAQPage
+
+
+
+

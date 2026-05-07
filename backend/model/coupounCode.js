@@ -30,3 +30,18 @@ const coupounCodeSchema = new mongoose.Schema({
 });
 
 module.exports = mongoose.model("CoupounCode", coupounCodeSchema);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

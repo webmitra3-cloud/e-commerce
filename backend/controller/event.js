@@ -10,9 +10,15 @@ const cloudinary = require("cloudinary");
 // create event
 router.post(
   "/create-event",
+  isSeller,
   catchAsyncErrors(async (req, res, next) => {
     try {
       const shopId = req.body.shopId;
+
+      if (String(shopId) !== String(req.seller._id)) {
+        return next(new ErrorHandler("You can only manage your own events", 403));
+      }
+
       const shop = await Shop.findById(shopId);
       if (!shop) {
         return next(new ErrorHandler("Shop Id is invalid!", 400));
@@ -88,12 +94,17 @@ router.get(
 // delete event of a shop
 router.delete(
   "/delete-shop-event/:id",
+  isSeller,
   catchAsyncErrors(async (req, res, next) => {
     try {
       const event = await Event.findById(req.params.id);
 
       if (!event) {
         return next(new ErrorHandler("Event is not found with this id", 404));
+      }
+
+      if (String(event.shopId) !== String(req.seller._id)) {
+        return next(new ErrorHandler("You can only delete your own events", 403));
       }
 
       // Delete all images from Cloudinary

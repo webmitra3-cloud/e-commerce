@@ -62,3 +62,4 @@ export const eventReducer = createReducer(initialState, {
     state.error = null;
   },
 });
+

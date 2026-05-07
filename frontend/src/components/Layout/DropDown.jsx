@@ -7,7 +7,7 @@ const DropDown = ({ categoriesData, setDropDown }) => {
   const submitHandle = (i) => {
     navigate(`/products?category=${i.title}`)
     setDropDown(false)
-    window.location.reload()
+    window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
   return (
@@ -15,20 +15,23 @@ const DropDown = ({ categoriesData, setDropDown }) => {
       className="
         absolute
         z-40
-        w-[300px]
+        w-[320px]
         mt-3
-        rounded-2xl
-        border border-white/20
-        bg-white/80
-        backdrop-blur-xl
-        shadow-[0_20px_40px_-15px_rgba(0,0,0,0.25)]
+        rounded-3xl
+        border border-[rgba(16,26,26,0.08)]
+        bg-white/95
+        backdrop-blur
+        shadow-[0_24px_50px_-18px_rgba(16,26,26,0.28)]
         overflow-hidden
       "
     >
       {/* Header */}
-      <div className="px-5 py-3 border-b border-gray-200/60">
-        <h4 className="text-sm font-semibold text-[#1a2240] tracking-wide">
-          Browse Categories
+      <div className="px-6 py-4 border-b border-[var(--brand-mist)]">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-[var(--brand-reef)] font-semibold">
+          Shop by department
+        </p>
+        <h4 className="mt-1 text-base font-semibold text-[var(--brand-ink)]">
+          Beauty + pharmacy essentials
         </h4>
       </div>
 
@@ -45,65 +48,35 @@ const DropDown = ({ categoriesData, setDropDown }) => {
                 flex
                 items-center
                 gap-4
-                px-5
-                py-3
+                px-6
+                py-4
                 text-left
                 transition
-                hover:bg-gradient-to-r
-                hover:from-pink-50
-                hover:to-violet-50
+                hover:bg-[var(--brand-mist)]
               "
             >
-              {/* Image container */}
-              <div
-                className="
-                  w-10 h-10
-                  rounded-xl
-                  bg-white
-                  border border-gray-200
-                  flex items-center justify-center
-                  shadow-sm
-                  group-hover:shadow-md
-                  transition
-                "
-              >
-                <img
-                  src={i.image_Url}
-                  alt={i.title}
-                  className="w-6 h-6 object-contain"
-                  draggable={false}
-                />
+              <div className="w-11 h-11 rounded-2xl bg-[var(--brand-sage)]/40 flex items-center justify-center text-[var(--brand-forest)] font-semibold">
+                {i.title?.slice(0, 2)}
               </div>
 
               {/* Text */}
               <div className="flex-1">
-                <p className="text-sm font-medium text-[#1a2240] group-hover:text-[#3d569a] transition">
+                <p className="text-sm font-semibold text-[var(--brand-ink)] group-hover:text-[var(--brand-reef)] transition">
                   {i.title}
                 </p>
-                <span className="text-xs text-gray-500">
-                  Explore products
-                </span>
+                <span className="text-xs text-gray-500">{i.subTitle || "Everyday essentials"}</span>
               </div>
 
               {/* Hover indicator */}
-              <span
-                className="
-                  w-2 h-2
-                  rounded-full
-                  bg-gradient-to-r from-pink-500 to-violet-600
-                  opacity-0
-                  group-hover:opacity-100
-                  transition
-                "
-              />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-coral)] opacity-0 group-hover:opacity-100 transition" />
             </button>
           ))}
       </div>
 
       {/* Footer */}
-      <div className="px-5 py-3 border-t border-gray-200/60 bg-white/70">
+      <div className="px-6 py-4 border-t border-[var(--brand-mist)] bg-white/80">
         <p className="text-xs text-gray-500">
-          Discover makeup, skincare & beauty essentials
+          Curated care for makeup, wellness, and pharmacy essentials.
         </p>
       </div>
     </div>
@@ -111,3 +84,4 @@ const DropDown = ({ categoriesData, setDropDown }) => {
 }
 
 export default DropDown
+

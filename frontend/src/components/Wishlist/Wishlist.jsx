@@ -39,17 +39,17 @@ const Wishlist = ({ setOpenWishlist }) => {
       {/* Modal */}
       <div className="relative w-full max-w-3xl rounded-3xl overflow-hidden border border-white/30 bg-white/75 backdrop-blur-xl shadow-[0_35px_120px_rgba(0,0,0,0.35)]">
         {/* Top Beauty Header */}
-        <div className="relative px-6 py-5 border-b border-white/50 bg-gradient-to-r from-[#ff5aa5]/15 via-white/40 to-[#7b61ff]/15">
+        <div className="relative px-6 py-5 border-b border-white/50 bg-gradient-to-r from-[var(--brand-amber)]/15 via-white/40 to-[var(--brand-reef)]/15">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-2xl bg-gradient-to-r from-[#ff5aa5] to-[#7b61ff] text-white flex items-center justify-center shadow-md">
+              <div className="h-12 w-12 rounded-2xl bg-gradient-to-r from-[var(--brand-amber)] to-[var(--brand-reef)] text-white flex items-center justify-center shadow-md">
                 <AiOutlineHeart size={22} />
               </div>
               <div>
-                <h2 className="text-xl font-extrabold text-[#14152b]">Your Wishlist</h2>
-                <p className="text-sm text-[#6b6f86]">
+                <h2 className="text-xl font-extrabold text-[var(--brand-ink)]">Your Wishlist</h2>
+                <p className="text-sm text-gray-500">
                   Saved items •{" "}
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-white/70 border border-white/60 font-semibold text-[#14152b]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-white/70 border border-white/60 font-semibold text-[var(--brand-ink)]">
                     {count} item{count !== 1 ? "s" : ""}
                   </span>
                 </p>
@@ -61,17 +61,17 @@ const Wishlist = ({ setOpenWishlist }) => {
               className="h-11 w-11 rounded-full bg-white/70 border border-white/60 hover:bg-white transition shadow-sm flex items-center justify-center"
               title="Close"
             >
-              <RxCross1 size={18} className="text-[#14152b]" />
+              <RxCross1 size={18} className="text-[var(--brand-ink)]" />
             </button>
           </div>
 
           {/* Mini summary bar */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-sm text-[#6b6f86]">
+            <div className="text-sm text-gray-500">
               Subtotal (wishlist):{" "}
-              <span className="font-extrabold text-[#14152b]">Rs.{subtotal.toLocaleString()}</span>
+              <span className="font-extrabold text-[var(--brand-ink)]">Rs.{subtotal.toLocaleString()}</span>
             </div>
-            <div className="text-xs text-[#6b6f86] bg-white/60 border border-white/60 px-3 py-2 rounded-xl">
+            <div className="text-xs text-gray-500 bg-white/60 border border-white/60 px-3 py-2 rounded-xl">
               Tip: Add items to cart anytime ✨
             </div>
           </div>
@@ -99,13 +99,13 @@ const Wishlist = ({ setOpenWishlist }) => {
         {count > 0 && (
           <div className="px-6 py-5 border-t border-white/50 bg-white/60">
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-              <p className="text-sm text-[#6b6f86]">
+              <p className="text-sm text-gray-500">
                 You can also continue browsing and come back later.
               </p>
 
               <button
                 onClick={() => setOpenWishlist(false)}
-                className="px-5 py-3 rounded-xl border border-[#7b61ff]/30 bg-white/70 text-[#14152b] font-semibold hover:bg-white transition"
+                className="px-5 py-3 rounded-xl border border-[var(--brand-mist)] bg-white/70 text-[var(--brand-ink)] font-semibold hover:bg-white transition"
               >
                 Continue Shopping
               </button>
@@ -129,7 +129,7 @@ const WishlistCard = ({ data, onRemove, onAddToCart }) => {
         className="absolute top-3 right-3 h-9 w-9 rounded-full bg-white/70 border border-white/60 hover:bg-white transition flex items-center justify-center"
         title="Remove"
       >
-        <RxCross1 size={16} className="text-[#14152b]" />
+        <RxCross1 size={16} className="text-[var(--brand-ink)]" />
       </button>
 
       <div className="flex gap-4">
@@ -140,20 +140,20 @@ const WishlistCard = ({ data, onRemove, onAddToCart }) => {
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <h3 className="font-extrabold text-[#14152b] truncate">{data?.name}</h3>
+          <h3 className="font-extrabold text-[var(--brand-ink)] truncate">{data?.name}</h3>
 
           <div className="mt-2 flex items-center gap-2">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-extrabold bg-gradient-to-r from-[#ff5aa5]/15 to-[#7b61ff]/15 border border-white/60 text-[#14152b]">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-extrabold bg-gradient-to-r from-[var(--brand-amber)]/15 to-[var(--brand-reef)]/15 border border-white/60 text-[var(--brand-ink)]">
               Rs.{price.toLocaleString()}
             </span>
             {data?.shop?.name && (
-              <span className="text-xs text-[#6b6f86] truncate">by {data.shop.name}</span>
+              <span className="text-xs text-gray-500 truncate">by {data.shop.name}</span>
             )}
           </div>
 
           <button
             onClick={onAddToCart}
-            className="mt-4 w-full rounded-xl py-3 font-semibold text-white shadow-md hover:shadow-lg transition bg-gradient-to-r from-[#14152b] to-[#7b61ff] flex items-center justify-center gap-2"
+            className="mt-4 w-full rounded-xl py-3 font-semibold text-white shadow-md hover:shadow-lg transition bg-[var(--brand-forest)] flex items-center justify-center gap-2"
           >
             <BsCartPlus size={18} />
             Add to Bag
@@ -167,14 +167,14 @@ const WishlistCard = ({ data, onRemove, onAddToCart }) => {
 const EmptyState = ({ onClose }) => {
   return (
     <div className="py-10 text-center">
-      <div className="mx-auto h-16 w-16 rounded-3xl bg-gradient-to-r from-[#ff5aa5] to-[#7b61ff] text-white flex items-center justify-center shadow-md">
+      <div className="mx-auto h-16 w-16 rounded-3xl bg-gradient-to-r from-[var(--brand-amber)] to-[var(--brand-reef)] text-white flex items-center justify-center shadow-md">
         <AiOutlineHeart size={28} />
       </div>
-      <h3 className="mt-4 text-xl font-extrabold text-[#14152b]">Your wishlist is empty</h3>
-      <p className="mt-2 text-sm text-[#6b6f86]">Save your favorite beauty picks here and add to cart later.</p>
+      <h3 className="mt-4 text-xl font-extrabold text-[var(--brand-ink)]">Your wishlist is empty</h3>
+      <p className="mt-2 text-sm text-gray-500">Save your favorite beauty picks here and add to cart later.</p>
       <button
         onClick={onClose}
-        className="mt-6 px-6 py-3 rounded-xl bg-[#14152b] text-white font-semibold hover:opacity-90 transition"
+        className="mt-6 px-6 py-3 rounded-xl bg-[var(--brand-forest)] text-white font-semibold hover:opacity-90 transition"
       >
         Explore Products
       </button>
@@ -183,3 +183,6 @@ const EmptyState = ({ onClose }) => {
 }
 
 export default Wishlist
+
+
+

@@ -30,7 +30,7 @@ const AllRefundOrders = () => {
       renderCell: (params) => (
         <div className="flex items-center gap-2 min-w-0">
           <span className="gc_dot" />
-          <span className="font-semibold text-gray-900 truncate">{params.value}</span>
+          <span className="font-semibold text-slate-200 truncate">{params.value}</span>
         </div>
       ),
     },
@@ -92,18 +92,18 @@ const AllRefundOrders = () => {
       {isLoading ? (
         <Loader />
       ) : (
-        <div className="w-full px-4 md:px-8 pt-6 mt-6">
+        <div className="w-full px-4 md:px-8 pt-6 mt-6 bg-[#0b1120] text-slate-100">
           <div className="max-w-6xl mx-auto">
             {/* Header */}
             <div className="mb-6 flex flex-col gap-2">
               <div className="inline-flex items-center gap-2">
                 <span className="gc_dot" />
-                <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Orders</p>
+                <p className="text-xs font-semibold tracking-[0.3em] text-slate-400 uppercase">Orders</p>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900">Refund Orders</h2>
-                  <p className="text-sm text-gray-600">Orders in “Processing refund” or “Refund Success”.</p>
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-white">Refund Orders</h2>
+                  <p className="text-sm text-slate-300">Orders in "Processing refund" or "Refund Success".</p>
                 </div>
 
                 <button
@@ -118,8 +118,8 @@ const AllRefundOrders = () => {
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-              <div className="h-[5px] w-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600" />
+            <div className="rounded-3xl border border-[#1f2937] bg-[#0f172a] shadow-xl overflow-hidden">
+              <div className="h-[4px] w-full bg-gradient-to-r from-[#22c55e] via-[#38bdf8] to-[#0ea5e9]" />
               <div className="p-2 md:p-4">
                 <DataGrid
                   rows={row}
@@ -134,32 +134,32 @@ const AllRefundOrders = () => {
 
             {/* Empty state */}
             {row.length === 0 && (
-              <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-                <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center">
-                  <FiRefreshCcw className="text-gray-600" />
+              <div className="mt-6 rounded-3xl border border-[#1f2937] bg-[#0f172a] p-8 text-center shadow-xl">
+                <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-[#111827] flex items-center justify-center border border-[#1f2937]">
+                  <FiRefreshCcw className="text-slate-300" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">No refund orders</h3>
-                <p className="text-sm text-gray-600 mt-1">When customers request refunds, they’ll show here.</p>
+                <h3 className="text-lg font-bold text-white">No refund orders</h3>
+                <p className="text-sm text-slate-300 mt-1">When customers request refunds, they'll show here.</p>
               </div>
             )}
           </div>
 
-          {/* GlamCart DataGrid styles */}
+          {/* Elaris DataGrid styles */}
           <style jsx global>{`
             .gc_dot {
               width: 10px;
               height: 10px;
               border-radius: 999px;
-              background: linear-gradient(90deg, #ec4899, #a855f7);
-              box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+              background: linear-gradient(90deg, #22c55e, #38bdf8);
+              box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
               display: inline-block;
             }
 
             .gc_price {
               font-weight: 900;
-              color: #111827;
-              background: linear-gradient(90deg, rgba(236, 72, 153, 0.12), rgba(168, 85, 247, 0.12));
-              border: 1px solid rgba(0, 0, 0, 0.06);
+              color: #e2e8f0;
+              background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.2));
+              border: 1px solid rgba(148, 163, 184, 0.2);
               padding: 6px 10px;
               border-radius: 999px;
               display: inline-flex;
@@ -169,9 +169,9 @@ const AllRefundOrders = () => {
 
             .gc_qty {
               font-weight: 900;
-              color: #111827;
-              background: rgba(17, 24, 39, 0.06);
-              border: 1px solid rgba(0, 0, 0, 0.06);
+              color: #e2e8f0;
+              background: #0b1120;
+              border: 1px solid rgba(148, 163, 184, 0.2);
               padding: 6px 10px;
               border-radius: 999px;
               display: inline-flex;
@@ -186,7 +186,7 @@ const AllRefundOrders = () => {
               font-weight: 900;
               padding: 6px 10px;
               border-radius: 999px;
-              border: 1px solid rgba(0, 0, 0, 0.06);
+              border: 1px solid rgba(148, 163, 184, 0.2);
               line-height: 1;
               display: inline-flex;
               align-items: center;
@@ -195,26 +195,26 @@ const AllRefundOrders = () => {
               white-space: nowrap;
             }
             .gc_pillOk {
-              color: #166534;
-              background: rgba(22, 163, 74, 0.08);
-              border-color: rgba(22, 163, 74, 0.22);
+              color: #bbf7d0;
+              background: rgba(34, 197, 94, 0.12);
+              border-color: rgba(34, 197, 94, 0.28);
             }
             .gc_pillWarn {
-              color: #9f1239;
-              background: rgba(225, 29, 72, 0.08);
-              border-color: rgba(225, 29, 72, 0.22);
+              color: #fde68a;
+              background: rgba(245, 158, 11, 0.18);
+              border-color: rgba(245, 158, 11, 0.3);
             }
 
             .gc_iconBtn {
               min-width: auto !important;
               padding: 7px 10px !important;
               border-radius: 999px !important;
-              background: rgba(17, 24, 39, 0.06) !important;
-              color: #111827 !important;
+              background: #0b1120 !important;
+              color: #e2e8f0 !important;
               transition: 160ms ease !important;
             }
             .gc_iconBtn:hover {
-              background: rgba(17, 24, 39, 0.12) !important;
+              background: rgba(148, 163, 184, 0.2) !important;
             }
 
             .gc_refreshBtn {
@@ -223,16 +223,16 @@ const AllRefundOrders = () => {
               gap: 8px;
               padding: 10px 12px;
               border-radius: 14px;
-              border: 1px solid rgba(0, 0, 0, 0.08);
-              background: #fff;
+              border: 1px solid rgba(148, 163, 184, 0.2);
+              background: #0b1120;
               font-weight: 800;
-              color: #111827;
-              box-shadow: 0 10px 20px rgba(17, 24, 39, 0.08);
+              color: #e2e8f0;
+              box-shadow: 0 10px 20px rgba(2, 6, 23, 0.4);
               transition: 160ms ease;
             }
             .gc_refreshBtn:hover {
               transform: translateY(-1px);
-              box-shadow: 0 14px 28px rgba(17, 24, 39, 0.12);
+              box-shadow: 0 14px 28px rgba(2, 6, 23, 0.5);
             }
 
             .MuiDataGrid-root {
@@ -240,28 +240,28 @@ const AllRefundOrders = () => {
               font-family: inherit !important;
             }
             .MuiDataGrid-columnHeaders {
-              background: linear-gradient(90deg, rgba(236, 72, 153, 0.08), rgba(168, 85, 247, 0.08)) !important;
-              color: #111827 !important;
+              background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.18)) !important;
+              color: #e2e8f0 !important;
               font-weight: 900 !important;
-              border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+              border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
             }
             .MuiDataGrid-columnHeaderTitle {
               font-weight: 900 !important;
             }
             .MuiDataGrid-cell {
-              border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
-              color: #111827 !important;
+              border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+              color: #e2e8f0 !important;
             }
             .MuiDataGrid-cell:focus,
             .MuiDataGrid-cell:focus-within {
               outline: none !important;
             }
             .MuiDataGrid-row:hover {
-              background: rgba(17, 24, 39, 0.03) !important;
+              background: rgba(148, 163, 184, 0.12) !important;
             }
             .MuiDataGrid-footerContainer {
-              background: #fff !important;
-              border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+              background: #0f172a !important;
+              border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
             }
           `}</style>
         </div>
@@ -271,3 +271,4 @@ const AllRefundOrders = () => {
 }
 
 export default AllRefundOrders
+

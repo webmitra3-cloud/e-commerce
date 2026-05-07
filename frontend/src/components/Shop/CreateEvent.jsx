@@ -37,7 +37,7 @@ const CreateEvent = () => {
   const [startDate, setStartDate] = useState(null)
   const [endDate, setEndDate] = useState(null)
 
-  // ✅ SAME FUNCTION
+  // SAME FUNCTION
   const handleStartDateChange = (e) => {
     const startDate = new Date(e.target.value)
     const minEndDate = new Date(startDate.getTime() + 3 * 24 * 60 * 60 * 1000)
@@ -50,7 +50,7 @@ const CreateEvent = () => {
     }
   }
 
-  // ✅ SAME FUNCTION
+  // SAME FUNCTION
   const handleEndDateChange = (e) => {
     setEndDate(new Date(e.target.value))
   }
@@ -66,12 +66,12 @@ const CreateEvent = () => {
       setIsSubmitting(false)
     }
     if (success) {
-      toast.success("✅ Event added successfully!")
+      toast.success("Event added successfully!")
       navigate("/dashboard-events")
     }
   }, [dispatch, error, success, navigate])
 
-  // ✅ SAME FUNCTION
+  // SAME FUNCTION
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files)
     setImages([])
@@ -86,12 +86,12 @@ const CreateEvent = () => {
     })
   }
 
-  // ✅ SAME FUNCTION
+  // SAME FUNCTION
   const removeImage = (index) => {
     setImages(images.filter((_, i) => i !== index))
   }
 
-  // ✅ SAME FUNCTION / SAME DISPATCH
+  // SAME FUNCTION / SAME DISPATCH
   const handleSubmit = (e) => {
     e.preventDefault()
     setIsSubmitting(true)
@@ -120,9 +120,9 @@ const CreateEvent = () => {
   }
 
   return (
-    <div className="w-full px-4 md:px-8 pt-6 mt-6">
+    <div className="w-full px-4 md:px-8 pt-6 mt-6 bg-white text-[#0f172a]">
       <div className="max-w-6xl mx-auto">
-        {/* GlamCart header */}
+        {/* Elaris header */}
         <div className="mb-6">
           <div className="flex items-center justify-between gap-3">
             <button type="button" onClick={() => navigate(-1)} className="gc_backBtn">
@@ -139,14 +139,14 @@ const CreateEvent = () => {
           <div className="mt-5">
             <div className="inline-flex items-center gap-2 mb-2">
               <span className="gc_dot" />
-              <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Events</p>
+              <p className="text-xs font-semibold tracking-wide text-[#94a3b8] uppercase">Events</p>
             </div>
 
-            <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-2">
-              <FiCalendar className="text-pink-500" />
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#0f172a] flex items-center gap-2">
+              <FiCalendar className="text-[#0ea5e9]" />
               Create New Event
             </h2>
-            <p className="text-sm text-gray-600 mt-1">Create GlamCart promotions with dates, stock and pricing.</p>
+            <p className="text-sm text-[#64748b] mt-1">Create promotions with dates, stock and pricing.</p>
           </div>
         </div>
 
@@ -163,8 +163,8 @@ const CreateEvent = () => {
                     <FiCalendar />
                   </div>
                   <div>
-                    <h3 className="text-lg font-extrabold text-gray-900">Event Information</h3>
-                    <p className="text-sm text-gray-600">Fill the details for your GlamCart event listing.</p>
+                    <h3 className="text-lg font-extrabold text-[#0f172a]">Event Information</h3>
+                    <p className="text-sm text-[#64748b]">Fill the details for your event listing.</p>
                   </div>
                 </div>
               </div>
@@ -240,9 +240,9 @@ const CreateEvent = () => {
                 </div>
 
                 {/* Dates */}
-                <div className="rounded-xl border border-gray-200 bg-white p-5">
-                  <p className="text-sm font-extrabold text-gray-900 mb-4 flex items-center gap-2">
-                    <FiCalendar className="text-pink-500" /> Event Dates
+                <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+                  <p className="text-sm font-extrabold text-[#0f172a] mb-4 flex items-center gap-2">
+                    <FiCalendar className="text-[#0ea5e9]" /> Event Dates
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -289,9 +289,9 @@ const CreateEvent = () => {
                 </div>
 
                 {/* Pricing */}
-                <div className="rounded-xl border border-gray-200 bg-white p-5">
-                  <p className="text-sm font-extrabold text-gray-900 mb-4 flex items-center gap-2">
-                    <FiDollarSign className="text-pink-500" /> Pricing & Inventory
+                <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+                  <p className="text-sm font-extrabold text-[#0f172a] mb-4 flex items-center gap-2">
+                    <FiDollarSign className="text-[#0ea5e9]" /> Pricing & Inventory
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -347,9 +347,9 @@ const CreateEvent = () => {
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-4">
+                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
                     <span className="gc_pillInfo">TIP</span>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-[#64748b]">
                       Discount price is what customers see. Keep stock updated during the event.
                     </p>
                   </div>
@@ -368,8 +368,8 @@ const CreateEvent = () => {
                     <FiImage />
                   </div>
                   <div>
-                    <h3 className="text-lg font-extrabold text-gray-900">Upload Images</h3>
-                    <p className="text-sm text-gray-600">Use clean photos for better clicks.</p>
+                    <h3 className="text-lg font-extrabold text-[#0f172a]">Upload Images</h3>
+                    <p className="text-sm text-[#64748b]">Use clean photos for better clicks.</p>
                   </div>
                 </div>
               </div>
@@ -382,16 +382,16 @@ const CreateEvent = () => {
                     <FiUploadCloud size={26} />
                   </div>
                   <div className="text-center">
-                    <p className="font-extrabold text-gray-900">Click to upload</p>
-                    <p className="text-xs text-gray-600 mt-1">PNG / JPG • Max 5 recommended</p>
-                    <p className="text-[11px] text-gray-500 mt-2">First image will be cover</p>
+                    <p className="font-extrabold text-[#0f172a]">Click to upload</p>
+                    <p className="text-xs text-[#64748b] mt-1">PNG / JPG - Max 5 recommended</p>
+                    <p className="text-[11px] text-[#94a3b8] mt-2">First image will be cover</p>
                   </div>
                 </label>
 
                 {images.length > 0 && (
                   <div className="mt-5">
                     <div className="flex items-center justify-between mb-3">
-                      <p className="text-sm font-extrabold text-gray-900">Preview ({images.length})</p>
+                      <p className="text-sm font-extrabold text-[#0f172a]">Preview ({images.length})</p>
                       <button type="button" onClick={() => setImages([])} className="gc_smallBtn">
                         Clear
                       </button>
@@ -434,20 +434,20 @@ const CreateEvent = () => {
               </div>
             </div>
 
-            <p className="hidden lg:block text-xs text-gray-500 mt-3">
+            <p className="hidden lg:block text-xs text-[#94a3b8] mt-3">
               Tip: add offer banner as first image for better attention.
             </p>
           </div>
         </form>
 
-        {/* GlamCart styles */}
+        {/* Elaris styles */}
         <style jsx global>{`
           .gc_dot {
             width: 10px;
             height: 10px;
             border-radius: 999px;
-            background: linear-gradient(90deg, #ec4899, #a855f7);
-            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+            background: linear-gradient(90deg, #22c55e, #38bdf8);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
             display: inline-block;
           }
 
@@ -457,15 +457,15 @@ const CreateEvent = () => {
             gap: 8px;
             padding: 10px 14px;
             border-radius: 14px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: #fff;
-            color: #111827;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #0f172a;
             font-weight: 800;
-            box-shadow: 0 1px 6px rgba(17, 24, 39, 0.06);
+            box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
             transition: 160ms ease;
           }
           .gc_backBtn:hover {
-            box-shadow: 0 8px 18px rgba(17, 24, 39, 0.08);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
           }
 
           .gc_ghostBtn {
@@ -474,31 +474,31 @@ const CreateEvent = () => {
             gap: 8px;
             padding: 10px 14px;
             border-radius: 14px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: #fff;
-            color: #111827;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #0f172a;
             font-weight: 800;
             transition: 160ms ease;
           }
           .gc_ghostBtn:hover {
-            background: rgba(17, 24, 39, 0.04);
+            background: #f8fafc;
           }
 
           .gc_card {
             border-radius: 18px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: #fff;
-            box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
           }
           .gc_cardTopLine {
             height: 5px;
             width: 100%;
-            background: linear-gradient(90deg, #ec4899, #a855f7, #8b5cf6);
+            background: linear-gradient(90deg, #22c55e, #38bdf8, #0ea5e9);
           }
           .gc_cardHeader {
             padding: 16px 18px;
-            background: linear-gradient(90deg, rgba(236, 72, 153, 0.08), rgba(168, 85, 247, 0.08));
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.08), rgba(56, 189, 248, 0.08));
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
           }
 
           .gc_iconCircle {
@@ -508,9 +508,9 @@ const CreateEvent = () => {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: rgba(236, 72, 153, 0.12);
-            border: 1px solid rgba(236, 72, 153, 0.22);
-            color: #111827;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.28);
+            color: #0f172a;
           }
 
           .gc_field {
@@ -524,30 +524,31 @@ const CreateEvent = () => {
             gap: 8px;
             font-size: 13px;
             font-weight: 900;
-            color: #111827;
+            color: #0f172a;
           }
           .gc_labelSm {
             font-size: 13px;
             font-weight: 900;
-            color: #111827;
+            color: #0f172a;
           }
           .gc_help {
             font-size: 12px;
-            color: #6b7280;
+            color: #64748b;
           }
 
           .gc_input {
             width: 100%;
             padding: 12px 14px;
             border-radius: 14px;
-            border: 2px solid rgba(0, 0, 0, 0.08);
-            background: #fff;
+            border: 2px solid #e2e8f0;
+            background: #ffffff;
+            color: #0f172a;
             outline: none;
             transition: 160ms ease;
           }
           .gc_input:focus {
-            border-color: rgba(168, 85, 247, 0.65);
-            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+            border-color: rgba(56, 189, 248, 0.6);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
           }
           .gc_textarea {
             resize: vertical;
@@ -561,19 +562,21 @@ const CreateEvent = () => {
             left: 12px;
             top: 50%;
             transform: translateY(-50%);
-            color: #9ca3af;
+            color: #94a3b8;
           }
           .gc_moneyInput {
             width: 100%;
             padding: 12px 14px 12px 40px;
             border-radius: 14px;
-            border: 2px solid rgba(0, 0, 0, 0.08);
+            border: 2px solid #e2e8f0;
+            background: #ffffff;
+            color: #0f172a;
             outline: none;
             transition: 160ms ease;
           }
           .gc_moneyInput:focus {
-            border-color: rgba(236, 72, 153, 0.65);
-            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.14);
+            border-color: rgba(34, 197, 94, 0.6);
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
           }
 
           .gc_pillInfo {
@@ -581,16 +584,16 @@ const CreateEvent = () => {
             font-weight: 900;
             padding: 6px 10px;
             border-radius: 999px;
-            background: linear-gradient(90deg, rgba(236, 72, 153, 0.14), rgba(168, 85, 247, 0.14));
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            color: #111827;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
             line-height: 1;
           }
 
           .gc_dropzone {
             border-radius: 18px;
-            border: 2px dashed rgba(0, 0, 0, 0.12);
-            background: rgba(17, 24, 39, 0.02);
+            border: 2px dashed #e2e8f0;
+            background: #f8fafc;
             padding: 22px;
             display: flex;
             flex-direction: column;
@@ -601,8 +604,8 @@ const CreateEvent = () => {
             transition: 160ms ease;
           }
           .gc_dropzone:hover {
-            border-color: rgba(168, 85, 247, 0.6);
-            background: rgba(168, 85, 247, 0.06);
+            border-color: rgba(56, 189, 248, 0.6);
+            background: rgba(56, 189, 248, 0.08);
           }
           .gc_dropIcon {
             width: 52px;
@@ -611,9 +614,9 @@ const CreateEvent = () => {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: rgba(168, 85, 247, 0.12);
-            border: 1px solid rgba(168, 85, 247, 0.22);
-            color: #111827;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: #0f172a;
           }
 
           .gc_smallBtn {
@@ -621,13 +624,13 @@ const CreateEvent = () => {
             font-weight: 900;
             padding: 6px 10px;
             border-radius: 12px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: #fff;
-            color: #111827;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #0f172a;
             transition: 160ms ease;
           }
           .gc_smallBtn:hover {
-            background: rgba(17, 24, 39, 0.04);
+            background: #f8fafc;
           }
 
           .gc_thumb {
@@ -635,8 +638,8 @@ const CreateEvent = () => {
             height: 86px;
             object-fit: cover;
             border-radius: 14px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 6px 14px rgba(17, 24, 39, 0.06);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
           }
           .gc_badge {
             position: absolute;
@@ -659,8 +662,8 @@ const CreateEvent = () => {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             color: #ef4444;
             opacity: 0;
             transform: translateY(-2px);
@@ -677,13 +680,13 @@ const CreateEvent = () => {
             border-radius: 16px;
             font-weight: 900;
             color: #fff;
-            background: linear-gradient(90deg, #ec4899, #a855f7, #8b5cf6);
-            box-shadow: 0 10px 22px rgba(168, 85, 247, 0.22);
+            background: linear-gradient(90deg, #22c55e, #38bdf8, #0ea5e9);
+            box-shadow: 0 10px 22px rgba(56, 189, 248, 0.2);
             transition: 160ms ease;
           }
           .gc_submit:hover {
             transform: translateY(-1px);
-            box-shadow: 0 14px 30px rgba(168, 85, 247, 0.26);
+            box-shadow: 0 14px 30px rgba(56, 189, 248, 0.35);
           }
           .gc_disabled {
             opacity: 0.7;
@@ -698,10 +701,10 @@ const CreateEvent = () => {
             margin-top: 10px;
             padding: 12px 14px;
             border-radius: 16px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: #fff;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
             font-weight: 900;
-            color: #111827;
+            color: #0f172a;
           }
 
           .gc_spinner {
@@ -725,3 +728,4 @@ const CreateEvent = () => {
 }
 
 export default CreateEvent
+

@@ -189,7 +189,7 @@ const UserInbox = () => {
           <div className="max-w-6xl mx-auto px-4 py-8">
             <div className="bg-white rounded-xl shadow-md overflow-hidden">
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#1a2240] to-[#3d569a] text-white p-6">
+              <div className="bg-gradient-to-r from-[#141a1a] to-[#1f7a6f] text-white p-6">
                 <h1 className="text-2xl font-bold text-center">Messages</h1>
                 <div className="mt-4 relative">
                   <input
@@ -210,7 +210,7 @@ const UserInbox = () => {
                     <div className="bg-[#f0f4fa] p-4 rounded-full mb-4">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-10 w-10 text-[#3d569a]"
+                        className="h-10 w-10 text-[#1f7a6f]"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -223,7 +223,7 @@ const UserInbox = () => {
                         />
                       </svg>
                     </div>
-                    <h3 className="text-lg font-medium text-[#1a2240] mb-1">No conversations found</h3>
+                    <h3 className="text-lg font-medium text-[#141a1a] mb-1">No conversations found</h3>
                     <p className="text-center px-4">
                       {searchTerm ? "Try a different search term" : "Start messaging with sellers"}
                     </p>
@@ -304,7 +304,7 @@ const MessageList = ({
 
   return (
     <div
-      className={`border-b border-[#dce5f3] hover:bg-[#f0f4fa] transition-colors cursor-pointer ${
+      className={`border-b border-[#e7f1ed] hover:bg-[#f0f4fa] transition-colors cursor-pointer ${
         active === index ? "bg-[#f0f4fa]" : "bg-white"
       }`}
       onClick={() => {
@@ -320,7 +320,7 @@ const MessageList = ({
           <img
             src={user?.avatar?.url || "/placeholder.svg"}
             alt={user?.name || "Shop"}
-            className="w-[50px] h-[50px] rounded-full object-cover border border-[#dce5f3]"
+            className="w-[50px] h-[50px] rounded-full object-cover border border-[#e7f1ed]"
           />
           <div
             className={`w-[12px] h-[12px] rounded-full absolute top-[2px] right-[2px] border-2 border-white ${
@@ -330,7 +330,7 @@ const MessageList = ({
         </div>
         <div className="ml-3 flex-1 min-w-0">
           <div className="flex justify-between items-center">
-            <h3 className="font-medium text-[#1a2240] truncate">{user?.name || "Loading..."}</h3>
+            <h3 className="font-medium text-[#141a1a] truncate">{user?.name || "Loading..."}</h3>
             <span className="text-xs text-[#334580]">{format(data?.createdAt || Date.now())}</span>
           </div>
           <p className="text-sm text-[#334580] truncate">
@@ -358,7 +358,7 @@ const SellerInbox = ({
   return (
     <div className="flex flex-col h-screen bg-white">
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#1a2240] to-[#3d569a] text-white p-4 flex items-center">
+      <div className="bg-gradient-to-r from-[#141a1a] to-[#1f7a6f] text-white p-4 flex items-center">
         <button
           onClick={() => setOpen(false)}
           className="p-2 rounded-full hover:bg-white/20 transition-colors mr-2"
@@ -391,7 +391,7 @@ const SellerInbox = ({
             <div className="bg-white p-4 rounded-full mb-4 shadow-md">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-10 w-10 text-[#3d569a]"
+                className="h-10 w-10 text-[#1f7a6f]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -404,7 +404,7 @@ const SellerInbox = ({
                 />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-[#1a2240] mb-1">No messages yet</h3>
+            <h3 className="text-lg font-medium text-[#141a1a] mb-1">No messages yet</h3>
             <p>Start the conversation with {userData?.name}</p>
           </div>
         ) : (
@@ -425,7 +425,7 @@ const SellerInbox = ({
                 {item.images && (
                   <div
                     className={`rounded-lg overflow-hidden shadow-md mb-1 ${
-                      item.sender === sellerId ? "bg-[#3d569a]" : "bg-white"
+                      item.sender === sellerId ? "bg-[#1f7a6f]" : "bg-white"
                     }`}
                   >
                     <img
@@ -439,8 +439,8 @@ const SellerInbox = ({
                   <div
                     className={`p-3 rounded-lg shadow-sm ${
                       item.sender === sellerId
-                        ? "bg-[#3d569a] text-white rounded-tr-none"
-                        : "bg-white text-[#1a2240] rounded-tl-none"
+                        ? "bg-[#1f7a6f] text-white rounded-tr-none"
+                        : "bg-white text-[#141a1a] rounded-tl-none"
                     }`}
                   >
                     <p className="break-words">{item.text}</p>
@@ -458,13 +458,13 @@ const SellerInbox = ({
       </div>
 
       {/* Message Input */}
-      <form className="p-4 border-t border-[#dce5f3] bg-white flex items-center gap-2" onSubmit={sendMessageHandler}>
+      <form className="p-4 border-t border-[#e7f1ed] bg-white flex items-center gap-2" onSubmit={sendMessageHandler}>
         <label
           htmlFor="image"
           className="p-2 rounded-full hover:bg-[#f0f4fa] transition-colors cursor-pointer"
           title="Send image"
         >
-          <TfiGallery className="text-[#3d569a]" size={20} />
+          <TfiGallery className="text-[#1f7a6f]" size={20} />
         </label>
         <input type="file" id="image" className="hidden" onChange={handleImageUpload} accept="image/*" />
 
@@ -475,11 +475,11 @@ const SellerInbox = ({
             placeholder="Type your message..."
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
-            className="w-full py-2 px-4 pr-10 rounded-full border border-[#dce5f3] focus:outline-none focus:border-[#3d569a] focus:ring-1 focus:ring-[#3d569a]"
+            className="w-full py-2 px-4 pr-10 rounded-full border border-[#e7f1ed] focus:outline-none focus:border-[#1f7a6f] focus:ring-1 focus:ring-[#1f7a6f]"
           />
           <button
             type="submit"
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 bg-[#3d569a] text-white rounded-full hover:bg-[#2d3a69] transition-colors"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 bg-[#1f7a6f] text-white rounded-full hover:bg-[#155e54] transition-colors"
             title="Send message"
           >
             <AiOutlineSend size={18} />
@@ -491,3 +491,5 @@ const SellerInbox = ({
 }
 
 export default UserInbox
+
+

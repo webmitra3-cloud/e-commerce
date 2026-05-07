@@ -40,7 +40,7 @@ const WithdrawMoney = () => {
     dispatch(getAllOrdersOfShop(seller?._id))
   }, [dispatch, seller])
 
-  // ✅ SAME LOGIC
+  // SAME LOGIC
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
@@ -74,7 +74,7 @@ const WithdrawMoney = () => {
     }
   }
 
-  // ✅ SAME LOGIC
+  // SAME LOGIC
   const deleteHandler = async () => {
     const userConfirmed = window.confirm("Are you sure you want to delete this withdrawal method?")
     if (!userConfirmed) return
@@ -90,7 +90,7 @@ const WithdrawMoney = () => {
     }
   }
 
-  // ✅ SAME LOGIC
+  // SAME LOGIC
   const withdrawHandler = async () => {
     if (withdrawAmount < 50 || withdrawAmount > availableBalance) {
       toast.error(
@@ -121,21 +121,21 @@ const WithdrawMoney = () => {
   const availableBalance = seller?.availableBalance?.toFixed(2) || "0.00"
 
   return (
-    <div className="w-full min-h-[90vh] px-4 md:px-8 pt-6 mt-6">
+    <div className="w-full min-h-[90vh] px-4 md:px-8 pt-6 mt-6 bg-[#0b1120] text-slate-100">
       <div className="max-w-5xl mx-auto">
-        {/* GlamCart header */}
+        {/* Elaris header */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 mb-2">
             <span className="gc_dot" />
-            <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Wallet</p>
+            <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Wallet</p>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 flex items-center gap-2">
-                <FiDollarSign className="text-pink-500" /> Withdraw Money
+              <h2 className="text-2xl md:text-3xl font-extrabold text-white flex items-center gap-2">
+                <FiDollarSign className="text-emerald-400" /> Withdraw Money
               </h2>
-              <p className="text-sm text-gray-600 mt-1">Manage your earnings and withdrawal requests.</p>
+              <p className="text-sm text-slate-300 mt-1">Manage your earnings and withdrawal requests.</p>
             </div>
 
             <button type="button" className="gc_backBtn" onClick={() => window.history.back()}>
@@ -158,8 +158,8 @@ const WithdrawMoney = () => {
                 </div>
 
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-gray-500">Available Balance</p>
-                  <p className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">
+                  <p className="text-sm font-semibold text-slate-400">Available Balance</p>
+                  <p className="text-3xl md:text-4xl font-extrabold text-white mt-1">
                     Rs.{availableBalance}
                   </p>
 
@@ -181,23 +181,23 @@ const WithdrawMoney = () => {
                     <div className="gc_infoPills">
                       <span className="gc_pillInfo">Min: Rs.50</span>
                       <span className="gc_pillInfo">Fee: 2%</span>
-                      <span className="gc_pillInfo">3–5 days</span>
+                      <span className="gc_pillInfo">3-5 days</span>
                     </div>
                   </div>
 
-                  <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-5">
-                    <p className="text-sm font-extrabold text-gray-900 mb-3">Withdrawal Information</p>
-                    <ul className="space-y-2 text-sm text-gray-700">
+                  <div className="mt-6 rounded-2xl border border-[#1f2937] bg-[#111827] p-5">
+                    <p className="text-sm font-extrabold text-white mb-3">Withdrawal Information</p>
+                    <ul className="space-y-2 text-sm text-slate-200">
                       <li className="flex justify-between">
-                        <span className="text-gray-500">Minimum withdrawal</span>
+                        <span className="text-slate-400">Minimum withdrawal</span>
                         <span className="font-bold">Rs.50.00</span>
                       </li>
                       <li className="flex justify-between">
-                        <span className="text-gray-500">Processing time</span>
-                        <span className="font-bold">3–5 business days</span>
+                        <span className="text-slate-400">Processing time</span>
+                        <span className="font-bold">3-5 business days</span>
                       </li>
                       <li className="flex justify-between">
-                        <span className="text-gray-500">Service fee</span>
+                        <span className="text-slate-400">Service fee</span>
                         <span className="font-bold">2% of amount</span>
                       </li>
                     </ul>
@@ -208,19 +208,19 @@ const WithdrawMoney = () => {
 
             {/* Right: method preview */}
             <div className="lg:col-span-1">
-              <div className="rounded-2xl border border-gray-200 bg-white p-6">
+              <div className="rounded-2xl border border-[#1f2937] bg-[#111827] p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <p className="text-sm font-extrabold text-gray-900 flex items-center gap-2">
-                    <FiCreditCard className="text-pink-500" /> Withdrawal Method
+                  <p className="text-sm font-extrabold text-white flex items-center gap-2">
+                    <FiCreditCard className="text-emerald-400" /> Withdrawal Method
                   </p>
                 </div>
 
                 {seller && seller?.withdrawMethod ? (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-gray-200 bg-white p-4">
-                      <p className="text-xs text-gray-500 font-semibold">Bank Account</p>
-                      <p className="font-extrabold text-gray-900 mt-1">{seller?.withdrawMethod.bankName}</p>
-                      <p className="text-sm text-gray-600 mt-1">
+                    <div className="rounded-2xl border border-[#1f2937] bg-[#0f172a] p-4">
+                      <p className="text-xs text-slate-400 font-semibold">Bank Account</p>
+                      <p className="font-extrabold text-white mt-1">{seller?.withdrawMethod.bankName}</p>
+                      <p className="text-sm text-slate-300 mt-1">
                         {seller?.withdrawMethod.bankAccountNumber
                           ? "*".repeat(seller?.withdrawMethod.bankAccountNumber.length - 4) +
                             seller?.withdrawMethod.bankAccountNumber.slice(-4)
@@ -241,8 +241,8 @@ const WithdrawMoney = () => {
                     <div className="gc_iconCircle">
                       <FiCreditCard />
                     </div>
-                    <h3 className="text-lg font-extrabold text-gray-900 mt-3">No Method Added</h3>
-                    <p className="text-sm text-gray-600 mt-1 mb-5">
+                    <h3 className="text-lg font-extrabold text-white mt-3">No Method Added</h3>
+                    <p className="text-sm text-slate-300 mt-1 mb-5">
                       Add bank account details to withdraw funds.
                     </p>
                     <button
@@ -265,12 +265,12 @@ const WithdrawMoney = () => {
       {/* Withdrawal Modal */}
       {open && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className={`w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden`}>
+          <div className={`w-full max-w-2xl bg-[#0f172a] rounded-2xl shadow-2xl overflow-hidden`}>
             {/* Modal header */}
             <div className="gc_modalHeader">
               <div className="flex items-center gap-3">
                 <span className="gc_dot" />
-                <h3 className="text-lg md:text-xl font-extrabold text-gray-900">
+                <h3 className="text-lg md:text-xl font-extrabold text-white">
                   {paymentMethod ? "Add Withdrawal Method" : "Withdraw Funds"}
                 </h3>
               </div>
@@ -291,7 +291,7 @@ const WithdrawMoney = () => {
             <div className="p-6">
               {paymentMethod ? (
                 <div>
-                  <p className="text-sm text-gray-600 mb-6">
+                  <p className="text-sm text-slate-300 mb-6">
                     Please provide your bank details for withdrawals. All fields are required.
                   </p>
 
@@ -384,7 +384,7 @@ const WithdrawMoney = () => {
                         Bank Address <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
-                        <FiMapPin className="absolute top-3 left-3 text-gray-400" />
+                        <FiMapPin className="absolute top-3 left-3 text-slate-400" />
                         <textarea
                           required
                           value={bankInfo.bankAddress}
@@ -412,8 +412,8 @@ const WithdrawMoney = () => {
                 </div>
               ) : (
                 <>
-                  <div className="rounded-2xl border border-gray-200 bg-white p-5">
-                    <p className="text-sm font-extrabold text-gray-900 mb-4">Withdrawal Amount</p>
+                  <div className="rounded-2xl border border-[#1f2937] bg-[#111827] p-5">
+                    <p className="text-sm font-extrabold text-white mb-4">Withdrawal Amount</p>
 
                     {seller && seller?.withdrawMethod ? (
                       <>
@@ -440,7 +440,7 @@ const WithdrawMoney = () => {
                           </button>
                         </div>
 
-                        <p className="text-xs text-gray-600 mt-3">
+                        <p className="text-xs text-slate-300 mt-3">
                           Minimum withdrawal: Rs.50 | Available: Rs.{availableBalance}
                         </p>
                       </>
@@ -449,8 +449,8 @@ const WithdrawMoney = () => {
                         <div className="gc_iconCircle mx-auto">
                           <FiCreditCard />
                         </div>
-                        <h3 className="text-lg font-extrabold text-gray-900 mt-3">No Withdrawal Method</h3>
-                        <p className="text-sm text-gray-600 mt-1 mb-4">
+                        <h3 className="text-lg font-extrabold text-white mt-3">No Withdrawal Method</h3>
+                        <p className="text-sm text-slate-300 mt-1 mb-4">
                           Add a bank account before you can withdraw funds.
                         </p>
                         <button
@@ -470,27 +470,27 @@ const WithdrawMoney = () => {
         </div>
       )}
 
-      {/* GlamCart styles */}
+      {/* Elaris styles */}
       <style jsx global>{`
         .gc_dot {
           width: 10px;
           height: 10px;
           border-radius: 999px;
-          background: linear-gradient(90deg, #ec4899, #a855f7);
-          box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
+          box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
           display: inline-block;
         }
 
         .gc_card {
           border-radius: 18px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: #fff;
-          box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+          border: 1px solid #1f2937;
+          background: #0f172a;
+          box-shadow: 0 16px 30px rgba(2, 6, 23, 0.6);
         }
         .gc_cardTopLine {
           height: 5px;
           width: 100%;
-          background: linear-gradient(90deg, #ec4899, #a855f7, #8b5cf6);
+          background: linear-gradient(90deg, #22c55e, #38bdf8, #8b5cf6);
         }
 
         .gc_iconCircle {
@@ -500,9 +500,9 @@ const WithdrawMoney = () => {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: rgba(236, 72, 153, 0.12);
-          border: 1px solid rgba(236, 72, 153, 0.22);
-          color: #111827;
+          background: rgba(34, 197, 94, 0.16);
+          border: 1px solid rgba(34, 197, 94, 0.3);
+          color: #e2e8f0;
         }
         .gc_iconCircleBig {
           width: 60px;
@@ -511,9 +511,9 @@ const WithdrawMoney = () => {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: rgba(168, 85, 247, 0.12);
-          border: 1px solid rgba(168, 85, 247, 0.22);
-          color: #111827;
+          background: rgba(56, 189, 248, 0.16);
+          border: 1px solid rgba(56, 189, 248, 0.3);
+          color: #e2e8f0;
           flex: 0 0 auto;
         }
 
@@ -523,15 +523,15 @@ const WithdrawMoney = () => {
           gap: 8px;
           padding: 10px 14px;
           border-radius: 14px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: #fff;
-          color: #111827;
+          border: 1px solid #1f2937;
+          background: #0f172a;
+          color: #e2e8f0;
           font-weight: 800;
-          box-shadow: 0 1px 6px rgba(17, 24, 39, 0.06);
+          box-shadow: 0 1px 10px rgba(2, 6, 23, 0.6);
           transition: 160ms ease;
         }
         .gc_backBtn:hover {
-          box-shadow: 0 8px 18px rgba(17, 24, 39, 0.08);
+          box-shadow: 0 10px 20px rgba(2, 6, 23, 0.6);
         }
 
         .gc_primaryBtn {
@@ -543,14 +543,14 @@ const WithdrawMoney = () => {
           border-radius: 16px;
           font-weight: 900;
           color: #fff;
-          background: linear-gradient(90deg, #ec4899, #a855f7, #8b5cf6);
-          box-shadow: 0 10px 22px rgba(168, 85, 247, 0.22);
+          background: linear-gradient(90deg, #22c55e, #38bdf8);
+          box-shadow: 0 10px 22px rgba(56, 189, 248, 0.25);
           transition: 160ms ease;
           width: fit-content;
         }
         .gc_primaryBtn:hover {
           transform: translateY(-1px);
-          box-shadow: 0 14px 30px rgba(168, 85, 247, 0.26);
+          box-shadow: 0 14px 30px rgba(56, 189, 248, 0.3);
         }
         .gc_disabledBtn {
           opacity: 0.65;
@@ -566,14 +566,14 @@ const WithdrawMoney = () => {
           gap: 8px;
           padding: 12px 16px;
           border-radius: 16px;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: #fff;
-          color: #111827;
+          border: 1px solid #1f2937;
+          background: #0f172a;
+          color: #e2e8f0;
           font-weight: 900;
           transition: 160ms ease;
         }
         .gc_ghostBtn:hover {
-          background: rgba(17, 24, 39, 0.04);
+          background: rgba(148, 163, 184, 0.12);
         }
 
         .gc_dangerGhost {
@@ -583,14 +583,14 @@ const WithdrawMoney = () => {
           gap: 8px;
           padding: 10px 14px;
           border-radius: 14px;
-          border: 1px solid rgba(239, 68, 68, 0.25);
-          background: rgba(239, 68, 68, 0.08);
-          color: #b91c1c;
+          border: 1px solid rgba(248, 113, 113, 0.35);
+          background: rgba(248, 113, 113, 0.12);
+          color: #fecaca;
           font-weight: 900;
           transition: 160ms ease;
         }
         .gc_dangerGhost:hover {
-          background: rgba(239, 68, 68, 0.14);
+          background: rgba(248, 113, 113, 0.2);
         }
 
         .gc_infoPills {
@@ -605,16 +605,16 @@ const WithdrawMoney = () => {
           font-weight: 900;
           padding: 6px 10px;
           border-radius: 999px;
-          background: linear-gradient(90deg, rgba(236, 72, 153, 0.14), rgba(168, 85, 247, 0.14));
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          color: #111827;
+          background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.2));
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          color: #e2e8f0;
           line-height: 1;
         }
 
         .gc_modalHeader {
           padding: 14px 16px;
-          background: linear-gradient(90deg, rgba(236, 72, 153, 0.08), rgba(168, 85, 247, 0.08));
-          border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+          background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(56, 189, 248, 0.12));
+          border-bottom: 1px solid rgba(148, 163, 184, 0.15);
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -624,12 +624,12 @@ const WithdrawMoney = () => {
           min-width: auto;
           padding: 10px;
           border-radius: 999px;
-          background: rgba(17, 24, 39, 0.06);
-          color: #111827;
+          background: rgba(148, 163, 184, 0.12);
+          color: #e2e8f0;
           transition: 160ms ease;
         }
         .gc_iconBtn:hover {
-          background: rgba(17, 24, 39, 0.12);
+          background: rgba(148, 163, 184, 0.2);
         }
 
         .gc_field {
@@ -640,20 +640,21 @@ const WithdrawMoney = () => {
         .gc_labelSm {
           font-size: 13px;
           font-weight: 900;
-          color: #111827;
+          color: #e2e8f0;
         }
         .gc_input {
           width: 100%;
           padding: 12px 14px;
           border-radius: 14px;
-          border: 2px solid rgba(0, 0, 0, 0.08);
-          background: #fff;
+          border: 2px solid rgba(148, 163, 184, 0.2);
+          background: #0b1120;
+          color: #e2e8f0;
           outline: none;
           transition: 160ms ease;
         }
         .gc_input:focus {
-          border-color: rgba(168, 85, 247, 0.65);
-          box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+          border-color: rgba(56, 189, 248, 0.65);
+          box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
         }
 
         .gc_moneyWrap {
@@ -664,19 +665,21 @@ const WithdrawMoney = () => {
           left: 12px;
           top: 50%;
           transform: translateY(-50%);
-          color: #9ca3af;
+          color: #94a3b8;
         }
         .gc_moneyInput {
           width: 100%;
           padding: 12px 14px 12px 40px;
           border-radius: 14px;
-          border: 2px solid rgba(0, 0, 0, 0.08);
+          border: 2px solid rgba(148, 163, 184, 0.2);
+          background: #0b1120;
+          color: #e2e8f0;
           outline: none;
           transition: 160ms ease;
         }
         .gc_moneyInput:focus {
-          border-color: rgba(236, 72, 153, 0.65);
-          box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.14);
+          border-color: rgba(34, 197, 94, 0.65);
+          box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
         }
       `}</style>
     </div>
@@ -684,3 +687,4 @@ const WithdrawMoney = () => {
 }
 
 export default WithdrawMoney
+

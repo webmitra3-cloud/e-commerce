@@ -1,19 +1,11 @@
 import React from "react"
 import styles from "../../styles/styles"
 
-/**
- * Reliable global SVG CDN:
- * https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/<slug>.svg
- * Source: Simple Icons + jsDelivr CDN :contentReference[oaicite:1]{index=1}
- */
 const brands = [
-  // Makeup
   { name: "Sephora", slug: "sephora", domain: "sephora.com" },
   { name: "MAC Cosmetics", slug: "maccosmetics", domain: "maccosmetics.com" },
   { name: "Maybelline", slug: "maybelline", domain: "maybelline.com" },
-  { name: "L'Oréal", slug: "loreal", domain: "lorealparis.com" },
-
-  // Skincare
+  { name: "L'Oreal", slug: "loreal", domain: "lorealparis.com" },
   { name: "CeraVe", slug: "cerave", domain: "cerave.com" },
   { name: "The Ordinary", slug: "theordinary", domain: "theordinary.com" },
   { name: "La Roche-Posay", slug: "larocheposay", domain: "laroche-posay.com" },
@@ -24,33 +16,36 @@ const clearbitUrl = (domain) => `https://logo.clearbit.com/${domain}`
 
 const Sponsored = () => {
   return (
-    <section className="relative py-14 hidden sm:block">
-      {/* soft glam background */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-pink-50 via-white to-violet-50" />
+    <section className="relative py-16 hidden sm:block">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(860px_480px_at_10%_8%,rgba(31,122,111,0.14),transparent_60%),radial-gradient(700px_420px_at_92%_18%,rgba(245,162,74,0.18),transparent_60%)]" />
 
       <div className={`${styles.section}`}>
-        {/* Header */}
-        <div className="flex flex-col items-center mb-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm">
-            <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-pink-500 to-violet-600" />
-            <span className="text-xs font-semibold text-gray-800 tracking-wide">Beauty Partners</span>
+        <div className="rounded-[36px] border border-[var(--brand-mist)] bg-white/90 backdrop-blur p-8 shadow-[0_22px_60px_rgba(15,24,23,0.12)]">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--brand-cream)] border border-[var(--brand-mist)]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-amber)]" />
+                <span className="text-xs font-semibold text-[var(--brand-ink)] tracking-[0.3em] uppercase">
+                  Brand partners
+                </span>
+              </div>
+
+              <h2 className="mt-4 text-3xl md:text-4xl font-extrabold text-[var(--brand-ink)] font-Poppins">
+                Trusted by leading care labels
+              </h2>
+
+              <p className="mt-3 text-sm md:text-base text-gray-600 max-w-md">
+                Curaluxe partners with verified beauty and pharmacy labels for authenticity and safety.
+              </p>
+            </div>
+
+            <div className="text-xs font-semibold text-[var(--brand-ink)] bg-[var(--brand-mist)] px-4 py-2 rounded-full">
+              Logos are sourced from public providers
+            </div>
           </div>
 
-          <h2 className="mt-4 text-3xl md:text-4xl font-extrabold text-gray-900">
-            Sponsored Brands
-          </h2>
-
-          <p className="mt-2 text-sm md:text-base text-gray-600 max-w-xl">
-            Makeup & skincare brands — curated for GlamCart customers.
-          </p>
-        </div>
-
-        {/* Brand Logos */}
-        <div className="relative">
-          <div className="absolute inset-0 rounded-[28px] bg-white/60 backdrop-blur-md border border-gray-200" />
-
-          <div className="relative rounded-[28px] p-6 md:p-8">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6 md:gap-8">
+          <div className="mt-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-5">
               {brands.map((b, idx) => (
                 <div
                   key={idx}
@@ -58,17 +53,16 @@ const Sponsored = () => {
                     group
                     rounded-2xl
                     bg-white
-                    border border-gray-200
+                    border border-[var(--brand-mist)]
                     shadow-sm
                     flex items-center justify-center
-                    h-[90px]
+                    h-[88px]
                     transition-all duration-300
                     hover:shadow-md
                     hover:-translate-y-1
                   "
                   title={b.name}
                 >
-                  {/* Use SVG logo via CDN */}
                   <img
                     src={iconUrl(b.slug)}
                     alt={b.name}
@@ -83,7 +77,6 @@ const Sponsored = () => {
                       group-hover:scale-105
                     "
                     onError={(e) => {
-                      // fallback: try clearbit domain logo
                       e.currentTarget.onerror = null
                       e.currentTarget.src = clearbitUrl(b.domain)
                     }}
@@ -93,15 +86,10 @@ const Sponsored = () => {
             </div>
           </div>
         </div>
-
-        <div className="mt-6 text-center">
-          <p className="text-xs text-gray-500">
-            Logos are fetched via public brand icon/CDN sources.
-          </p>
-        </div>
       </div>
     </section>
   )
 }
 
 export default Sponsored
+

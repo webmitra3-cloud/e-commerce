@@ -127,8 +127,8 @@ const ProductDetails = ({ data }) => {
           <div className="grid grid-cols-1 800px:grid-cols-2 gap-8">
             {/* Images */}
             <div className="w-full">
-              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm p-4">
-                <div className="bg-gray-50 rounded-xl p-4">
+              <div className="rounded-2xl border border-[var(--brand-mist)] bg-white shadow-sm p-4">
+                <div className="bg-[var(--brand-mist)]/50 rounded-xl p-4">
                   <img
                     src={data?.images?.[select]?.url}
                     alt={data?.name}
@@ -143,7 +143,7 @@ const ProductDetails = ({ data }) => {
                       key={i?.public_id || idx}
                       onClick={() => setSelect(idx)}
                       className={`h-[92px] w-[92px] rounded-xl overflow-hidden border transition ${
-                        select === idx ? "border-black shadow-sm" : "border-gray-200 hover:shadow-sm"
+                        select === idx ? "border-black shadow-sm" : "border-[var(--brand-mist)] hover:shadow-sm"
                       }`}
                       title={`Image ${idx + 1}`}
                     >
@@ -156,8 +156,8 @@ const ProductDetails = ({ data }) => {
 
             {/* Details */}
             <div className="w-full">
-              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm p-5">
-                <h1 className="text-2xl font-semibold text-gray-900">{data?.name}</h1>
+              <div className="rounded-2xl border border-[var(--brand-mist)] bg-white shadow-sm p-5">
+                <h1 className="text-2xl font-semibold text-[var(--brand-ink)]">{data?.name}</h1>
 
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <div className="flex items-center">
@@ -165,16 +165,16 @@ const ProductDetails = ({ data }) => {
                   </div>
                   <span className="text-sm text-gray-500">({data?.reviews?.length || 0} reviews)</span>
 
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--brand-mist)] text-gray-800">
                     {data?.sold_out || 0} Sold
                   </span>
 
                   {Number(data?.stock || 0) > 0 ? (
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--brand-sage)]/40 text-emerald-700 ring-1 ring-[var(--brand-sage)]">
                       In Stock: {data?.stock}
                     </span>
                   ) : (
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 ring-1 ring-rose-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--brand-amber)]/20 text-rose-700 ring-1 ring-[var(--brand-amber)]/40">
                       Out of Stock
                     </span>
                   )}
@@ -182,11 +182,11 @@ const ProductDetails = ({ data }) => {
 
                 {/* Price */}
                 <div className="mt-5 flex items-end gap-3">
-                  <div className="text-3xl font-bold text-gray-900">Rs. {data?.discountPrice}</div>
+                  <div className="text-3xl font-bold text-[var(--brand-ink)]">Rs. {data?.discountPrice}</div>
                   {data?.originalPrice ? (
                     <>
-                      <div className="text-lg text-rose-600 line-through">Rs. {data.originalPrice}</div>
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-800">
+                      <div className="text-lg text-[var(--brand-coral)] line-through">Rs. {data.originalPrice}</div>
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--brand-mist)] text-gray-800">
                         {Math.round(((data.originalPrice - data.discountPrice) / data.originalPrice) * 100)}% OFF
                       </span>
                     </>
@@ -194,8 +194,8 @@ const ProductDetails = ({ data }) => {
                 </div>
 
                 {/* Description */}
-                <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4">
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                <div className="mt-5 rounded-xl border border-[var(--brand-mist)] bg-[var(--brand-mist)]/50 p-4">
+                  <p className="text-sm text-[var(--brand-ink)]/80 leading-relaxed">
                     {(data?.description || "").substring(0, 220)}
                     {data?.description?.length > 220 ? "..." : ""}
                   </p>
@@ -204,22 +204,22 @@ const ProductDetails = ({ data }) => {
                 {/* Quantity + wishlist */}
                 <div className="mt-5 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="text-sm font-semibold text-gray-700">Quantity</span>
-                    <div className="flex items-center overflow-hidden rounded-xl border border-gray-200 bg-white">
+                    <span className="text-sm font-semibold text-[var(--brand-ink)]/80">Quantity</span>
+                    <div className="flex items-center overflow-hidden rounded-xl border border-[var(--brand-mist)] bg-white">
                       <button
                         type="button"
                         onClick={decrementCount}
-                        className="h-10 w-10 grid place-items-center hover:bg-gray-50 transition"
+                        className="h-10 w-10 grid place-items-center hover:bg-[var(--brand-mist)]/50 transition"
                       >
                         -
                       </button>
-                      <div className="h-10 min-w-[52px] grid place-items-center font-semibold text-gray-900">
+                      <div className="h-10 min-w-[52px] grid place-items-center font-semibold text-[var(--brand-ink)]">
                         {count}
                       </div>
                       <button
                         type="button"
                         onClick={incrementCount}
-                        className="h-10 w-10 grid place-items-center hover:bg-gray-50 transition"
+                        className="h-10 w-10 grid place-items-center hover:bg-[var(--brand-mist)]/50 transition"
                       >
                         +
                       </button>
@@ -228,11 +228,11 @@ const ProductDetails = ({ data }) => {
 
                   <button
                     type="button"
-                    className="h-11 w-11 rounded-xl border border-gray-200 hover:bg-gray-50 flex items-center justify-center transition"
+                    className="h-11 w-11 rounded-xl border border-[var(--brand-mist)] hover:bg-[var(--brand-mist)]/50 flex items-center justify-center transition"
                     title={click ? "Remove from wishlist" : "Add to wishlist"}
                     onClick={() => (click ? removeFromWishlistHandler() : addToWishlistHandler())}
                   >
-                    {click ? <AiFillHeart size={24} className="text-rose-600" /> : <AiOutlineHeart size={24} />}
+                    {click ? <AiFillHeart size={24} className="text-[var(--brand-coral)]" /> : <AiOutlineHeart size={24} />}
                   </button>
                 </div>
 
@@ -241,7 +241,7 @@ const ProductDetails = ({ data }) => {
                   <button
                     type="button"
                     onClick={addToCartHandler}
-                    className="h-12 rounded-xl bg-black text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition"
+                    className="h-12 rounded-xl bg-[var(--brand-forest)] text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition"
                   >
                     Add to Cart <AiOutlineShoppingCart className="text-xl" />
                   </button>
@@ -249,35 +249,35 @@ const ProductDetails = ({ data }) => {
                   <button
                     type="button"
                     onClick={buyNowHandler}
-                    className="h-12 rounded-xl border border-gray-200 bg-white text-gray-900 font-semibold hover:bg-gray-50 transition"
+                    className="h-12 rounded-xl border border-[var(--brand-mist)] bg-white text-[var(--brand-ink)] font-semibold hover:bg-[var(--brand-mist)]/50 transition"
                   >
                     Buy Now
                   </button>
                 </div>
 
                 {/* Shop card */}
-                <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-4 flex items-center gap-4">
+                <div className="mt-6 rounded-2xl border border-[var(--brand-mist)] bg-white p-4 flex items-center gap-4">
                   <Link to={`/shop/preview/${data?.shop?._id}`}>
                     <img
                       src={data?.shop?.avatar?.url || "/placeholder.svg"}
                       alt="Shop Logo"
-                      className="w-[56px] h-[56px] rounded-2xl object-cover border border-gray-200"
+                      className="w-[56px] h-[56px] rounded-2xl object-cover border border-[var(--brand-mist)]"
                     />
                   </Link>
 
                   <div className="flex-1 min-w-0">
                     <Link to={`/shop/preview/${data?.shop?._id}`}>
-                      <h3 className="font-semibold text-gray-900 truncate">{data?.shop?.name}</h3>
+                      <h3 className="font-semibold text-[var(--brand-ink)] truncate">{data?.shop?.name}</h3>
                     </Link>
                     <p className="text-sm text-gray-500">
-                      {averageRating}/5 • <span className="font-semibold text-gray-900">View Shop</span>
+                    <p className="text-sm text-gray-500">{averageRating}/5 | <span className="font-semibold text-[var(--brand-ink)]">View Shop</span></p>
                     </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleMessageSubmit}
-                    className="h-11 px-4 rounded-xl bg-black text-white text-sm font-semibold flex items-center gap-2 hover:opacity-90 transition"
+                    className="h-11 px-4 rounded-xl bg-[var(--brand-forest)] text-white text-sm font-semibold flex items-center gap-2 hover:opacity-90 transition"
                   >
                     <AiOutlineMessage />
                     Message
@@ -305,10 +305,10 @@ const ProductDetailsInfo = ({ data, products, totalReviewsLength, averageRating 
   const [active, setActive] = useState(1)
 
   return (
-    <div className="mt-8 rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div className="mt-8 rounded-2xl border border-[var(--brand-mist)] bg-white shadow-sm">
       {/* Tabs */}
       <div className="px-4 md:px-6 pt-4">
-        <div className="flex flex-wrap gap-2 border-b border-gray-200 pb-3">
+        <div className="flex flex-wrap gap-2 border-b border-[var(--brand-mist)] pb-3">
           {[
             { id: 1, label: "Product Details" },
             { id: 2, label: "Product Reviews" },
@@ -319,7 +319,7 @@ const ProductDetailsInfo = ({ data, products, totalReviewsLength, averageRating 
               type="button"
               onClick={() => setActive(t.id)}
               className={`h-10 px-4 rounded-xl text-sm font-semibold transition ${
-                active === t.id ? "bg-black text-white" : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                active === t.id ? "bg-[var(--brand-forest)] text-white" : "bg-[var(--brand-mist)] text-gray-800 hover:bg-gray-200"
               }`}
             >
               {t.label}
@@ -331,34 +331,34 @@ const ProductDetailsInfo = ({ data, products, totalReviewsLength, averageRating 
       {/* Content */}
       <div className="p-4 md:p-6 min-h-[280px]">
         {active === 1 && (
-          <div className="text-gray-700 leading-relaxed whitespace-pre-line">{data?.description}</div>
+          <div className="text-[var(--brand-ink)]/80 leading-relaxed whitespace-pre-line">{data?.description}</div>
         )}
 
         {active === 2 && (
           <div className="space-y-4">
             {data?.reviews?.length ? (
               data.reviews.map((item, idx) => (
-                <div key={idx} className="flex gap-4 p-4 rounded-2xl border border-gray-200 bg-white">
+                <div key={idx} className="flex gap-4 p-4 rounded-2xl border border-[var(--brand-mist)] bg-white">
                   <img
                     src={item?.user?.avatar?.url || "/placeholder.svg"}
                     alt="User"
-                    className="w-[54px] h-[54px] rounded-2xl object-cover border border-gray-200"
+                    className="w-[54px] h-[54px] rounded-2xl object-cover border border-[var(--brand-mist)]"
                   />
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-semibold text-gray-900">{item?.user?.name}</h3>
+                      <h3 className="font-semibold text-[var(--brand-ink)]">{item?.user?.name}</h3>
                       <Ratings rating={item?.rating} />
                       <span className="text-sm text-gray-500">
                         {item?.createdAt ? new Date(item.createdAt).toLocaleDateString() : ""}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm text-gray-700">{item?.comment}</p>
+                    <p className="mt-2 text-sm text-[var(--brand-ink)]/80">{item?.comment}</p>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="py-12 text-center rounded-2xl border border-gray-200 bg-gray-50">
-                <h3 className="text-lg font-semibold text-gray-900">No Reviews Yet</h3>
+              <div className="py-12 text-center rounded-2xl border border-[var(--brand-mist)] bg-[var(--brand-mist)]/50">
+                <h3 className="text-lg font-semibold text-[var(--brand-ink)]">No Reviews Yet</h3>
                 <p className="mt-2 text-sm text-gray-500">Be the first to review this product!</p>
               </div>
             )}
@@ -372,11 +372,11 @@ const ProductDetailsInfo = ({ data, products, totalReviewsLength, averageRating 
                 <div className="flex items-center gap-4">
                   <img
                     src={data?.shop?.avatar?.url || "/placeholder.svg"}
-                    className="w-[86px] h-[86px] rounded-2xl object-cover border border-gray-200"
+                    className="w-[86px] h-[86px] rounded-2xl object-cover border border-[var(--brand-mist)]"
                     alt="Shop Logo"
                   />
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900">{data?.shop?.name}</h3>
+                    <h3 className="text-xl font-semibold text-[var(--brand-ink)]">{data?.shop?.name}</h3>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-gray-600">{averageRating}/5</span>
                       <Ratings rating={Number.parseFloat(averageRating)} />
@@ -385,34 +385,34 @@ const ProductDetailsInfo = ({ data, products, totalReviewsLength, averageRating 
                 </div>
               </Link>
 
-              <div className="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4">
-                <p className="text-sm text-gray-700">{data?.shop?.description}</p>
+              <div className="mt-4 rounded-2xl border border-[var(--brand-mist)] bg-[var(--brand-mist)]/50 p-4">
+                <p className="text-sm text-[var(--brand-ink)]/80">{data?.shop?.description}</p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-4">
+            <div className="rounded-2xl border border-[var(--brand-mist)] bg-white p-4">
               <div className="space-y-3 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-gray-500">Joined on</span>
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-[var(--brand-ink)]">
                     {data?.shop?.createdAt ? new Date(data.shop.createdAt).toLocaleDateString() : "-"}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <span className="text-gray-500">Total Products</span>
-                  <span className="font-semibold text-gray-900">{products?.length || 0}</span>
+                  <span className="font-semibold text-[var(--brand-ink)]">{products?.length || 0}</span>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <span className="text-gray-500">Total Reviews</span>
-                  <span className="font-semibold text-gray-900">{totalReviewsLength || 0}</span>
+                  <span className="font-semibold text-[var(--brand-ink)]">{totalReviewsLength || 0}</span>
                 </div>
 
                 <Link to={`/shop/preview/${data?.shop?._id}`}>
                   <button
                     type="button"
-                    className="mt-3 w-full h-11 rounded-xl bg-black text-white font-semibold hover:opacity-90 transition"
+                    className="mt-3 w-full h-11 rounded-xl bg-[var(--brand-forest)] text-white font-semibold hover:opacity-90 transition"
                   >
                     Visit Shop
                   </button>
@@ -427,3 +427,5 @@ const ProductDetailsInfo = ({ data, products, totalReviewsLength, averageRating 
 }
 
 export default ProductDetails
+
+

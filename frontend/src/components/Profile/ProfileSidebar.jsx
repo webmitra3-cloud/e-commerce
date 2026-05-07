@@ -48,7 +48,7 @@ const ProfileSidebar = ({ setActive, active }) => {
       <div className="rounded-2xl overflow-hidden border border-white/60 shadow-[0_18px_60px_rgba(20,21,43,0.10)] bg-gradient-to-b from-[#fff7fb] via-white to-[#f6f7ff]">
         {/* Header */}
         <div className="relative p-5">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#ff5aa5]/25 via-[#7b61ff]/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--brand-amber)]/25 via-[var(--brand-reef)]/15 to-transparent" />
           <div className="relative flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl overflow-hidden border border-white shadow-sm bg-white">
               <img
@@ -58,16 +58,16 @@ const ProfileSidebar = ({ setActive, active }) => {
               />
             </div>
             <div className="min-w-0">
-              <div className="text-sm text-[#6b6f86] font-semibold">My Account</div>
-              <div className="text-[#14152b] font-extrabold truncate">{user?.name || "User"}</div>
-              <div className="text-xs text-[#6b6f86] truncate">{user?.email || ""}</div>
+              <div className="text-sm text-gray-500 font-semibold">My Account</div>
+              <div className="text-[var(--brand-ink)] font-extrabold truncate">{user?.name || "User"}</div>
+              <div className="text-xs text-gray-500 truncate">{user?.email || ""}</div>
             </div>
           </div>
         </div>
 
         {/* Menu */}
         <div className="p-4 pt-2">
-          <div className="text-xs font-bold text-[#6b6f86] px-2 mb-2 tracking-wider">
+          <div className="text-xs font-bold text-gray-500 px-2 mb-2 tracking-wider">
             NAVIGATION
           </div>
 
@@ -84,8 +84,8 @@ const ProfileSidebar = ({ setActive, active }) => {
                     "group w-full flex items-center justify-between rounded-2xl px-3 py-3 transition-all",
                     "border",
                     isActive
-                      ? "bg-gradient-to-r from-[#ff5aa5] to-[#7b61ff] text-white border-transparent shadow-[0_12px_30px_rgba(123,97,255,0.25)]"
-                      : "bg-white/70 hover:bg-white border-[#edf0ff] text-[#14152b]",
+                      ? "bg-gradient-to-r from-[var(--brand-amber)] to-[var(--brand-reef)] text-white border-transparent shadow-[0_12px_30px_rgba(123,97,255,0.25)]"
+                      : "bg-white/70 hover:bg-white border-[var(--brand-mist)] text-[var(--brand-ink)]",
                   ].join(" ")}
                 >
                   <div className="flex items-center gap-3">
@@ -106,10 +106,10 @@ const ProfileSidebar = ({ setActive, active }) => {
                     </div>
 
                     <div className="flex flex-col items-start leading-tight">
-                      <span className={["font-bold text-sm", isActive ? "text-white" : "text-[#14152b]"].join(" ")}>
+                      <span className={["font-bold text-sm", isActive ? "text-white" : "text-[var(--brand-ink)]"].join(" ")}>
                         {item.label}
                       </span>
-                      <span className={["text-[11px]", isActive ? "text-white/80" : "text-[#6b6f86]"].join(" ")}>
+                      <span className={["text-[11px]", isActive ? "text-white/80" : "text-gray-500"].join(" ")}>
                         Manage {item.label.toLowerCase()}
                       </span>
                     </div>
@@ -126,7 +126,7 @@ const ProfileSidebar = ({ setActive, active }) => {
                 <div
                   className={[
                     "group w-full flex items-center justify-between rounded-2xl px-3 py-3 transition-all",
-                    "border bg-white/70 hover:bg-white border-[#edf0ff] text-[#14152b]",
+                    "border bg-white/70 hover:bg-white border-[var(--brand-mist)] text-[var(--brand-ink)]",
                   ].join(" ")}
                 >
                   <div className="flex items-center gap-3">
@@ -135,8 +135,8 @@ const ProfileSidebar = ({ setActive, active }) => {
                       <MdOutlineAdminPanelSettings size={20} className="text-[#b21b5a]" />
                     </div>
                     <div className="flex flex-col items-start leading-tight">
-                      <span className="font-bold text-sm text-[#14152b]">Admin Dashboard</span>
-                      <span className="text-[11px] text-[#6b6f86]">Manage platform</span>
+                      <span className="font-bold text-sm text-[var(--brand-ink)]">Admin Dashboard</span>
+                      <span className="text-[11px] text-gray-500">Manage platform</span>
                     </div>
                   </div>
                   <FiChevronRight className="text-[#9aa0c3]" />
@@ -154,8 +154,8 @@ const ProfileSidebar = ({ setActive, active }) => {
                   <AiOutlineLogin size={20} className="text-[#d23a56]" />
                 </div>
                 <div className="text-left">
-                  <div className="font-extrabold text-sm text-[#14152b]">Log out</div>
-                  <div className="text-[11px] text-[#6b6f86]">Sign out of your account</div>
+                  <div className="font-extrabold text-sm text-[var(--brand-ink)]">Log out</div>
+                  <div className="text-[11px] text-gray-500">Sign out of your account</div>
                 </div>
               </div>
               <FiChevronRight className="text-[#d23a56]" />
@@ -173,3 +173,6 @@ const ProfileSidebar = ({ setActive, active }) => {
 }
 
 export default ProfileSidebar
+
+
+

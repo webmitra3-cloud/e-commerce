@@ -17,19 +17,19 @@ export const navItems = [
     url: "/",
   },
   {
-    title: "Best Selling",
+    title: "Signature Picks",
     url: "/best-selling",
   },
   {
-    title: "Products",
+    title: "Shop All",
     url: "/products",
   },
   {
-    title: "Offers",
+    title: "Care Bundles",
     url: "/events",
   },
   {
-    title: "FAQ",
+    title: "Help Desk",
     url: "/faq",
   },
 ];
@@ -38,8 +38,8 @@ export const navItems = [
 export const brandingData = [
   {
     id: 1,
-    title: "Free Shipping",
-    Description: "From all orders over 100$",
+    title: "Live Inventory",
+    Description: "Real-time availability across every store",
     icon: (
       <svg
         width="36"
@@ -88,8 +88,8 @@ export const brandingData = [
   },
   {
     id: 2,
-    title: "Daily Surprise Offers",
-    Description: "Save up to 25% off",
+    title: "Ritual Bundles",
+    Description: "Curated routines for skin, hair, and wellness",
     icon: (
       <svg
         width="32"
@@ -116,8 +116,8 @@ export const brandingData = [
   },
   {
     id: 4,
-    title: "Affortable Prices",
-    Description: "Get Factory direct price",
+    title: "Clear Pricing",
+    Description: "Upfront costs, no hidden surprises",
     icon: (
       <svg
         width="32"
@@ -166,8 +166,8 @@ export const brandingData = [
   },
   {
     id: 5,
-    title: "Secure Payments",
-    Description: "100% protected payments",
+    title: "Secure Checkout",
+    Description: "Encrypted payments with trusted providers",
     icon: (
       <svg
         width="32"
@@ -204,54 +204,53 @@ export const brandingData = [
 
 // categories data
 export const shoeCategoriesData = [
-
-   {
+  {
     id: 1,
     title: "Skincare",
-    subTitle: "Glow & hydrate",
+    subTitle: "Hydrate + repair",
     image_Url: "https://images.pexels.com/photos/3764014/pexels-photo-3764014.jpeg",
   },
   {
     id: 2,
     title: "Makeup",
-    subTitle: "Daily glam",
+    subTitle: "Daily polish",
     image_Url: "https://images.pexels.com/photos/2533266/pexels-photo-2533266.jpeg",
   },
   {
     id: 3,
-    title: "Lipsticks",
-    subTitle: "Bold shades",
-    image_Url: "https://images.pexels.com/photos/3373739/pexels-photo-3373739.jpeg",
+    title: "Derm Care",
+    subTitle: "Pharmacy-grade",
+    image_Url: "https://images.pexels.com/photos/3865796/pexels-photo-3865796.jpeg",
   },
   {
     id: 4,
-    title: "Perfumes",
-    subTitle: "Luxury scents",
+    title: "Fragrance",
+    subTitle: "Signature scents",
     image_Url: "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg",
   },
   {
     id: 5,
     title: "Hair Care",
-    subTitle: "Silky shine",
+    subTitle: "Strength + shine",
     image_Url: "https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg",
   },
   {
     id: 6,
-    title: "Nail Care",
-    subTitle: "Fresh manicure",
-    image_Url: "https://images.pexels.com/photos/3997390/pexels-photo-3997390.jpeg",
+    title: "Personal Care",
+    subTitle: "Everyday essentials",
+    image_Url: "https://images.pexels.com/photos/3997989/pexels-photo-3997989.jpeg",
   },
   {
     id: 7,
     title: "Tools",
-    subTitle: "Brushes & sponges",
+    subTitle: "Brushes + tools",
     image_Url: "https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg",
   },
   {
     id: 8,
-    title: "Men Grooming",
-    subTitle: "Clean & sharp",
-    image_Url: "https://images.pexels.com/photos/3998429/pexels-photo-3998429.jpeg",
+    title: "Wellness",
+    subTitle: "Supplements",
+    image_Url: "https://images.pexels.com/photos/3683090/pexels-photo-3683090.jpeg",
   },
   {
     id: 9,
@@ -262,7 +261,7 @@ export const shoeCategoriesData = [
   {
     id: 10,
     title: "New Arrivals",
-    subTitle: "Latest drops",
+    subTitle: "Fresh drops",
     image_Url: "https://images.pexels.com/photos/3737574/pexels-photo-3737574.jpeg",
   },
 ]
@@ -604,7 +603,7 @@ export const productData = [
  
 export const footerProductLinks = [
   {
-    name: "About us",
+    name: "About Curaluxe",
     link: "/about"
   },
   {
@@ -615,28 +614,28 @@ export const footerProductLinks = [
     name: "Store Locations",
   },
   {
-    name: "Our Blog",
+    name: "Ingredient Glossary",
   },
   {
-    name: "Reviews",
+    name: "Client Stories",
   },
 ];
 
 export const footercompanyLinks = [
   {
-    name: "Game & Video",
+    name: "Pharmacy Essentials",
   },
   {
-    name: "Phone &Tablets",
+    name: "Skincare Routines",
   },
   {
-    name: "Computers & Laptop",
+    name: "Beauty Tools",
   },
   {
-    name: "Sport Watches",
+    name: "Wellness Bundles",
   },
   {
-    name: "Events",
+    name: "Offers",
   },
 ];
 
@@ -648,13 +647,13 @@ export const footerSupportLinks = [
     name: "Reviews",
   },
   {
-    name: "Contact Us",
+    name: "Contact Care Team",
   },
   {
-    name: "Shipping",
+    name: "Shipping & Returns",
   },
   {
-    name: "Live chat",
+    name: "Live Chat",
   },
 ];
 

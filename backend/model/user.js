@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+const jwt = require("../utils/simpleJwt");
 
 const userSchema = new mongoose.Schema({
   name:{
@@ -10,6 +10,8 @@ const userSchema = new mongoose.Schema({
   email:{
     type: String,
     required: [true, "Please enter your email!"],
+    trim: true,
+    lowercase: true,
   },
   password:{
     type: String,

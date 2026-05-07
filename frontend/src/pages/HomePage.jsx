@@ -14,9 +14,9 @@ const HomePage = () => {
         <Header activeHeading={1} />
         <Hero />
         <Categories />
+        <FeaturedProduct />
         <BestDeals />
         <Events />
-        <FeaturedProduct />
         <Sponsored />
         <Footer />
     </div>

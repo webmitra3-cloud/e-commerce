@@ -93,7 +93,7 @@ const AllCoupons = () => {
       renderCell: (params) => (
         <div className="flex items-center gap-2 min-w-0">
           <span className="gc_dot" />
-          <span className="font-semibold text-gray-900 truncate">{params.value}</span>
+          <span className="font-semibold text-white truncate">{params.value}</span>
         </div>
       ),
     },
@@ -104,8 +104,8 @@ const AllCoupons = () => {
       flex: 1.1,
       renderCell: (params) => (
         <div className="flex items-center gap-2 min-w-0">
-          <FiTag className="text-gray-500" />
-          <span className="font-medium text-gray-900 truncate">{params.value}</span>
+          <FiTag className="text-white/60" />
+          <span className="font-medium text-white truncate">{params.value}</span>
         </div>
       ),
     },
@@ -150,38 +150,38 @@ const AllCoupons = () => {
       {isLoading ? (
         <Loader />
       ) : (
-        <div className="w-full px-4 md:px-8 pt-6 mt-6">
+        <div className="w-full px-4 md:px-8 pt-6 mt-6 bg-[#0b1120] text-white">
           <div className="max-w-6xl mx-auto">
             {/* Header */}
             <div className="mb-6 flex flex-col gap-3">
               <div className="inline-flex items-center gap-2">
                 <span className="gc_dot" />
-                <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Marketing</p>
+                <p className="text-xs font-semibold tracking-[0.3em] text-white/60 uppercase">Marketing</p>
               </div>
 
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900">Coupon Codes</h2>
-                  <p className="text-sm text-gray-600">Create and manage discount coupons for your shop.</p>
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-white">Coupon Codes</h2>
+                  <p className="text-sm text-white/60">Create and manage discount coupons for your shop.</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative">
-                    <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
                     <input
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Search coupon..."
-                      className="w-full sm:w-[260px] pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white
-                                 focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-200 transition"
+                      className="w-full sm:w-[260px] pl-10 pr-4 py-2.5 rounded-xl border border-[#1f2937] bg-[#111827] text-white
+                                 focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition"
                     />
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-white
-                               bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 shadow-lg hover:shadow-xl transition"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-[#0b1120]
+                               bg-gradient-to-r from-[#22c55e] via-[#38bdf8] to-[#a855f7] shadow-lg hover:shadow-xl transition"
                   >
                     <FiPlus />
                     Create Coupon
@@ -191,8 +191,8 @@ const AllCoupons = () => {
             </div>
 
             {/* Table */}
-            <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-              <div className="h-[5px] w-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600" />
+            <div className="rounded-3xl border border-[#1f2937] bg-[#111827] shadow-lg overflow-hidden">
+              <div className="h-[4px] w-full bg-gradient-to-r from-[#22c55e] via-[#38bdf8] to-[#a855f7]" />
               <div className="p-2 md:p-4">
                 <DataGrid rows={rows} columns={columns} pageSize={10} disableSelectionOnClick autoHeight className="gc_grid" />
               </div>
@@ -200,12 +200,12 @@ const AllCoupons = () => {
 
             {/* Empty state */}
             {rows.length === 0 && (
-              <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-                <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center">
-                  <FiTag className="text-gray-600" />
+              <div className="mt-6 rounded-3xl border border-[#1f2937] bg-[#111827] p-8 text-center shadow-sm">
+                <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-white/10 flex items-center justify-center">
+                  <FiTag className="text-white/70" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">No coupons found</h3>
-                <p className="text-sm text-gray-600 mt-1">
+                <h3 className="text-lg font-bold text-white">No coupons found</h3>
+                <p className="text-sm text-white/60 mt-1">
                   {search ? "Try a different search term." : "Create your first coupon to boost sales."}
                 </p>
               </div>
@@ -214,16 +214,16 @@ const AllCoupons = () => {
             {/* Modal */}
             {open && (
               <div className="fixed inset-0 bg-black/50 z-[20000] flex items-center justify-center p-4">
-                <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div className="w-full max-w-2xl bg-[#111827] rounded-3xl shadow-2xl overflow-hidden border border-[#1f2937]">
                   {/* Modal header */}
-                  <div className="bg-gradient-to-r from-[#1a2240] to-[#3d569a] p-6 text-white flex items-center justify-between">
+                  <div className="bg-gradient-to-r from-[#22c55e] to-[#38bdf8] p-6 text-[#0b1120] flex items-center justify-between">
                     <div>
                       <h3 className="text-xl font-extrabold">Create Coupon</h3>
-                      <p className="text-white/80 text-sm mt-1">Set discount, limits and optional product.</p>
+                      <p className="text-[#0b1120]/70 text-sm mt-1">Set discount, limits and optional product.</p>
                     </div>
                     <button
                       onClick={() => setOpen(false)}
-                      className="p-2 rounded-full hover:bg-white/15 transition"
+                      className="p-2 rounded-full hover:bg-white/20 transition"
                       aria-label="Close"
                     >
                       <RxCross1 size={22} />
@@ -235,7 +235,7 @@ const AllCoupons = () => {
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="md:col-span-2">
-                          <label className="text-sm font-semibold text-gray-700">
+                          <label className="text-sm font-semibold text-white/70">
                             Name <span className="text-red-500">*</span>
                           </label>
                           <input
@@ -244,13 +244,13 @@ const AllCoupons = () => {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="e.g. NEWYEAR10"
-                            className="mt-2 w-full px-4 py-3 rounded-xl border border-gray-200
-                                       focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-200 transition"
+                            className="mt-2 w-full px-4 py-3 rounded-xl border border-[#1f2937] bg-[#0f172a] text-white
+                                       focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition"
                           />
                         </div>
 
                         <div>
-                          <label className="text-sm font-semibold text-gray-700">
+                          <label className="text-sm font-semibold text-white/70">
                             Discount Percentage <span className="text-red-500">*</span>
                           </label>
                           <input
@@ -260,16 +260,16 @@ const AllCoupons = () => {
                             onChange={(e) => setValue(e.target.value)}
                             placeholder="10"
                             min="0"
-                            className="mt-2 w-full px-4 py-3 rounded-xl border border-gray-200
-                                       focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-200 transition"
+                            className="mt-2 w-full px-4 py-3 rounded-xl border border-[#1f2937] bg-[#0f172a] text-white
+                                       focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition"
                           />
                         </div>
 
                         <div>
-                          <label className="text-sm font-semibold text-gray-700">Selected Product</label>
+                          <label className="text-sm font-semibold text-white/70">Selected Product</label>
                           <select
-                            className="mt-2 w-full px-4 py-3 rounded-xl border border-gray-200 bg-white
-                                       focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-200 transition"
+                            className="mt-2 w-full px-4 py-3 rounded-xl border border-[#1f2937] bg-[#0f172a] text-white
+                                       focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition"
                             value={selectedProducts}
                             onChange={(e) => setSelectedProducts(e.target.value)}
                           >
@@ -283,28 +283,28 @@ const AllCoupons = () => {
                         </div>
 
                         <div>
-                          <label className="text-sm font-semibold text-gray-700">Min Amount</label>
+                          <label className="text-sm font-semibold text-white/70">Min Amount</label>
                           <input
                             type="number"
                             value={minAmount}
                             onChange={(e) => setMinAmout(e.target.value)}
                             placeholder="Optional"
                             min="0"
-                            className="mt-2 w-full px-4 py-3 rounded-xl border border-gray-200
-                                       focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-200 transition"
+                            className="mt-2 w-full px-4 py-3 rounded-xl border border-[#1f2937] bg-[#0f172a] text-white
+                                       focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition"
                           />
                         </div>
 
                         <div>
-                          <label className="text-sm font-semibold text-gray-700">Max Amount</label>
+                          <label className="text-sm font-semibold text-white/70">Max Amount</label>
                           <input
                             type="number"
                             value={maxAmount}
                             onChange={(e) => setMaxAmount(e.target.value)}
                             placeholder="Optional"
                             min="0"
-                            className="mt-2 w-full px-4 py-3 rounded-xl border border-gray-200
-                                       focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-200 transition"
+                            className="mt-2 w-full px-4 py-3 rounded-xl border border-[#1f2937] bg-[#0f172a] text-white
+                                       focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition"
                           />
                         </div>
                       </div>
@@ -313,15 +313,15 @@ const AllCoupons = () => {
                         <button
                           type="button"
                           onClick={() => setOpen(false)}
-                          className="w-full sm:w-auto px-5 py-3 rounded-xl border border-gray-200 bg-white font-extrabold text-gray-800
-                                     hover:bg-gray-50 transition"
+                          className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#1f2937] bg-[#0f172a] font-extrabold text-white
+                                     hover:bg-[#1f2937] transition"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
-                          className="w-full sm:flex-1 px-5 py-3 rounded-xl font-extrabold text-white
-                                     bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 shadow-lg hover:shadow-xl transition"
+                          className="w-full sm:flex-1 px-5 py-3 rounded-xl font-extrabold text-[#0b1120]
+                                     bg-gradient-to-r from-[#22c55e] via-[#38bdf8] to-[#a855f7] shadow-lg hover:shadow-xl transition"
                         >
                           Create Coupon
                         </button>
@@ -333,22 +333,22 @@ const AllCoupons = () => {
             )}
           </div>
 
-          {/* GlamCart DataGrid styles */}
+          {/* Elaris DataGrid styles */}
           <style jsx global>{`
             .gc_dot {
               width: 10px;
               height: 10px;
               border-radius: 999px;
-              background: linear-gradient(90deg, #ec4899, #a855f7);
-              box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+              background: linear-gradient(90deg, #22c55e, #38bdf8);
+              box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
               display: inline-block;
             }
 
             .gc_price {
               font-weight: 900;
-              color: #111827;
-              background: linear-gradient(90deg, rgba(236, 72, 153, 0.12), rgba(168, 85, 247, 0.12));
-              border: 1px solid rgba(0, 0, 0, 0.06);
+              color: #e2e8f0;
+              background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.18));
+              border: 1px solid rgba(255, 255, 255, 0.1);
               padding: 6px 10px;
               border-radius: 999px;
               display: inline-flex;
@@ -361,41 +361,42 @@ const AllCoupons = () => {
               min-width: auto !important;
               padding: 7px 10px !important;
               border-radius: 999px !important;
-              background: rgba(17, 24, 39, 0.06) !important;
-              color: #111827 !important;
+              background: rgba(255, 255, 255, 0.08) !important;
+              color: #e2e8f0 !important;
               transition: 160ms ease !important;
             }
             .gc_iconBtn:hover {
-              background: rgba(17, 24, 39, 0.12) !important;
+              background: rgba(255, 255, 255, 0.16) !important;
             }
 
             .MuiDataGrid-root {
               border: none !important;
               font-family: inherit !important;
+              color: #e2e8f0 !important;
             }
             .MuiDataGrid-columnHeaders {
-              background: linear-gradient(90deg, rgba(236, 72, 153, 0.08), rgba(168, 85, 247, 0.08)) !important;
-              color: #111827 !important;
+              background: rgba(15, 23, 42, 0.9) !important;
+              color: #e2e8f0 !important;
               font-weight: 900 !important;
-              border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
             }
             .MuiDataGrid-columnHeaderTitle {
               font-weight: 900 !important;
             }
             .MuiDataGrid-cell {
-              border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
-              color: #111827 !important;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+              color: #e2e8f0 !important;
             }
             .MuiDataGrid-cell:focus,
             .MuiDataGrid-cell:focus-within {
               outline: none !important;
             }
             .MuiDataGrid-row:hover {
-              background: rgba(17, 24, 39, 0.03) !important;
+              background: rgba(255, 255, 255, 0.05) !important;
             }
             .MuiDataGrid-footerContainer {
-              background: #fff !important;
-              border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+              background: #0f172a !important;
+              border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
             }
           `}</style>
         </div>
@@ -405,3 +406,5 @@ const AllCoupons = () => {
 }
 
 export default AllCoupons
+
+

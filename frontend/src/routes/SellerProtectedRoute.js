@@ -8,10 +8,11 @@ const SellerProtectedRoute = ({ children }) => {
     return <Loader />;
   } else {
     if (!isSeller) {
-      return <Navigate to={`/shop-login`} replace />;
+      return <Navigate to="/shop-create" replace />;
     }
     return children;
   }
 };
 
 export default SellerProtectedRoute;
+
